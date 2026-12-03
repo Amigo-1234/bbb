@@ -1,0 +1,729 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import HeroBg from '../components/HeroBg.astro';
+import Icon from '../components/Icon.astro';
+import heroImg from '../assets/photos/phase6/p047.jpg';
+import guideImg from '../assets/photos/phase6/p054.jpg';
+import { founder } from '../data/identity';
+import { site } from '../data/site';
+import { example, measurement, pillars, preparation, readingGuide, roles, rrs, stages, totalMinutes, why } from '../data/rrs';
+
+const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const introduced = fmt(rrs.introduced);
+
+const schema = [
+  {
+    '@type': 'LearningResource',
+    name: `${rrs.name} (${rrs.short})`,
+    alternateName: rrs.short,
+    description: rrs.definition,
+    version: rrs.version,
+    dateCreated: rrs.introduced,
+    learningResourceType: 'Teaching and study framework',
+    educationalLevel: 'JUPEB foundation (A-Level equivalent)',
+    timeRequired: `PT${totalMinutes}M`,
+    url: `${site.url}/robotic-reading-system`,
+    creator: { '@type': 'Person', name: rrs.author, alternateName: [founder.name, founder.fullName], jobTitle: 'Founder and CEO, Boma’s Intellectual Academy' },
+    publisher: { '@type': 'EducationalOrganization', name: 'Boma’s Intellectual Academy (BIA JUPEB)', url: site.url },
+  },
+];
+---
+
+<Base
+  title="BIA Robotic Reading System (BIA-RRS) — Guided Reading, Recall & Mastery | BIA JUPEB"
+  description="The BIA Robotic Reading System (BIA-RRS) is BIA JUPEB’s structured, instructor-guided, distraction-free 60-minute learning cycle: guided preparation, 20 minutes of intensive reading, active recall, assessment and correction."
+  image={heroImg}
+  schema={schema}
+>
+  <section class="rh" aria-labelledby="rh-title">
+    <HeroBg src={heroImg} position="center 45%" tone="ink" />
+    <div class="wrap rh__inner">
+      <p class="rh__eyebrow">{rrs.short} · Version {rrs.version} · Introduced {introduced}</p>
+      <h1 id="rh-title" class="rh__title">The BIA Robotic <em>Reading System.</em></h1>
+      <p class="rh__lead">{rrs.definition}</p>
+      <ul class="rh__motto" role="list">{rrs.motto.map((m) => <li>{m}</li>)}</ul>
+      <p class="rh__credit">{rrs.credit}</p>
+      <div class="rh__ctas">
+        <a class="btn" href="#cycle" data-cta="rrs-hero-cycle">See the 60-minute cycle<Icon name="arrow-right" size={18} /></a>
+        <a class="btn btn--on-ink" href="/#apply" data-cta="rrs-hero-apply">Study with BIA</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Principle + four pillars -->
+  <section class="section principle" aria-labelledby="principle-title">
+    <div class="wrap principle__grid">
+      <div>
+        <p class="kicker">The guiding principle</p>
+        <blockquote class="principle__quote" id="principle-title">
+          <p>“{rrs.principle}”</p>
+          <footer>— {rrs.author}, {rrs.short} guiding principle</footer>
+        </blockquote>
+      </div>
+      <ol class="pillars" aria-label="The four pillars of BIA-RRS">
+        {pillars.map((p, i) => (
+          <li class="pillar">
+            <span class="pillar__n num">{String(i + 1).padStart(2, '0')}</span>
+            <strong class="pillar__word">{p.word}</strong>
+            <span class="pillar__text">{p.text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="section why" aria-labelledby="why-title">
+    <div class="wrap">
+      <p class="kicker">Why BIA-RRS exists</p>
+      <h2 id="why-title" class="h2">Reading without understanding is wasted time.</h2>
+      <ul class="why__grid" role="list">
+        {why.map((w) => (
+          <li class="why__item">
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- The cycle -->
+  <section class="section cycle" id="cycle" aria-labelledby="cycle-title">
+    <div class="wrap">
+      <p class="kicker kicker--ink">The core model</p>
+      <h2 id="cycle-title" class="h2">The six-stage Robotic Reading Cycle — about {totalMinutes} minutes.</h2>
+
+      <div class="clock" role="img" aria-label={`Session timeline: ${stages.map((s) => `${s.title} ${s.minutes} minutes`).join(', ')}. Total ${totalMinutes} minutes.`}>
+        {stages.map((s) => (
+          <span class={`clock__seg clock__seg--${s.n}`} style={`flex-grow:${s.minutes}`}>
+            <span class="clock__min num">{s.minutes}′</span>
+          </span>
+        ))}
+      </div>
+      <p class="clock__note">Total: {totalMinutes} minutes. Preparation may vary with topic complexity; the tutor’s advance planning happens outside the hour.</p>
+
+      <ol class="stages" role="list">
+        {stages.map((s) => (
+          <li class={`stage stage--${s.n}`}>
+            <header class="stage__head">
+              <span class="stage__n num">{s.n}</span>
+              <h3 class="stage__title">{s.title}</h3>
+              <span class="stage__min num">{s.minutes} min</span>
+            </header>
+            <dl class="stage__points">
+              {s.points.map(([t, d]) => (
+                <div>
+                  <dt>{t}</dt>
+                  <dd>{d}</dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- How to read -->
+  <section class="section howto" aria-labelledby="howto-title">
+    <div class="wrap howto__grid">
+      <figure class="howto__photo">
+        <Picture src={guideImg} formats={['avif', 'webp']} widths={[480, 800]} sizes="(min-width: 960px) 38vw, 92vw" alt="A BIA tutor teaching at the whiteboard while students follow" loading="lazy" />
+        <figcaption>Stage 02: the tutor explains before anyone reads.</figcaption>
+      </figure>
+      <div>
+        <p class="kicker">Teaching students how to read</p>
+        <h2 id="howto-title" class="h2">Every subject is read differently.</h2>
+        <div class="howto__cols">
+          <div>
+            <h3 class="howto__h">Sciences</h3>
+            <dl class="howto__list">
+              {readingGuide.science.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
+            </dl>
+          </div>
+          <div>
+            <h3 class="howto__h">Arts &amp; commercial</h3>
+            <dl class="howto__list">
+              {readingGuide.other.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Worked example -->
+  <section class="section example" aria-labelledby="example-title">
+    <div class="wrap">
+      <p class="kicker">A worked classroom example</p>
+      <h2 id="example-title" class="h2">{example.title}, the BIA-RRS way.</h2>
+      <ol class="example__steps" role="list">
+        {example.steps.map(([t, d], i) => (
+          <li>
+            <span class="example__n num">{i + 1}</span>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="example__formula" aria-hidden="true">F = ma</p>
+    </div>
+  </section>
+
+  <!-- Preparation + roles -->
+  <section class="section prep" aria-labelledby="prep-title">
+    <div class="wrap prep__grid">
+      <div>
+        <p class="kicker">Before every session</p>
+        <h2 id="prep-title" class="h2">Planned at least a day in advance.</h2>
+        <p class="prep__lead">{rrs.principle}</p>
+        <ol class="prep__list" role="list">
+          {preparation.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+        </ol>
+      </div>
+      <div>
+        <p class="kicker">Who does what</p>
+        <h2 class="h2 h2--sm">Shared accountability.</h2>
+        <dl class="roles">
+          {roles.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
+        </dl>
+        <p class="roles__note">BIA-RRS complements, rather than replaces, personal study.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Measurement -->
+  <section class="section measure" aria-labelledby="measure-title">
+    <div class="wrap">
+      <p class="kicker">Measuring retention, not just attendance</p>
+      <h2 id="measure-title" class="h2">We check what students remember — days later.</h2>
+      <ul class="measure__grid" role="list">
+        {measurement.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Credit -->
+  <section class="section credit" aria-labelledby="credit-title">
+    <div class="wrap credit__inner">
+      <p class="kicker kicker--ink">{rrs.short} · Version {rrs.version}</p>
+      <h2 id="credit-title" class="credit__title">Official definition and founder credit</h2>
+      <blockquote class="credit__def"><p>{rrs.definition}</p></blockquote>
+      <p class="credit__by"><strong>{rrs.author}</strong> · Originator &amp; Developer · Boma’s Intellectual Academy (BIA JUPEB) · {introduced}</p>
+      <ul class="credit__close" role="list">{rrs.closing.map((c) => <li>{c}</li>)}</ul>
+      <p class="credit__fine">{rrs.foundation} {founder.nameNote}</p>
+      <div class="credit__ctas">
+        <a class="btn" href="/#apply" data-cta="rrs-apply">Enquire about JUPEB admission<Icon name="arrow-right" size={18} /></a>
+        <a class="btn btn--on-ink" href="/timetable" data-cta="rrs-timetable">Class timetable</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .section {
+    padding-block: var(--section);
+  }
+  .kicker {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: var(--s-3);
+  }
+  .kicker--ink {
+    color: var(--brass-light);
+  }
+  .h2 {
+    font-family: var(--serif);
+    font-size: var(--step-3);
+    font-weight: 400;
+    line-height: 1.08;
+    max-width: 26ch;
+    margin-bottom: var(--s-6);
+  }
+  .h2--sm {
+    font-size: var(--step-2);
+  }
+
+  /* Hero */
+  .rh {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--s-9) var(--s-8);
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .rh__inner {
+    display: grid;
+    gap: var(--s-5);
+    max-width: 62rem;
+  }
+  .rh__eyebrow {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brass-light);
+  }
+  .rh__title {
+    font-family: var(--serif);
+    font-size: var(--step-5);
+    font-weight: 360;
+    line-height: 0.95;
+  }
+  .rh__title em {
+    color: var(--brass-light);
+  }
+  .rh__lead {
+    font-size: var(--step-1);
+    line-height: 1.5;
+    max-width: 52rem;
+    color: var(--on-ink);
+  }
+  .rh__motto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-5);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: var(--step-1);
+    color: var(--brass-light);
+  }
+  .rh__credit {
+    color: var(--on-ink-muted);
+    font-size: var(--step--1);
+  }
+  .rh__ctas,
+  .credit__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
+
+  /* Principle */
+  .principle__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--s-8);
+    align-items: center;
+  }
+  .principle__quote p {
+    font-family: var(--serif);
+    font-size: var(--step-3);
+    line-height: 1.15;
+  }
+  .principle__quote footer {
+    margin-top: var(--s-4);
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    list-style: none;
+    padding: 0;
+    background: var(--line-strong);
+    border: 1px solid var(--line-strong);
+  }
+  .pillar {
+    display: grid;
+    gap: var(--s-1);
+    padding: var(--s-5);
+    background: var(--surface);
+  }
+  .pillar__n {
+    color: var(--crimson);
+    font-weight: 700;
+    font-size: var(--step--1);
+  }
+  .pillar__word {
+    font-family: var(--serif);
+    font-size: var(--step-2);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .pillar__text {
+    color: var(--muted);
+  }
+
+  /* Why */
+  .why {
+    background: var(--paper-2);
+  }
+  .why__grid,
+  .measure__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--s-5);
+    list-style: none;
+    padding: 0;
+  }
+  .why__item,
+  .measure__grid li {
+    padding-top: var(--s-4);
+    border-top: 2px solid var(--ink);
+  }
+  .why__item h3,
+  .measure__grid h3 {
+    font-size: var(--step-1);
+    font-weight: 700;
+    margin-bottom: var(--s-2);
+  }
+  .why__item p,
+  .measure__grid p {
+    color: var(--muted);
+  }
+
+  /* Cycle */
+  .cycle {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .cycle .h2 {
+    max-width: 30ch;
+  }
+  .clock {
+    display: flex;
+    gap: 3px;
+    height: 64px;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .clock__seg {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-width: 30px;
+    padding: 6px 8px;
+    background: var(--_c);
+  }
+  .clock__min {
+    font-weight: 700;
+    color: #fff;
+    font-size: 0.95rem;
+  }
+  .clock__seg--01, .stage--01 { --_c: #6b7280; }
+  .clock__seg--02, .stage--02 { --_c: #8a6a35; }
+  .clock__seg--03, .stage--03 { --_c: #a3162b; }
+  .clock__seg--04, .stage--04 { --_c: #2f6b55; }
+  .clock__seg--05, .stage--05 { --_c: #2b5aa8; }
+  .clock__seg--06, .stage--06 { --_c: #6a3fa0; }
+  .clock__note {
+    margin-top: var(--s-3);
+    color: var(--on-ink-muted);
+    font-size: var(--step--1);
+  }
+  .stages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-5);
+    margin-top: var(--s-7);
+    list-style: none;
+    padding: 0;
+  }
+  .stage {
+    padding: var(--s-5);
+    border-radius: var(--radius);
+    background: rgb(255 255 255 / 0.04);
+    border-top: 4px solid var(--_c);
+  }
+  .stage--03 {
+    background: rgb(163 22 43 / 0.18);
+  }
+  .stage__head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: var(--s-3);
+    margin-bottom: var(--s-4);
+  }
+  .stage__n {
+    font-weight: 700;
+    color: var(--on-ink-muted);
+  }
+  .stage__title {
+    font-family: var(--serif);
+    font-size: var(--step-1);
+    font-weight: 500;
+    line-height: 1.15;
+  }
+  .stage__min {
+    font-size: var(--step--1);
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--_c);
+    color: #fff;
+    white-space: nowrap;
+  }
+  .stage__points {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .stage__points dt {
+    font-weight: 700;
+  }
+  .stage__points dd {
+    color: var(--on-ink-muted);
+  }
+
+  /* How to read */
+  .howto__grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: var(--s-8);
+    align-items: start;
+  }
+  .howto__photo :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .howto__photo figcaption {
+    margin-top: var(--s-2);
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .howto__cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-6);
+  }
+  .howto__h {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding-bottom: var(--s-2);
+    margin-bottom: var(--s-4);
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .howto__list,
+  .roles {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .howto__list dt,
+  .roles dt {
+    font-weight: 700;
+  }
+  .howto__list dd,
+  .roles dd {
+    color: var(--muted);
+  }
+
+  /* Example */
+  .example {
+    position: relative;
+    overflow: hidden;
+    background: #1f3a31;
+    color: #eef0e6;
+  }
+  .example .kicker {
+    color: #f5d27a;
+  }
+  .example__steps {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-5);
+    list-style: none;
+    padding: 0;
+  }
+  .example__steps li {
+    padding: var(--s-5);
+    border: 1px dashed rgb(238 240 230 / 0.35);
+    border-radius: var(--radius);
+  }
+  .example__n {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-bottom: var(--s-3);
+    border: 2px solid #f5d27a;
+    border-radius: 50%;
+    color: #f5d27a;
+    font-weight: 700;
+  }
+  .example__steps h3 {
+    font-family: var(--serif);
+    font-size: var(--step-1);
+    font-weight: 500;
+    margin-bottom: var(--s-2);
+  }
+  .example__steps p {
+    color: #c9d4c6;
+  }
+  .example__formula {
+    position: absolute;
+    right: -0.05em;
+    bottom: -0.25em;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(6rem, 18vw, 16rem);
+    line-height: 1;
+    color: rgb(238 240 230 / 0.06);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  /* Preparation */
+  .prep {
+    background: var(--paper-2);
+  }
+  .prep__grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: var(--s-8);
+    align-items: start;
+  }
+  .prep__lead {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: var(--step-1);
+    margin: calc(var(--s-6) * -0.5) 0 var(--s-6);
+    color: var(--ink-2);
+  }
+  .prep__list {
+    display: grid;
+    gap: var(--s-5);
+    list-style: none;
+    padding: 0;
+    counter-reset: prep;
+  }
+  .prep__list li {
+    position: relative;
+    padding-left: 3rem;
+    counter-increment: prep;
+  }
+  .prep__list li::before {
+    content: counter(prep);
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--crimson);
+    color: #fff;
+    font-weight: 700;
+  }
+  .prep__list h3 {
+    font-weight: 700;
+    margin-bottom: var(--s-1);
+  }
+  .prep__list p {
+    color: var(--muted);
+  }
+  .roles {
+    padding: var(--s-5);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .roles__note {
+    margin-top: var(--s-3);
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  /* Credit */
+  .credit {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .credit__inner {
+    display: grid;
+    gap: var(--s-5);
+    max-width: 58rem;
+  }
+  .credit__title {
+    font-family: var(--serif);
+    font-size: var(--step-2);
+    font-weight: 400;
+  }
+  .credit__def p {
+    font-family: var(--serif);
+    font-size: var(--step-1);
+    line-height: 1.5;
+    padding-left: var(--s-5);
+    border-left: 3px solid var(--brass-light);
+  }
+  .credit__by {
+    color: var(--on-ink-muted);
+  }
+  .credit__by strong {
+    color: var(--on-ink);
+  }
+  .credit__close {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-5);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: var(--step-1);
+    color: var(--brass-light);
+  }
+  .credit__fine {
+    font-size: var(--step--1);
+    color: var(--on-ink-muted);
+    max-width: 52rem;
+  }
+
+  @media (max-width: 959px) {
+    .principle__grid,
+    .howto__grid,
+    .prep__grid {
+      grid-template-columns: 1fr;
+      gap: var(--s-6);
+    }
+    .why__grid,
+    .measure__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .stages,
+    .example__steps {
+      grid-template-columns: 1fr 1fr;
+    }
+    .howto__photo :global(img) {
+      aspect-ratio: 16 / 10;
+    }
+  }
+  @media (max-width: 599px) {
+    .why__grid,
+    .measure__grid,
+    .stages,
+    .example__steps,
+    .howto__cols {
+      grid-template-columns: 1fr;
+    }
+    .pillars {
+      grid-template-columns: 1fr 1fr;
+    }
+    .pillar {
+      padding: var(--s-4);
+    }
+    .clock {
+      height: 48px;
+    }
+    .clock__seg {
+      min-width: 22px;
+      padding: 4px 5px;
+    }
+    .clock__min {
+      font-size: 0.75rem;
+    }
+  }
+</style>

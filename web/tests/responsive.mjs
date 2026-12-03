@@ -1038,8 +1038,9 @@ for (const [name, url] of [['home', BASE], ['stories', STORIES]]) {
   });
   check(pos.order[0] === 'hero' && pos.order[1] === 'success', `homepage: Hall of Excellence follows the hero (${pos.order.slice(0, 4).join(' → ')})`);
   check(pos.hall < 844 * 1.3, `homepage: achievers start within ~1 phone screen (${Math.round(pos.hall)}px)`);
-  // Budget raised from 18 to 20 screens for the What’s on slider (Nov 2026); still well under the original 33.
-  check(pos.h < 844 * 20, `homepage: reduced scrolling on phones (${(pos.h / 844).toFixed(1)} screens, was 33)`);
+  // Budget raised from 18 to 20 screens for the What’s on slider (Nov 2026), then to 22 for the
+  // BIA-RRS band and the staff board, both requested by BIA (Dec 2026); still well under the original 33.
+  check(pos.h < 844 * 22, `homepage: reduced scrolling on phones (${(pos.h / 844).toFixed(1)} screens, was 33)`);
   check((await m.locator('#success [data-achiever]').count()) === aaa.length, 'homepage: AAA achiever cards come from records.json');
   check((await m.locator('#success a[href="/hall-of-excellence"]').count()) >= 1 && (await m.locator('header a[href="/hall-of-excellence"], #mobile-menu a[href="/hall-of-excellence"]').count()) >= 1, 'Hall of Excellence linked from the homepage band and the navigation');
   const hc = m.locator('.hall__carousel');

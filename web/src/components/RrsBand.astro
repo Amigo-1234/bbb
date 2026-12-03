@@ -1,0 +1,150 @@
+---
+/** Homepage band introducing the BIA Robotic Reading System; the full page is /robotic-reading-system. */
+import Icon from './Icon.astro';
+import { rrs, stages, totalMinutes } from '../data/rrs';
+---
+
+<section class="rrs" aria-labelledby="rrs-title">
+  <div class="wrap rrs__grid">
+    <div class="rrs__text">
+      <p class="rrs__kicker">New at BIA · {rrs.short} v{rrs.version}</p>
+      <h2 id="rrs-title" class="rrs__title">The BIA Robotic <em>Reading System.</em></h2>
+      <p class="rrs__def">{rrs.definition}</p>
+      <p class="rrs__credit">{rrs.credit}</p>
+    </div>
+
+    <div class="rrs__cycle">
+      <p class="rrs__label">One {totalMinutes}-minute session</p>
+      <ol class="rrs__stages" role="list">
+        {stages.map((s) => (
+          <li class={`rrs__stage rrs__stage--${s.n}`} style={`--w:${(s.minutes / totalMinutes) * 100}%`}>
+            <span class="rrs__bar" aria-hidden="true"></span>
+            <span class="rrs__name">{s.title}</span>
+            <span class="rrs__min num">{s.minutes} min</span>
+          </li>
+        ))}
+      </ol>
+      <a class="btn rrs__cta" href="/robotic-reading-system" data-cta="home-rrs">How BIA-RRS works<Icon name="arrow-right" size={18} /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rrs {
+    padding-block: var(--section);
+    background: var(--paper-2);
+    border-top: 1px solid var(--line);
+  }
+  .rrs__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--s-8);
+    align-items: center;
+  }
+  .rrs__text {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .rrs__kicker {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--crimson);
+  }
+  .rrs__title {
+    font-family: var(--serif);
+    font-size: var(--step-4);
+    font-weight: 380;
+    line-height: 1;
+  }
+  .rrs__title em {
+    color: var(--crimson);
+  }
+  .rrs__def {
+    font-size: var(--step-0);
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+  .rrs__credit {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--muted);
+  }
+  .rrs__cycle {
+    display: grid;
+    gap: var(--s-4);
+    padding: var(--s-6);
+    background: var(--ink);
+    color: var(--on-ink);
+    border-radius: var(--radius);
+  }
+  .rrs__label {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brass-light);
+  }
+  .rrs__stages {
+    display: grid;
+    gap: var(--s-3);
+    list-style: none;
+    padding: 0;
+  }
+  .rrs__stage {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px var(--s-3);
+  }
+  .rrs__bar {
+    grid-column: 1 / -1;
+    height: 8px;
+    border-radius: 99px;
+    background: rgb(255 255 255 / 0.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .rrs__bar::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: max(var(--w), 4%);
+    border-radius: inherit;
+    background: var(--_c);
+  }
+  .rrs__stage--01 { --_c: #9ca3af; }
+  .rrs__stage--02 { --_c: #d6b679; }
+  .rrs__stage--03 { --_c: #e2384f; }
+  .rrs__stage--04 { --_c: #4fa383; }
+  .rrs__stage--05 { --_c: #5b8ce0; }
+  .rrs__stage--06 { --_c: #a07ad6; }
+  .rrs__name {
+    font-weight: 600;
+  }
+  .rrs__min {
+    color: var(--on-ink-muted);
+    font-size: var(--step--1);
+  }
+  .rrs__cta {
+    justify-self: start;
+    margin-top: var(--s-2);
+  }
+  @media (max-width: 959px) {
+    .rrs__grid {
+      grid-template-columns: 1fr;
+      gap: var(--s-6);
+    }
+  }
+  @media (max-width: 599px) {
+    .rrs {
+      padding-block: var(--s-7);
+    }
+    .rrs__cycle {
+      padding: var(--s-5);
+    }
+    .rrs__stages {
+      gap: var(--s-2);
+    }
+  }
+</style>
