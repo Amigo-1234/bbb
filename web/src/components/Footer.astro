@@ -2,6 +2,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import Badge from './Badge.astro';
+import { motto, slogan } from '../data/identity';
 import { address, contacts, email, guides, office, portal, primaryContact, site, spaces, whatsapp } from '../data/site';
 ---
 
@@ -12,6 +13,7 @@ import { address, contacts, email, guides, office, portal, primaryContact, site,
       <p class="footer__band-text">
         <span class="footer__band-name">{site.parent}</span>
         <span>{site.descriptor}</span>
+        <span class="footer__motto">{motto}</span>
       </p>
     </div>
   </div>
@@ -25,6 +27,7 @@ import { address, contacts, email, guides, office, portal, primaryContact, site,
           <span class="footer__parent">{site.parent}</span>
         </span>
       </div>
+      <p class="footer__slogan">{slogan}</p>
       <p class="footer__line">
         A JUPEB academy and tutorial centre preparing Science and Non-Science students for Direct Entry into 200 Level.
       </p>
@@ -68,7 +71,7 @@ import { address, contacts, email, guides, office, portal, primaryContact, site,
         <li><a href="/about">About BIA JUPEB</a></li>
         <li><a href="/success-stories">Success stories</a></li>
         <li><a href="/services">JAMB, SAT registration &amp; other services</a></li>
-        <li><a href="/robotic-reading-system">BIA Robotic Reading System (BIA-RRS)</a></li>
+        <li><a href="/bia-robotic-reading-system">BIA Robotic Reading System (BIA-RRS)</a></li>
         <li><a href={portal.url} rel="noopener" target="_blank" data-cta="footer-portal">Register online ↗</a></li>
         <li><a href={spaces.url} rel="noopener" target="_blank" data-cta="footer-spaces">Accommodation — BIA Spaces ↗</a></li>
         <li><a href="/gallery">Gallery</a></li>
@@ -141,6 +144,18 @@ import { address, contacts, email, guides, office, portal, primaryContact, site,
     gap: 2px;
     font-size: var(--step--1);
     color: var(--on-red-muted);
+  }
+  .footer__motto {
+    margin-top: var(--s-1);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: var(--step-0);
+    color: #fff;
+  }
+  .footer__slogan {
+    margin-top: var(--s-3);
+    font-weight: 700;
+    color: var(--brass-light);
   }
   .footer__band-name {
     font-family: var(--serif);

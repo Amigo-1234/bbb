@@ -5,6 +5,7 @@ import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Badge from '../components/Badge.astro';
 import Icon from '../components/Icon.astro';
+import TeamStructure from '../components/TeamStructure.astro';
 import { departments, initials, team } from '../data/team';
 import { primaryContact } from '../data/site';
 
@@ -14,7 +15,7 @@ const groups = departments.map((d) => ({ ...d, people: team.filter((p) => p.depa
 <Base
   image={heroBgImg}
   title="Meet Our Team — Staff & Management | BIA JUPEB, Boma's Intellectual Academy"
-  description="The people behind BIA JUPEB: management, administration, tutors, student affairs and the brand team at Boma's Intellectual Academy, with each role's responsibilities."
+  description="The people behind BIA JUPEB: management, administration, tutors, student affairs and the brand team at Boma's Intellectual Academy, plus the academic structure and the 2026/2027 class and UNILAG SFS student representatives."
 >
   <section class="th" aria-labelledby="th-title">
     <HeroBg src={heroBgImg} position="center 30%" tone="red" />
@@ -31,6 +32,9 @@ const groups = departments.map((d) => ({ ...d, people: team.filter((p) => p.depa
     <div class="wrap">
       <ul class="tnav__list" role="list">
         {groups.map((g) => <li><a href={`#${g.id}`}>{g.label}</a></li>)}
+        <li><a href="#structure">Academic structure</a></li>
+        <li><a href="#representatives">Class reps</a></li>
+        <li><a href="#sfs-representatives">UNILAG SFS reps</a></li>
       </ul>
     </div>
   </nav>
@@ -73,6 +77,8 @@ const groups = departments.map((d) => ({ ...d, people: team.filter((p) => p.depa
       </div>
     </section>
   ))}
+
+  <TeamStructure />
 
   <section class="tcta" aria-labelledby="tcta-title" data-cta-zone>
     <div class="wrap tcta__inner">

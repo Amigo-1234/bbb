@@ -116,6 +116,11 @@
       "source": "/text.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/robotic-reading-system",
+      "destination": "/bia-robotic-reading-system",
+      "permanent": true
     }
   ]
 }

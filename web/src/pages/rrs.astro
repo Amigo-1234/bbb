@@ -1,0 +1,195 @@
+---
+/**
+ * BIA-RRS campaign landing page. Single screen, single call to action (join the WhatsApp group).
+ * noindex: it repeats /bia-robotic-reading-system, which is the page search engines should rank.
+ */
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import heroImg from '../assets/photos/phase6/p047.jpg';
+import lockup from '../assets/brand/bia-lockup.svg';
+import { rrs, rrsLanding, session, totalMinutes } from '../data/rrs';
+import { whatsapp } from '../data/site';
+
+// Until BIA supplies the group invite link, the button opens a chat with BIA's admissions line
+// instead, and says so. The link must come from BIA; never guess one.
+const hasLink = rrsLanding.whatsappGroup.startsWith('https://chat.whatsapp.com/');
+const groupHref = hasLink ? rrsLanding.whatsappGroup : whatsapp;
+const ctaLabel = hasLink ? rrsLanding.ctaLabel : 'Ask BIA about BIA-RRS on WhatsApp';
+---
+
+<Base
+  bare
+  noindex
+  title="Join the BIA Robotic Reading System (BIA-RRS) WhatsApp group | BIA JUPEB"
+  description={`${rrs.name}: ${rrsLanding.summary} Join BIA's WhatsApp group.`}
+  image={heroImg}
+>
+  <section class="lp" aria-labelledby="lp-title">
+    <div class="lp__bg" aria-hidden="true">
+      <Picture src={heroImg} formats={['avif', 'webp']} widths={[640, 1280]} sizes="100vw" alt="" loading="eager" />
+    </div>
+
+    <div class="lp__card">
+      <img class="lp__logo" src={lockup.src} width="120" height={Math.round((120 * lockup.height) / lockup.width)} alt="BIA — Boma’s Intellectual Academy" />
+      <p class="lp__eyebrow">New at BIA JUPEB · {rrs.short}</p>
+      <h1 id="lp-title" class="lp__title">The BIA Robotic <em>Reading System.</em></h1>
+      <p class="lp__summary">{rrsLanding.summary}</p>
+
+      <ol class="lp__cycle" aria-label={`One ${totalMinutes}-minute session`}>
+        {session.map((s) => (
+          <li class={`lp__seg lp__seg--${s.n}`} style={`flex-grow:${s.minutes}`}>
+            <span class="lp__segbar" aria-hidden="true"></span>
+            <span class="lp__segtext num">{s.minutes}′</span>
+          </li>
+        ))}
+      </ol>
+      <p class="lp__stages">{session.map((s) => s.title).join(' · ')} — {totalMinutes} minutes in all.</p>
+
+      <a class="lp__cta" href={groupHref} target="_blank" rel="noopener" data-cta="rrs-landing-whatsapp">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        {ctaLabel}
+      </a>
+
+      <p class="lp__motto">{rrs.motto.join(' • ')}</p>
+      <p class="lp__credit">Developed by {rrs.author}, {rrs.authorRole}.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lp {
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .lp__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .lp__bg :global(picture),
+  .lp__bg :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+  }
+  .lp__bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(21 23 30 / 0.78), rgb(21 23 30 / 0.94));
+  }
+  .lp__card {
+    display: grid;
+    gap: 16px;
+    width: min(100%, 560px);
+    text-align: center;
+    justify-items: center;
+  }
+  .lp__logo {
+    height: auto;
+    filter: brightness(0) invert(1);
+    opacity: 0.95;
+  }
+  .lp__eyebrow {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brass-light);
+  }
+  .lp__title {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 1.6rem + 4vw, 4rem);
+    font-weight: 380;
+    line-height: 0.98;
+  }
+  .lp__title em {
+    color: var(--brass-light);
+  }
+  .lp__summary {
+    font-size: var(--step-0);
+    line-height: 1.55;
+    color: #e4e2dc;
+  }
+  .lp__cycle {
+    display: flex;
+    gap: 3px;
+    width: 100%;
+    list-style: none;
+    padding: 0;
+    margin: 4px 0;
+  }
+  .lp__seg {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    flex-basis: 0;
+  }
+  .lp__segbar {
+    height: 10px;
+    border-radius: 99px;
+    background: var(--_c);
+  }
+  .lp__segtext {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--on-ink);
+  }
+  .lp__stages {
+    margin-top: -8px;
+    font-size: var(--step--1);
+    line-height: 1.5;
+    color: var(--on-ink-muted);
+  }
+  .lp__seg--1 { --_c: #d6b679; }
+  .lp__seg--2 { --_c: #e2384f; }
+  .lp__seg--3 { --_c: #4fa383; }
+  .lp__seg--4 { --_c: #5b8ce0; }
+  .lp__seg--5 { --_c: #a07ad6; }
+  .lp__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 58px;
+    padding: 14px 22px;
+    border-radius: 999px;
+    background: #25d366;
+    color: #0b2a17;
+    font-weight: 800;
+    font-size: 1.08rem;
+    text-decoration: none;
+    box-shadow: 0 10px 30px rgb(37 211 102 / 0.35);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+  .lp__cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgb(37 211 102 / 0.45);
+  }
+  .lp__cta:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+  .lp__motto {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--brass-light);
+  }
+  .lp__credit {
+    font-size: var(--step--1);
+    color: var(--on-ink-muted);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lp__cta { transition: none; }
+    .lp__cta:hover { transform: none; }
+  }
+</style>

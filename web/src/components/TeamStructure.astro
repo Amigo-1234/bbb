@@ -1,0 +1,386 @@
+---
+/** Team page: the BIA JUPEB academic hierarchy and the 2026/2027 student representatives. */
+import { founder } from '../data/identity';
+import { classReps, hierarchy, session, sfsReps } from '../data/representatives';
+import { rrs } from '../data/rrs';
+---
+
+<section class="ts ts--chart" id="structure" aria-labelledby="structure-title">
+  <div class="wrap">
+    <p class="ts__kicker">Academic structure · {session}</p>
+    <h2 id="structure-title" class="ts__title">How BIA JUPEB is organised.</h2>
+
+    <ol class="org" role="list">
+      <li class="org__node org__node--top">
+        <span class="org__role">{hierarchy.founder.role}</span>
+        <strong class="org__name">{hierarchy.founder.name}</strong>
+      </li>
+      <li class="org__node org__node--dir">
+        <span class="org__role">{hierarchy.director.role}</span>
+        <strong class="org__name">{hierarchy.director.name}</strong>
+      </li>
+      <li class="org__units-wrap">
+        <ul class="org__units" role="list">
+          {hierarchy.units.map((u) => (
+            <li class="org__unit">
+              <strong>{u.role}</strong>
+              <span class="num">{u.subjects.join(' • ')}</span>
+            </li>
+          ))}
+        </ul>
+      </li>
+      <li class="org__node org__node--students">
+        <strong class="org__name">{hierarchy.students}</strong>
+      </li>
+    </ol>
+    <p class="ts__fine">{founder.nameNote} BIA’s documents also style the founder as “Hon. Dr MedicBoma”.</p>
+  </div>
+</section>
+
+<section class="ts" id="representatives" aria-labelledby="reps-title">
+  <div class="wrap">
+    <p class="ts__kicker">Student representatives · {session} academic session</p>
+    <h2 id="reps-title" class="ts__title">{classReps.title}</h2>
+    <p class="ts__intro">{classReps.intro}</p>
+
+    <ul class="reps" role="list">
+      {classReps.classes.map((c) => (
+        <li class={`rep rep--${c.id}`}>
+          <h3 class="rep__class">{c.label}</h3>
+          <dl class="rep__people">
+            <div><dt>{c.lead.role}</dt><dd>{c.lead.name}</dd></div>
+            <div><dt>Assistant</dt><dd>{c.assistant}</dd></div>
+          </dl>
+          <p class="rep__text">{c.text}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="ts__note">{classReps.rrs} <a href={rrs.path}>About BIA-RRS</a></p>
+    <p class="ts__congrats">{classReps.closing}</p>
+  </div>
+</section>
+
+<section class="ts ts--sfs" id="sfs-representatives" aria-labelledby="sfs-title">
+  <div class="wrap">
+    <p class="ts__kicker">UNILAG School of Foundation Studies · {session}</p>
+    <h2 id="sfs-title" class="ts__title">{sfsReps.title}</h2>
+    <p class="ts__intro">{sfsReps.intro}</p>
+
+    <ul class="sfs" role="list">
+      {sfsReps.reps.map((r) => (
+        <li class={`sfs__rep rep--${r.id}`}>
+          <span class="sfs__label">{r.label}</span>
+          <strong class="sfs__name">{r.name}</strong>
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="ts__h3">Roles and responsibilities</h3>
+    <ol class="duties" role="list">
+      {sfsReps.duties.map(([t, d], i) => (
+        <li>
+          <span class="duties__n num">{i + 1}</span>
+          <div>
+            <h4>{t}</h4>
+            <p>{d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="ts__congrats">{sfsReps.closing}</p>
+  </div>
+</section>
+
+<style>
+  .ts {
+    padding-block: var(--s-8);
+    scroll-margin-top: 84px;
+  }
+  .ts--chart {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .ts--sfs {
+    background: var(--surface);
+  }
+  .ts__kicker {
+    margin-bottom: var(--s-2);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--crimson);
+  }
+  .ts--chart .ts__kicker {
+    color: var(--brass-light);
+  }
+  .ts__title {
+    margin-bottom: var(--s-5);
+    font-size: var(--step-3);
+    font-weight: 400;
+    line-height: 1.1;
+    max-width: 28ch;
+  }
+  .ts__intro {
+    max-width: 64ch;
+    margin-bottom: var(--s-6);
+    font-size: var(--step-0);
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+  .ts__fine {
+    margin-top: var(--s-6);
+    font-size: var(--step--1);
+    color: var(--on-ink-muted);
+    max-width: 70ch;
+  }
+
+  /* Org chart */
+  .org {
+    display: grid;
+    justify-items: center;
+    gap: var(--s-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .org > li {
+    position: relative;
+  }
+  .org > li + li::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: calc(var(--s-5) * -1);
+    width: 2px;
+    height: var(--s-5);
+    background: var(--brass-light);
+    opacity: 0.6;
+  }
+  .org__node {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    min-width: min(100%, 300px);
+    padding: var(--s-4) var(--s-6);
+    border-radius: var(--radius);
+    text-align: center;
+    background: rgb(255 255 255 / 0.06);
+    border: 1px solid rgb(255 255 255 / 0.16);
+  }
+  .org__node--top {
+    background: var(--bia-red);
+    border-color: var(--bia-red);
+  }
+  .org__node--dir {
+    border-color: var(--brass-light);
+  }
+  .org__node--students {
+    background: transparent;
+    border-style: dashed;
+  }
+  .org__role {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brass-light);
+  }
+  .org__node--top .org__role {
+    color: #fff;
+  }
+  .org__name {
+    font-family: var(--serif);
+    font-size: var(--step-1);
+    font-weight: 500;
+  }
+  .org__units-wrap {
+    width: 100%;
+  }
+  .org__units {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .org__unit {
+    display: grid;
+    gap: 4px;
+    padding: var(--s-4);
+    border-radius: var(--radius);
+    text-align: center;
+    background: rgb(255 255 255 / 0.06);
+    border-top: 3px solid var(--_c, var(--brass-light));
+  }
+  .org__unit:nth-child(1) { --_c: #4fa383; }
+  .org__unit:nth-child(2) { --_c: #5b8ce0; }
+  .org__unit:nth-child(3) { --_c: #d6b679; }
+  .org__unit:nth-child(4) { --_c: #e2384f; }
+  .org__unit span {
+    font-size: var(--step--1);
+    color: var(--on-ink-muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* Class reps */
+  .rep--science { --_c: #2f6b55; }
+  .rep--mathematics { --_c: #2b5aa8; }
+  .rep--arts { --_c: #8a6a35; }
+  .rep--commercial { --_c: #a3162b; }
+  .reps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rep {
+    display: grid;
+    align-content: start;
+    gap: var(--s-3);
+    padding: var(--s-5);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--_c);
+    border-radius: var(--radius);
+    background: var(--paper);
+  }
+  .rep__class {
+    font-size: var(--step-1);
+    font-weight: 700;
+    color: var(--_c);
+  }
+  .rep__people {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-3);
+  }
+  .rep__people dt {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .rep__people dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: var(--step-1);
+    line-height: 1.2;
+  }
+  .rep__text {
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .ts__note {
+    margin-top: var(--s-5);
+    padding: var(--s-4);
+    max-width: 72ch;
+    border-left: 3px solid var(--crimson);
+    background: var(--paper-2);
+  }
+  .ts__note a {
+    font-weight: 700;
+    color: var(--crimson);
+  }
+  .ts__congrats {
+    margin-top: var(--s-5);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: var(--step-1);
+    max-width: 60ch;
+  }
+
+  /* UNILAG SFS */
+  .sfs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-3);
+    margin: 0 0 var(--s-7);
+    padding: 0;
+    list-style: none;
+  }
+  .sfs__rep {
+    display: grid;
+    gap: 4px;
+    padding: var(--s-4);
+    border-radius: var(--radius);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--_c);
+  }
+  .sfs__label {
+    font-size: var(--step--1);
+    font-weight: 700;
+    color: var(--_c);
+  }
+  .sfs__name {
+    font-family: var(--serif);
+    font-size: var(--step-1);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .ts__h3 {
+    margin-bottom: var(--s-4);
+    font-size: var(--step--1);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .duties {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-4) var(--s-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .duties li {
+    display: flex;
+    gap: var(--s-3);
+    align-items: flex-start;
+  }
+  .duties__n {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--crimson);
+    color: #fff;
+    font-weight: 700;
+  }
+  .duties h4 {
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .duties p {
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  @media (max-width: 959px) {
+    .org__units,
+    .sfs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .reps,
+    .duties {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 479px) {
+    .ts {
+      padding-block: var(--s-7);
+    }
+    .rep__people {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .org__node {
+      padding: var(--s-3) var(--s-4);
+    }
+  }
+</style>

@@ -33,6 +33,10 @@ export const audiences = [
   },
 ];
 
+/** Official BIA motto and BIA JUPEB slogan, as approved by Hon. Dr MedicBoma (7 Dec 2026). */
+export const motto = 'Raising Academic Champions Through Discipline, Diligence and Intellectual Rigour.';
+export const slogan = 'Your Pathway to 200-Level University Admission.';
+
 /** V1 "Our Mission" (BIA's own words). The V1 "vision" is not used: it promises "guaranteed" success. */
 export const mission =
   'To help every student gain admission into their dream university through structured learning, discipline, and modern teaching methods.';

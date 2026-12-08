@@ -1,139 +1,158 @@
 /**
- * BIA Robotic Reading System (BIA-RRS), Version 2.1.
- * Source: BIA's own deck "BIA_Robotic_Reading_System_V2_1.pptx" and Hon. Dr MedicBoma's WhatsApp
- * messages to the site owner (2 Dec 2026). Wording follows the deck; nothing is added.
- * The deck's own caveats are kept: authorship credit is not a patent claim, and no effectiveness
- * claims are made before evidence is collected.
+ * BIA Robotic Reading System (BIA-RRS) — An Integrated Mastery-Learning Methodology, Version 2.4.
+ * Sources: Hon. Dr MedicBoma's website write-up (7 Dec 2026), "BIA_RRS_Official_Methodology_V2_4.pdf"
+ * and the "BIA-RRS SEO Guide" (Dec 2026). Wording follows BIA's own text; nothing is added.
+ * The write-up's own caveat is kept: effectiveness is still being evaluated.
  */
 
 export const rrs = {
   name: 'BIA Robotic Reading System',
   short: 'BIA-RRS',
-  version: '2.1',
-  introduced: '2026-11-28',
+  subtitle: 'An Integrated Mastery-Learning Methodology',
+  version: '2.4',
+  published: '2026-12-01',
   author: 'Hon. Dr MedicBoma',
-  credit: 'Initiated and developed by Hon. Dr MedicBoma of BIA JUPEB.',
+  authorRole: 'Founder/CEO, Boma’s Intellectual Academy (BIA)',
+  motto: ['Read', 'Understand', 'Recall', 'Apply', 'Master'],
+  path: '/bia-robotic-reading-system',
+  pdf: '/downloads/BIA-RRS-Official-Methodology-v2.4.pdf',
+  pdfLabel: 'Download Official BIA-RRS Methodology',
+  pdfSize: '2.8 MB',
+  seoTitle: 'BIA-RRS – Mastery Learning by Hon. Dr MedicBoma',
+  seoDescription:
+    'Discover BIA-RRS, a systematic mastery-learning methodology developed by Hon. Dr MedicBoma for focused reading, active recall and independent learning.',
+  keywords: ['BIA-RRS', 'BIA Robotic Reading System', 'Hon. Dr MedicBoma', 'mastery learning', 'robotic reading', 'active recall'],
   definition:
-    'The BIA Robotic Reading System is a structured, instructor-guided and distraction-free academic learning framework designed to develop conceptual understanding, concentration, independent reading discipline, active recall, long-term retention and academic mastery through guided preparation, intensive reading, assessment and continuous reinforcement.',
-  motto: ['Understand with clarity.', 'Read with discipline.', 'Recall with confidence.', 'Master with excellence.'],
-  principle:
-    'Effective learning begins with effective planning. A well-prepared instructor produces a more purposeful learning experience.',
-  closing: ['Understand before reading.', 'Read to remember.', 'Recall to retain.', 'Practise to master.'],
-  foundation:
-    'BIA-RRS combines guided instruction, focused reading, retrieval practice and feedback. Authorship credit is not a claim of patent or exclusive rights over these established methods.',
+    'The BIA Robotic Reading System (BIA-RRS) is a structured, systematic, instructor-guided and self-directed mastery-learning methodology developed by Hon. Dr MedicBoma to enhance concentration, conceptual understanding, knowledge retention, active recall, practical application and independent learning.',
+  closing: 'Don’t just read to finish. Read to understand, recall, apply and master.',
 };
 
-export const pillars = [
-  { word: 'Understand', text: 'Guided conceptual preparation' },
-  { word: 'Read', text: 'Disciplined independent study' },
-  { word: 'Recall', text: 'Retrieve without notes' },
-  { word: 'Master', text: 'Apply, correct and reinforce' },
+export const whatIs = [
+  'The methodology integrates advance learning preparation, structured summarisation, conceptual instruction, intensive timed reading, active recall, verification, reflection, assessment, corrective feedback and continuous repetition.',
+  'Rather than emphasising the number of hours spent reading, BIA-RRS focuses on the quality, effectiveness and measurable outcomes of learning.',
 ];
 
-export const why = [
-  { title: 'Understand first', text: 'Reduce the risk of reading unfamiliar material without comprehension.' },
-  { title: 'Focus deeply', text: 'Build sustained attention and independent study discipline.' },
-  { title: 'Recall actively', text: 'Retrieve knowledge without notes, rather than simply recognising it.' },
-  { title: 'Master progressively', text: 'Apply concepts, correct misconceptions and revisit learning over time.' },
+export const philosophy =
+  'Its fundamental philosophy is to enable learners to understand what they read, remember what they understand and effectively apply what they remember.';
+
+export const whyRobotic = [
+  'The term “Robotic” represents the systematic, disciplined, timed, consistent and distraction-free execution of the learning process.',
+  'It does not imply mechanical memorisation, excessive rigidity or cramming without understanding. Instead, it encourages learners to develop deliberate concentration, intellectual discipline and effective learning habits.',
 ];
 
-/** The six-stage Robotic Reading Cycle: about 60 minutes in class. */
-export const stages = [
+export const features = [
+  ['Advance Learning Preparation', 'Learning materials are prepared at least two days before instructor-guided mastery sessions, preferably three to six days in advance.'],
+  ['Advanced Learning Notes (ALN)', 'Comprehensive, concise and syllabus-aligned learning materials containing essential concepts, definitions, formulas, principles, diagrams and worked examples.'],
+  ['Advance Conceptual Instruction', 'Online or physical tutorials conducted before the scheduled mastery session.'],
+  ['Independent Summarisation', 'Learners are encouraged to prepare personal summaries and explain concepts in their own words.'],
+  ['Intensive Robotic Reading', 'Twenty minutes of focused, uninterrupted and stopwatch-controlled reading.'],
+  ['Active Recall, Verification and Reflection', 'Learners independently retrieve information, verify their understanding and identify areas of weakness.'],
+  ['Assessment and Application', 'Learners demonstrate their understanding through relevant questions and practical exercises.'],
+  ['Correction and Continuous Mastery', 'Identified weaknesses are addressed through corrective feedback, independent repetition and reassessment.'],
+] as const;
+
+/** The ten interconnected stages of the Continuous Mastery Learning Cycle. */
+export const cycle = [
+  'Topic Selection',
+  'Advanced Learning Preparation',
+  'Advance Teaching',
+  'Preliminary Study',
+  'Conceptual Reinforcement',
+  'Intensive Robotic Reading',
+  'Active Recall, Verification and Reflection',
+  'Assessment and Application',
+  'Correction and Mastery',
+  'Repetition and Retention',
+];
+
+export const cycleNote =
+  'These stages form a continuous learning cycle designed to promote meaningful understanding, effective knowledge retrieval and long-term retention.';
+
+export const modes = [
   {
-    n: '01',
-    title: 'Topic selection',
-    minutes: 2,
-    points: [
-      ['Specify the material', 'Confirm the subject, topic, subtopics and exact pages from the advance reading plan.'],
-      ['Define success', 'State what students should understand, remember, explain or calculate.'],
-      ['Match the scope', 'Select a manageable amount of material for 20 minutes of focused reading.'],
+    title: 'Instructor-Guided BIA-RRS',
+    text: [
+      'This mode is designed for teachers, tutors, lecturers, instructors and educational institutions.',
+      'Instructors prepare structured learning materials, provide advance conceptual explanations, supervise mastery sessions, conduct assessments and provide corrective feedback.',
     ],
   },
   {
-    n: '02',
-    title: 'Guided conceptual preparation',
-    minutes: 15,
-    points: [
-      ['Explain the concept', 'Use 10–20 minutes (15 minutes typical) to introduce principles and clarify difficult terms.'],
-      ['Simplify difficult areas', 'Explain equations, diagrams, definitions and common misconceptions; demonstrate examples.'],
-      ['Teach how to read', 'Point out key ideas, symbols, steps and relationships students should focus on.'],
-      ['Check readiness', 'Ask brief concept-check questions. Even formulas deserve an explanation of meaning and use.'],
+    title: 'Independent BIA-RRS',
+    text: [
+      'This mode empowers students and independent learners to implement the methodology without direct supervision.',
+      'Learners select their topics, prepare personal summaries, engage in intensive robotic reading, practise active recall, assess their understanding and correct identified weaknesses.',
     ],
   },
-  {
-    n: '03',
-    title: 'Intensive Robotic Reading',
-    minutes: 20,
-    points: [
-      ['20 minutes of focus', 'Students independently read the assigned notes in silence. Phones are put away.'],
-      ['Distraction-free environment', 'No side conversations or unnecessary interruptions. Normal movement, page turning and necessary note-taking are permitted.'],
-      ['Instructor models discipline', 'The instructor remains attentive, minimises interruptions and monitors engagement quietly.'],
-      ['Respect and wellbeing', 'Medical needs, accessibility accommodations and emergencies are allowed for. Discipline is proportionate — never physical immobility or humiliation.'],
-    ],
-  },
-  {
-    n: '04',
-    title: 'Active recall',
-    minutes: 5,
-    points: [['Close notes', 'Students write remembered definitions, formulas, diagrams or explanations independently.']],
-  },
-  {
-    n: '05',
-    title: 'Immediate assessment',
-    minutes: 10,
-    points: [['Short questions', 'Objective, theory and application questions aligned with the reading objectives.']],
-  },
-  {
-    n: '06',
-    title: 'Correction & mastery',
-    minutes: 8,
-    points: [['Correct and retry', 'Explain errors, address misconceptions and ask students to retry selected questions.']],
-  },
+];
+
+export const modesGoal =
+  'The ultimate objective is to develop learners who can independently organise, regulate and evaluate their own learning.';
+
+/** The recommended 60-minute mastery session. `n` drives the colour of each block. */
+export const session = [
+  { n: '1', title: 'Conceptual Reinforcement', short: 'Reinforce', minutes: 10 },
+  { n: '2', title: 'Intensive Robotic Reading', short: 'Robotic reading', minutes: 20 },
+  { n: '3', title: 'Active Recall, Verification and Reflection', short: 'Recall & verify', minutes: 10 },
+  { n: '4', title: 'Assessment and Application', short: 'Assess & apply', minutes: 15 },
+  { n: '5', title: 'Correction and Feedback', short: 'Correct', minutes: 5 },
 ] as const;
 
-export const totalMinutes = stages.reduce((n, s) => n + s.minutes, 0);
+export const totalMinutes = session.reduce((n, s) => n + s.minutes, 0);
 
-export const readingGuide = {
-  science: [
-    ['Definitions & laws', 'Understand meaning, essential keywords, conditions and applications.'],
-    ['Formulas & calculations', 'Identify symbols, units and assumptions; mentally reconstruct worked steps.'],
-    ['Biological processes & diagrams', 'Trace the sequence, label structures and explain functions.'],
-    ['Chemical reactions', 'Identify reactants, products, conditions, balancing and underlying principles.'],
-  ],
-  other: [
-    ['Literature', 'Connect themes, characters, events and literary techniques.'],
-    ['Government & CRS', 'Understand facts, chronology, relationships and significance.'],
-    ['Economics & Accounting', 'Connect definitions, graphs, assumptions, procedures and practical examples.'],
-  ],
-} as const;
+export const sessionNote =
+  'Advance preparation and extensive conceptual instruction take place before the mastery session.';
 
-export const example = {
-  title: 'Newton’s second law',
-  steps: [
-    ['Prepare', 'The tutor explains F = ma, where F is net force (N), m is mass (kg) and a is acceleration (m/s²), and shows a simple calculation.'],
-    ['Read & recall', 'Students read the assigned pages for 20 minutes, then close their notes and reconstruct the law, formula and units.'],
-    ['Assess & correct', '24 N acts on 6 kg, so a = F/m = 4 m/s². Then: why does the acceleration change when the mass changes?'],
-  ],
-} as const;
+/** Details from the Official Methodology (PDF). */
+export const recallSteps = ['Close', 'Recall', 'Reproduce', 'Verify', 'Reflect', 'Recall again'];
+export const readingRule = 'Natural movements, page turning, writing and comfortable posture are permitted.';
+export const retention = ['Same day', 'After 24 hours', 'After 48–72 hours', 'After 7 days', 'In subsequent weeks'];
+export const masteryRule = 'Completing a reading session does not automatically establish mastery. Mastery must be demonstrated.';
 
-/** Mandatory pre-session policy: planning happens outside the 60-minute cycle. */
-export const preparation = [
-  ['A plan, 24 hours ahead', 'Every assigned tutor — Science, Arts or Commercial — submits a reading plan to the Academic Director at least one day before the session.'],
-  ['Exact content and pages', 'Class, subject, course code, main topic, subtopics, approved notes or textbook, and the starting and ending pages: a realistic 20-minute reading load.'],
-  ['Prepared for understanding', 'Difficult concepts, learning objectives, guided explanations and assessment questions are identified in advance.'],
-  ['Reviewed and announced', 'The Academic Director checks syllabus alignment, page boundaries and difficulty, and the class is told the topic, notes and page range before the session.'],
-] as const;
+export const audience = [
+  'Primary and secondary school students.',
+  'JAMB, WAEC and NECO candidates.',
+  'JUPEB, IJMB and Cambridge A-Level students.',
+  'University undergraduates and postgraduate students.',
+  'Teachers, tutors, lecturers and educational institutions.',
+  'Professional examination candidates.',
+  'Independent and lifelong learners.',
+];
 
-export const roles = [
-  ['Academic Director', 'Coordinates topics, schedules sessions and reviews results across subjects.'],
-  ['Instructor', 'Submits the reading plan 24 hours ahead, guides understanding, supervises reading and assesses learning.'],
-  ['Students', 'Participate actively, respect silence, attempt recall and continue independent revision.'],
-  ['Management', 'Reviews pilot data, gathers feedback and refines the framework.'],
-] as const;
+export const foundation = [
+  'BIA-RRS integrates established educational principles, including mastery learning, retrieval practice, flipped classroom instruction, generative learning, metacognition, formative assessment, spaced practice and self-regulated learning.',
+  'Its distinctive contribution is the integration of these principles into a unified, systematic, timed, repeatable and measurable learning framework.',
+  'The effectiveness of the methodology will continue to be evaluated through documented implementation, academic assessments, knowledge-retention measurements and educational research.',
+];
 
-export const measurement = [
-  ['Baseline', 'A brief pre-test before selected pilot sessions records the topic and starting knowledge.'],
-  ['Immediate results', 'Recall and assessment scores, misconceptions and corrections are recorded.'],
-  ['Delayed checks', 'Selected questions are revisited after 24–48 hours and after seven days, without advance revision.'],
-  ['Fair evaluation', 'Equivalent questions are compared and progress is tracked across weeks — no claims of effectiveness before the evidence is in.'],
-] as const;
+export const vision = [
+  'To develop a generation of disciplined, focused, intellectually independent and academically competent learners who possess the ability to acquire, understand, retain, recall and apply knowledge effectively.',
+  'BIA-RRS is founded on the belief that education should not merely provide learners with information but should also equip them with the skills required to learn independently throughout their lives.',
+];
+
+export const download = [
+  'Explore the comprehensive BIA-RRS Official Methodology and Implementation Guide — Version 2.4, containing the complete learning framework, operational guidelines, practical academic examples, mastery-learning cycle and institutional implementation strategies.',
+  'The publication serves as a reference for students, educators, academic institutions, researchers and independent learners interested in implementing the methodology.',
+];
+
+export const developer = [
+  'Hon. Dr MedicBoma, Founder/CEO of Boma’s Intellectual Academy (BIA), developed the BIA Robotic Reading System as part of his commitment to educational innovation, academic excellence, intellectual development and independent learning.',
+  'Through BIA-RRS, he seeks to promote a structured approach to learning that extends beyond conventional reading and examination preparation towards sustainable academic mastery.',
+];
+
+/** BIA's own schedule, from the Official Methodology appendix. */
+export const atBia = {
+  when: 'Wednesdays, 2–6 pm',
+  from: '9 December 2026',
+  coordinator: 'Abolade Victor, Academic Director',
+};
+
+/**
+ * Campaign landing page /rrs (Palladium Innovations' brief, Dec 2026): one screen, no menu,
+ * header or footer, one call to action. The invite link must come from BIA — never guessed.
+ */
+export const rrsLanding = {
+  whatsappGroup: '',
+  ctaLabel: 'Join the BIA-RRS WhatsApp group',
+  summary:
+    'A 60-minute mastery session: reinforce the concept, read for 20 focused minutes, recall and verify without notes, then assess, apply and correct.',
+};

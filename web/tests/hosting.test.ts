@@ -29,6 +29,18 @@ test('every legacy .html redirect in vercel.json is in .htaccess with the same t
   }
 });
 
+test('every renamed-page redirect in vercel.json is in .htaccess with the same target', () => {
+  const renamed = vercel.redirects.filter((r: { source: string; has?: unknown }) => !r.has && !r.source.endsWith('.html'));
+  assert.ok(renamed.length >= 1);
+  const lines = htaccess.split('\n');
+  for (const { source, destination } of renamed) {
+    const escaped = source.replace(/[.\-]/g, (c: string) => '\\' + c);
+    const i = lines.findIndex((l) => l.includes(`\\s${escaped}/?[\\s?]`));
+    assert.ok(i >= 0, `${source} missing from .htaccess`);
+    assert.equal(lines[i + 1].trim(), `RewriteRule ^ https://%{HTTP_HOST}${destination} [R=301,L,NE]`, source);
+  }
+});
+
 test('.htaccess forces https, drops www and trailing slashes, and serves the 404 page', () => {
   assert.match(htaccess, /RewriteCond %\{HTTP_HOST\} \^www\\\.\(\.\+\)\$/);
   assert.match(htaccess, /RewriteCond %\{HTTPS\} !=on/);

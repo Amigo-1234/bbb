@@ -394,7 +394,8 @@ for (const [name, url] of [['home', BASE], ['stories', STORIES]]) {
     if (!existsSync(file)) return true;
     return hash ? !readFileSync(file, 'utf8').includes(`id="${hash}"`) : false;
   });
-  check(legacy.length === 20 && bad.length === 0, `all ${legacy.length} legacy redirects resolve ${bad.map((b) => b.source).join(', ')}`);
+  // 20 V1 .html addresses + renamed pages (Dec 2026: /robotic-reading-system → /bia-robotic-reading-system).
+  check(legacy.length === 21 && bad.length === 0, `all ${legacy.length} legacy redirects resolve ${bad.map((b) => b.source).join(', ')}`);
   // No legacy V1 / sensitive files in the build output
   const files = [];
   const walk = (d) => readdirSync(d).forEach((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : files.push(join(d, f).slice(dist.length))));
@@ -433,7 +434,10 @@ for (const [name, url] of [['home', BASE], ['stories', STORIES]]) {
   // Staff names approved for /team (some staff are also alumni; their unconsented results stay unpublished).
   const staffNames = JSON.parse(readFileSync(new URL('../content/team/team.json', import.meta.url), 'utf8')).people.map((x) => x.name);
   consentedWords.push(...staffNames.flatMap((n) => n.toLowerCase().replace(/[()]/g, '').split(/\s+/)));
-  const leaked = [...new Set(pendingNames.filter((n) => !n.toLowerCase().split(/\s+/).every((w) => consentedWords.includes(w)) && text.includes(n.toLowerCase())))];
+  // Whole words only: a name token such as "Bright" must not match CSS like "brightness".
+  const esc = (w) => w.replace(/[.*+?^$()|[\]\\{}]/g, '\\$&');
+  const hasWord = (n) => new RegExp('(^|[^a-z])' + esc(n.toLowerCase()) + '($|[^a-z])').test(text);
+  const leaked = [...new Set(pendingNames.filter((n) => !n.toLowerCase().split(/\s+/).every((w) => consentedWords.includes(w)) && hasWord(n)))];
   check(recs.length >= 43 && leaked.length === 0, `privacy: no unconsented student name (${pendingNames.length} name tokens) appears anywhere in the build ${leaked.slice(0, 5).join(', ')}`);
   check(!all.some((f) => /testii|originals|achievements/i.test(f)), 'privacy: no archived achievement image is emitted into the build');
   const publishedDir = new URL('../src/assets/achievements/published/', import.meta.url).pathname;
@@ -773,7 +777,9 @@ for (const [name, url] of [['home', BASE], ['stories', STORIES]]) {
   const forbidden = ['f684959125b3ca1ca4458e6bf8e95fd3', '17df33fd1d5fe9b23a991c1379992057']; // unredacted package + timetable originals
   const hashes = await Promise.all(files.filter((x) => /\.(jpe?g|png|webp|avif)$/.test(x)).map(md5));
   check(!hashes.some((h) => forbidden.includes(h)), 'unredacted originals (with bank details) are not in the build');
-  check(!files.some((x) => /\.(pdf|mov)$/i.test(x)), 'archived originals (PDF/MOV) are not published');
+  // The one approved download: BIA's own BIA-RRS methodology (Dec 2026). Nothing else may ship as PDF/MOV.
+  const approvedDownloads = ['downloads/BIA-RRS-Official-Methodology-v2.4.pdf'];
+  check(!files.some((x) => /\.(pdf|mov)$/i.test(x) && !approvedDownloads.some((a) => x.endsWith(a))), 'archived originals (PDF/MOV) are not published; only approved downloads');
 }
 
 // 11. Phase 6: photography, ribbon, Life at BIA gallery, private media, Core Web Vitals

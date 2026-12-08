@@ -1,22 +1,28 @@
 ---
-/** Homepage band introducing the BIA Robotic Reading System; the full page is /robotic-reading-system. */
+/** Homepage band introducing the BIA Robotic Reading System; the full page is rrs.path. */
+import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
-import { rrs, stages, totalMinutes } from '../data/rrs';
+import logo from '../assets/rrs/bia-rrs-logo.png';
+import { rrs, session, totalMinutes } from '../data/rrs';
 ---
 
 <section class="rrs" aria-labelledby="rrs-title">
   <div class="wrap rrs__grid">
     <div class="rrs__text">
-      <p class="rrs__kicker">New at BIA · {rrs.short} v{rrs.version}</p>
+      <div class="rrs__head">
+        <Picture class="rrs__logo" src={logo} formats={['avif', 'webp']} widths={[96, 192]} sizes="96px" alt="BIA-RRS logo" loading="lazy" />
+        <p class="rrs__kicker">{rrs.subtitle} · v{rrs.version}</p>
+      </div>
       <h2 id="rrs-title" class="rrs__title">The BIA Robotic <em>Reading System.</em></h2>
+      <p class="rrs__motto">{rrs.motto.join(' • ')}</p>
       <p class="rrs__def">{rrs.definition}</p>
-      <p class="rrs__credit">{rrs.credit}</p>
+      <p class="rrs__credit">Developed by {rrs.author}, {rrs.authorRole}.</p>
     </div>
 
     <div class="rrs__cycle">
-      <p class="rrs__label">One {totalMinutes}-minute session</p>
+      <p class="rrs__label">The {totalMinutes}-minute mastery session</p>
       <ol class="rrs__stages" role="list">
-        {stages.map((s) => (
+        {session.map((s) => (
           <li class={`rrs__stage rrs__stage--${s.n}`} style={`--w:${(s.minutes / totalMinutes) * 100}%`}>
             <span class="rrs__bar" aria-hidden="true"></span>
             <span class="rrs__name">{s.title}</span>
@@ -24,7 +30,7 @@ import { rrs, stages, totalMinutes } from '../data/rrs';
           </li>
         ))}
       </ol>
-      <a class="btn rrs__cta" href="/robotic-reading-system" data-cta="home-rrs">How BIA-RRS works<Icon name="arrow-right" size={18} /></a>
+      <a class="btn rrs__cta" href={rrs.path} data-cta="home-rrs">How BIA-RRS works<Icon name="arrow-right" size={18} /></a>
     </div>
   </div>
 </section>
@@ -65,6 +71,25 @@ import { rrs, stages, totalMinutes } from '../data/rrs';
     font-size: var(--step-0);
     line-height: 1.6;
     color: var(--ink-2);
+  }
+  .rrs__head {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+  .rrs__head :global(img) {
+    display: block;
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .rrs__motto {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: var(--step-1);
+    color: var(--crimson);
   }
   .rrs__credit {
     font-family: var(--serif);
@@ -113,12 +138,11 @@ import { rrs, stages, totalMinutes } from '../data/rrs';
     border-radius: inherit;
     background: var(--_c);
   }
-  .rrs__stage--01 { --_c: #9ca3af; }
-  .rrs__stage--02 { --_c: #d6b679; }
-  .rrs__stage--03 { --_c: #e2384f; }
-  .rrs__stage--04 { --_c: #4fa383; }
-  .rrs__stage--05 { --_c: #5b8ce0; }
-  .rrs__stage--06 { --_c: #a07ad6; }
+  .rrs__stage--1 { --_c: #d6b679; }
+  .rrs__stage--2 { --_c: #e2384f; }
+  .rrs__stage--3 { --_c: #4fa383; }
+  .rrs__stage--4 { --_c: #5b8ce0; }
+  .rrs__stage--5 { --_c: #a07ad6; }
   .rrs__name {
     font-weight: 600;
   }

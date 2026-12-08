@@ -1,0 +1,871 @@
+---
+/**
+ * BIA Robotic Reading System (BIA-RRS), Version 2.4: Hon. Dr MedicBoma's write-up published as
+ * readable text alongside the official PDF, per BIA's SEO guide (slug, title, description, button).
+ * The old address /robotic-reading-system redirects here (public/.htaccess, vercel.json).
+ */
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import HeroBg from '../components/HeroBg.astro';
+import Icon from '../components/Icon.astro';
+import heroImg from '../assets/photos/phase6/p047.jpg';
+import logo from '../assets/rrs/bia-rrs-logo.png';
+import cycleImg from '../assets/rrs/mastery-cycle.png';
+import { founder, motto } from '../data/identity';
+import { site } from '../data/site';
+import {
+  atBia, audience, cycle, cycleNote, developer, download, features, foundation, masteryRule, modes, modesGoal,
+  philosophy, readingRule, recallSteps, retention, rrs, session, sessionNote, totalMinutes, vision, whatIs, whyRobotic,
+} from '../data/rrs';
+
+const url = `${site.url}${rrs.path}`;
+
+const schema = [
+  {
+    '@type': 'LearningResource',
+    name: `${rrs.name} (${rrs.short})`,
+    alternateName: rrs.short,
+    headline: rrs.subtitle,
+    description: rrs.seoDescription,
+    abstract: rrs.definition,
+    keywords: rrs.keywords.join(', '),
+    version: rrs.version,
+    datePublished: rrs.published,
+    inLanguage: 'en-NG',
+    learningResourceType: 'Mastery-learning methodology',
+    timeRequired: `PT${totalMinutes}M`,
+    url,
+    image: `${site.url}${logo.src}`,
+    author: { '@type': 'Person', name: rrs.author, alternateName: [founder.name, founder.fullName], jobTitle: rrs.authorRole },
+    publisher: { '@type': 'EducationalOrganization', name: 'Boma’s Intellectual Academy (BIA)', url: site.url },
+    encoding: {
+      '@type': 'MediaObject',
+      name: 'BIA-RRS Official Methodology and Implementation Guide — Version 2.4',
+      encodingFormat: 'application/pdf',
+      contentUrl: `${site.url}${rrs.pdf}`,
+    },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: `${rrs.name} (${rrs.short})`, item: url },
+    ],
+  },
+];
+---
+
+<Base title={rrs.seoTitle} description={rrs.seoDescription} image={heroImg} schema={schema}>
+  <section class="rh" aria-labelledby="rh-title">
+    <HeroBg src={heroImg} position="center 45%" tone="ink" />
+    <div class="wrap rh__grid">
+      <div class="rh__text">
+        <p class="rh__eyebrow">{rrs.short} · Version {rrs.version} · December 2026</p>
+        <h1 id="rh-title" class="rh__title">BIA Robotic Reading System <em>({rrs.short})</em></h1>
+        <p class="rh__sub">{rrs.subtitle}</p>
+        <p class="rh__motto">{rrs.motto.join(' • ')}</p>
+        <p class="rh__credit">Developed by <strong>{rrs.author}</strong>, {rrs.authorRole}.</p>
+        <div class="ctas">
+          <a class="btn" href={rrs.pdf} download data-cta="rrs-hero-pdf"><Icon name="download" size={18} />{rrs.pdfLabel}</a>
+          <a class="btn btn--on-ink" href="#session" data-cta="rrs-hero-session">The {totalMinutes}-minute session</a>
+        </div>
+        <p class="rh__file">PDF · {rrs.pdfSize} · Official Methodology and Implementation Guide</p>
+      </div>
+      <div class="rh__logo">
+        <Picture src={logo} formats={['avif', 'webp']} widths={[280, 560]} sizes="(min-width: 960px) 280px, 200px" alt="BIA-RRS — BIA Robotic Reading System logo" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <!-- What is BIA-RRS? -->
+  <section class="section what" aria-labelledby="what-title">
+    <div class="wrap what__grid">
+      <div>
+        <p class="kicker">What is BIA-RRS?</p>
+        <h2 id="what-title" class="h2">Quality of learning, not hours spent reading.</h2>
+      </div>
+      <div class="prose">
+        <p class="prose__lead">{rrs.definition}</p>
+        {whatIs.map((p) => <p>{p}</p>)}
+        <blockquote class="pull"><p>{philosophy}</p></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why "Robotic"? -->
+  <section class="section why" aria-labelledby="why-title">
+    <div class="wrap why__grid">
+      <div>
+        <p class="kicker">Why is it called Robotic Reading?</p>
+        <h2 id="why-title" class="h2">Systematic, disciplined, timed — never mindless.</h2>
+      </div>
+      <div class="prose">
+        {whyRobotic.map((p) => <p>{p}</p>)}
+        <p class="why__rule"><Icon name="check" size={18} />{readingRule}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key features -->
+  <section class="section features" aria-labelledby="features-title">
+    <div class="wrap">
+      <p class="kicker">Key features of BIA-RRS</p>
+      <h2 id="features-title" class="h2">Eight features, one method.</h2>
+      <ol class="features__grid" role="list">
+        {features.map(([t, d], i) => (
+          <li class="feature">
+            <span class="feature__n num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- The cycle -->
+  <section class="section cyc" id="cycle" aria-labelledby="cycle-title">
+    <div class="wrap cyc__grid">
+      <figure class="cyc__fig">
+        <Picture src={cycleImg} formats={['avif', 'webp']} widths={[400, 720]} sizes="(min-width: 960px) 36vw, 88vw" alt={`The Continuous Mastery Learning Cycle: ${cycle.join(', ')}, around BIA-RRS.`} loading="lazy" />
+      </figure>
+      <div>
+        <p class="kicker">The Continuous Mastery Learning Cycle</p>
+        <h2 id="cycle-title" class="h2">Ten interconnected stages.</h2>
+        <ol class="cyc__list" role="list">
+          {cycle.map((c, i) => (
+            <li><span class="num">{String(i + 1).padStart(2, '0')}</span>{c}</li>
+          ))}
+        </ol>
+        <p class="cyc__note">{cycleNote}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The 60-minute session -->
+  <section class="section ses" id="session" aria-labelledby="session-title">
+    <div class="wrap">
+      <p class="kicker kicker--ink">The {totalMinutes}-minute mastery session</p>
+      <h2 id="session-title" class="h2">One hour, five activities.</h2>
+
+      <div class="clock" role="img" aria-label={`Session timeline: ${session.map((s) => `${s.title} ${s.minutes} minutes`).join(', ')}. Total ${totalMinutes} minutes.`}>
+        {session.map((s) => (
+          <span class={`clock__seg seg--${s.n}`} style={`flex-grow:${s.minutes}`}>
+            <span class="clock__min num">{s.minutes}′</span>
+          </span>
+        ))}
+      </div>
+
+      <div class="ses__grid">
+        <table class="ses__table">
+          <caption class="sr-only">The recommended BIA-RRS mastery session</caption>
+          <thead>
+            <tr><th scope="col">Learning activity</th><th scope="col">Duration</th></tr>
+          </thead>
+          <tbody>
+            {session.map((s) => (
+              <tr class={`seg--${s.n}`}>
+                <th scope="row"><span class="ses__dot" aria-hidden="true"></span>{s.title}</th>
+                <td class="num">{s.minutes} minutes</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Total duration</th><td class="num">{totalMinutes} minutes</td></tr>
+          </tfoot>
+        </table>
+
+        <div class="ses__side">
+          <p class="ses__note">{sessionNote}</p>
+          <div>
+            <h3 class="ses__h">Active recall, step by step</h3>
+            <ol class="chips" role="list">{recallSteps.map((r) => <li>{r}</li>)}</ol>
+          </div>
+          <div>
+            <h3 class="ses__h">Repetition and retention</h3>
+            <ol class="chips" role="list">{retention.map((r) => <li>{r}</li>)}</ol>
+          </div>
+          <p class="ses__rule">{masteryRule}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two modes -->
+  <section class="section modes" aria-labelledby="modes-title">
+    <div class="wrap">
+      <p class="kicker">Two modes of implementation</p>
+      <h2 id="modes-title" class="h2">With an instructor, or on your own.</h2>
+      <div class="modes__grid">
+        {modes.map((m, i) => (
+          <article class="mode">
+            <Icon name={i === 0 ? 'users' : 'book'} size={28} />
+            <h3>{m.title}</h3>
+            {m.text.map((p) => <p>{p}</p>)}
+          </article>
+        ))}
+      </div>
+      <p class="modes__goal">{modesGoal}</p>
+    </div>
+  </section>
+
+  <!-- Who can benefit + at BIA -->
+  <section class="section who" aria-labelledby="who-title">
+    <div class="wrap who__grid">
+      <div>
+        <p class="kicker">Who can benefit from BIA-RRS?</p>
+        <h2 id="who-title" class="h2">Not restricted to one discipline, institution or examination.</h2>
+        <p class="who__lead">The methodology can be adapted for:</p>
+        <ul class="who__list" role="list">
+          {audience.map((a) => <li><Icon name="check" size={18} />{a}</li>)}
+        </ul>
+      </div>
+      <aside class="atbia" aria-labelledby="atbia-title">
+        <p class="kicker">At BIA JUPEB</p>
+        <h3 id="atbia-title" class="atbia__title">Instructor-guided mastery sessions</h3>
+        <dl>
+          <div><dt>When</dt><dd>{atBia.when}</dd></div>
+          <div><dt>From</dt><dd>{atBia.from}</dd></div>
+          <div><dt>Coordinated by</dt><dd>{atBia.coordinator}</dd></div>
+        </dl>
+        <a class="btn" href="/#apply" data-cta="rrs-apply">Study with BIA JUPEB<Icon name="arrow-right" size={18} /></a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Foundation + vision -->
+  <section class="section found" aria-labelledby="found-title">
+    <div class="wrap found__grid">
+      <div class="prose">
+        <p class="kicker">Educational foundation</p>
+        <h2 id="found-title" class="h2 h2--sm">Established principles, one unified framework.</h2>
+        {foundation.map((p) => <p>{p}</p>)}
+      </div>
+      <div class="prose">
+        <p class="kicker">Our vision</p>
+        <h2 class="h2 h2--sm">Learners who can learn on their own.</h2>
+        {vision.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section class="section dl" id="download" aria-labelledby="dl-title">
+    <div class="wrap dl__inner">
+      <Icon name="download" size={40} />
+      <h2 id="dl-title" class="dl__title">Download the Official BIA-RRS Methodology</h2>
+      {download.map((p) => <p>{p}</p>)}
+      <a class="btn btn--white dl__btn" href={rrs.pdf} download data-cta="rrs-download-pdf"><Icon name="download" size={18} />{rrs.pdfLabel}</a>
+      <p class="dl__file">PDF · {rrs.pdfSize} · Version {rrs.version}</p>
+    </div>
+  </section>
+
+  <!-- About the developer -->
+  <section class="section dev" aria-labelledby="dev-title">
+    <div class="wrap dev__inner">
+      <p class="kicker kicker--ink">About the developer</p>
+      <h2 id="dev-title" class="dev__title">{rrs.author}</h2>
+      <p class="dev__role">{rrs.authorRole}</p>
+      {developer.map((p) => <p class="dev__p">{p}</p>)}
+      <hr />
+      <p class="dev__motto">{rrs.short} — {rrs.motto.join(' • ')}</p>
+      <p class="dev__close">{rrs.closing}</p>
+      <p class="dev__bia">Boma’s Intellectual Academy (BIA) — {motto}</p>
+      <p class="dev__fine">{founder.nameNote} BIA’s documents also style the founder as “{rrs.author}”.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .section {
+    padding-block: var(--section);
+  }
+  .kicker {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: var(--s-3);
+  }
+  .kicker--ink {
+    color: var(--brass-light);
+  }
+  .h2 {
+    font-family: var(--serif);
+    font-size: var(--step-3);
+    font-weight: 400;
+    line-height: 1.08;
+    max-width: 24ch;
+    margin-bottom: var(--s-6);
+  }
+  .h2--sm {
+    font-size: var(--step-2);
+  }
+  .prose {
+    display: grid;
+    gap: var(--s-4);
+    font-size: var(--step-0);
+    line-height: 1.65;
+    color: var(--ink-2);
+    max-width: 62ch;
+  }
+  .prose__lead {
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
+
+  /* Hero */
+  .rh {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--s-9) var(--s-8);
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .rh__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--s-8);
+    align-items: center;
+  }
+  .rh__text {
+    display: grid;
+    gap: var(--s-4);
+    min-width: 0;
+  }
+  .rh__eyebrow {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brass-light);
+  }
+  .rh__title {
+    font-family: var(--serif);
+    font-size: var(--step-5);
+    font-weight: 360;
+    line-height: 0.98;
+  }
+  .rh__title em {
+    color: var(--brass-light);
+    white-space: nowrap;
+  }
+  .rh__sub {
+    font-family: var(--serif);
+    font-size: var(--step-2);
+    line-height: 1.2;
+  }
+  .rh__motto {
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ff5a5a;
+  }
+  .rh__credit {
+    color: var(--on-ink-muted);
+  }
+  .rh__credit strong {
+    color: var(--on-ink);
+  }
+  .rh__file {
+    font-size: var(--step--1);
+    color: var(--on-ink-muted);
+  }
+  .rh__logo :global(img) {
+    display: block;
+    width: 280px;
+    height: auto;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.45);
+  }
+
+  /* What / why */
+  .what__grid,
+  .why__grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: var(--s-8);
+    align-items: start;
+  }
+  .pull {
+    margin-top: var(--s-3);
+    padding: var(--s-5);
+    border-left: 4px solid var(--crimson);
+    background: var(--paper-2);
+  }
+  .pull p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: var(--step-1);
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .why {
+    background: var(--paper-2);
+  }
+  .why__rule {
+    display: flex;
+    gap: var(--s-2);
+    align-items: flex-start;
+    padding: var(--s-4);
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .why__rule :global(svg) {
+    flex: none;
+    margin-top: 3px;
+    color: var(--crimson);
+  }
+
+  /* Features */
+  .features__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--s-4);
+    list-style: none;
+    padding: 0;
+  }
+  .feature {
+    display: grid;
+    align-content: start;
+    gap: var(--s-2);
+    padding: var(--s-5);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--crimson);
+    border-radius: var(--radius);
+  }
+  .feature__n {
+    font-weight: 700;
+    color: var(--crimson);
+    font-size: var(--step--1);
+  }
+  .feature h3 {
+    font-family: var(--serif);
+    font-size: var(--step-1);
+    font-weight: 500;
+    line-height: 1.15;
+  }
+  .feature p {
+    color: var(--muted);
+  }
+
+  /* Cycle */
+  .cyc {
+    background: var(--paper-2);
+  }
+  .cyc__grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: var(--s-8);
+    align-items: center;
+  }
+  .cyc__fig :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .cyc__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-2) var(--s-5);
+    list-style: none;
+    padding: 0;
+  }
+  .cyc__list li {
+    display: flex;
+    gap: var(--s-3);
+    align-items: baseline;
+    padding-block: var(--s-2);
+    border-bottom: 1px solid var(--line-strong);
+    font-weight: 600;
+  }
+  .cyc__list .num {
+    color: var(--crimson);
+    font-weight: 700;
+  }
+  .cyc__note {
+    margin-top: var(--s-5);
+    color: var(--muted);
+  }
+
+  /* Session */
+  .ses {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .seg--1 { --_c: #8a6a35; }
+  .seg--2 { --_c: #c8102e; }
+  .seg--3 { --_c: #2f6b55; }
+  .seg--4 { --_c: #2b5aa8; }
+  .seg--5 { --_c: #6a3fa0; }
+  .clock {
+    display: flex;
+    gap: 3px;
+    height: 64px;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .clock__seg {
+    display: flex;
+    align-items: flex-end;
+    min-width: 30px;
+    padding: 6px 8px;
+    background: var(--_c);
+  }
+  .clock__min {
+    font-weight: 700;
+    color: #fff;
+  }
+  .ses__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--s-8);
+    margin-top: var(--s-7);
+    align-items: start;
+  }
+  .ses__table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .ses__table th,
+  .ses__table td {
+    padding: var(--s-3) var(--s-2);
+    text-align: left;
+    border-bottom: 1px solid rgb(255 255 255 / 0.14);
+  }
+  .ses__table thead th {
+    font-size: var(--step--1);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brass-light);
+  }
+  .ses__table tbody th {
+    font-weight: 600;
+  }
+  .ses__table td {
+    text-align: right;
+    white-space: nowrap;
+    color: var(--on-ink-muted);
+  }
+  .ses__table tfoot th,
+  .ses__table tfoot td {
+    font-weight: 700;
+    color: var(--on-ink);
+    border-bottom: 0;
+  }
+  .ses__dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: var(--s-2);
+    border-radius: 50%;
+    background: var(--_c);
+  }
+  .ses__side {
+    display: grid;
+    gap: var(--s-5);
+  }
+  .ses__note {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: var(--step-1);
+    line-height: 1.4;
+  }
+  .ses__h {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brass-light);
+    margin-bottom: var(--s-2);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    list-style: none;
+    padding: 0;
+  }
+  .chips li {
+    padding: 4px 12px;
+    border-radius: 99px;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    font-size: var(--step--1);
+  }
+  .ses__rule {
+    padding: var(--s-4);
+    border-left: 3px solid #ff5a5a;
+    background: rgb(255 255 255 / 0.05);
+    font-weight: 600;
+  }
+
+  /* Modes */
+  .modes__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-5);
+  }
+  .mode {
+    display: grid;
+    align-content: start;
+    gap: var(--s-3);
+    padding: var(--s-6);
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .mode :global(svg) {
+    color: var(--crimson);
+  }
+  .mode h3 {
+    font-family: var(--serif);
+    font-size: var(--step-2);
+    font-weight: 500;
+  }
+  .mode p {
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .modes__goal {
+    margin-top: var(--s-6);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: var(--step-1);
+    max-width: 50ch;
+  }
+
+  /* Who */
+  .who {
+    background: var(--paper-2);
+  }
+  .who__grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: var(--s-8);
+    align-items: start;
+  }
+  .who__lead {
+    margin-bottom: var(--s-3);
+    color: var(--muted);
+  }
+  .who__list {
+    display: grid;
+    gap: var(--s-3);
+    list-style: none;
+    padding: 0;
+  }
+  .who__list li {
+    display: flex;
+    gap: var(--s-2);
+    align-items: flex-start;
+    font-weight: 600;
+  }
+  .who__list :global(svg) {
+    flex: none;
+    margin-top: 3px;
+    color: var(--crimson);
+  }
+  .atbia {
+    display: grid;
+    gap: var(--s-4);
+    padding: var(--s-6);
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--crimson);
+  }
+  .atbia__title {
+    font-family: var(--serif);
+    font-size: var(--step-2);
+    font-weight: 500;
+    line-height: 1.1;
+  }
+  .atbia dl {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .atbia dt {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .atbia dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .atbia .btn {
+    justify-self: start;
+  }
+
+  /* Foundation */
+  .found__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-8);
+    align-items: start;
+  }
+  .found .prose .h2 {
+    margin-bottom: var(--s-2);
+  }
+
+  /* Download */
+  .dl {
+    background: var(--bia-red-deep);
+    color: var(--on-red);
+  }
+  .dl__inner {
+    display: grid;
+    justify-items: center;
+    gap: var(--s-4);
+    max-width: 48rem;
+    text-align: center;
+  }
+  .dl__title {
+    font-family: var(--serif);
+    font-size: var(--step-3);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+  .dl__inner p {
+    line-height: 1.6;
+  }
+  .dl__btn {
+    margin-top: var(--s-2);
+  }
+  .dl .dl__file {
+    font-size: var(--step--1);
+    opacity: 0.8;
+  }
+
+  /* Developer */
+  .dev {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .dev__inner {
+    display: grid;
+    gap: var(--s-4);
+    max-width: 52rem;
+  }
+  .dev__title {
+    font-family: var(--serif);
+    font-size: var(--step-3);
+    font-weight: 400;
+  }
+  .dev__role {
+    margin-top: calc(var(--s-3) * -1);
+    color: var(--brass-light);
+    font-weight: 600;
+  }
+  .dev__p {
+    line-height: 1.65;
+    color: var(--on-ink);
+  }
+  .dev hr {
+    border: 0;
+    border-top: 1px solid rgb(255 255 255 / 0.18);
+    margin-block: var(--s-3);
+  }
+  .dev__motto {
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ff5a5a;
+  }
+  .dev__close {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: var(--step-2);
+    line-height: 1.2;
+  }
+  .dev__bia {
+    font-weight: 600;
+    color: var(--brass-light);
+  }
+  .dev__fine {
+    font-size: var(--step--1);
+    color: var(--on-ink-muted);
+  }
+
+  @media (max-width: 1099px) {
+    .features__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 959px) {
+    .rh__grid,
+    .what__grid,
+    .why__grid,
+    .cyc__grid,
+    .ses__grid,
+    .who__grid,
+    .found__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-6);
+    }
+    .rh__logo {
+      order: -1;
+    }
+    .rh__logo :global(img) {
+      width: 160px;
+      border-radius: 18px;
+    }
+    .cyc__fig {
+      max-width: 460px;
+    }
+  }
+  @media (max-width: 599px) {
+    .features__grid,
+    .modes__grid,
+    .cyc__list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .rh {
+      padding-block: var(--s-8) var(--s-7);
+    }
+    .rh__logo :global(img) {
+      width: 120px;
+    }
+    .mode,
+    .atbia {
+      padding: var(--s-5);
+    }
+    .clock {
+      height: 48px;
+    }
+    .clock__seg {
+      min-width: 26px;
+      padding: 4px 5px;
+    }
+    .clock__min {
+      font-size: 0.8rem;
+    }
+    .ses__table th,
+    .ses__table td {
+      padding-inline: 0;
+    }
+    .ctas .btn,
+    .dl__btn {
+      white-space: normal;
+      text-align: center;
+      line-height: 1.25;
+    }
+  }
+</style>

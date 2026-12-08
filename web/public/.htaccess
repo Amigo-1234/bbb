@@ -62,6 +62,9 @@ RewriteCond %{THE_REQUEST} \s/keep\.html[\s?]
 RewriteRule ^ https://%{HTTP_HOST}/ [R=301,L,NE]
 RewriteCond %{THE_REQUEST} \s/text\.html[\s?]
 RewriteRule ^ https://%{HTTP_HOST}/ [R=301,L,NE]
+# Renamed pages (Dec 2026). The optional slash catches /old-page/ in one hop.
+RewriteCond %{THE_REQUEST} \s/robotic\-reading\-system/?[\s?]
+RewriteRule ^ https://%{HTTP_HOST}/bia-robotic-reading-system [R=301,L,NE]
 
 # 4. One address per page: /fees/ -> /fees (the homepage "/" is left alone).
 RewriteCond %{THE_REQUEST} \s/([^?\s]+?)/+(\?[^\s]*)?\s

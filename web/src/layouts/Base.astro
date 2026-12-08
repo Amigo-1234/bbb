@@ -26,9 +26,11 @@ interface Props {
   image?: ImageMetadata;
   /** Extra JSON-LD objects for this page (the organisation is always included first). */
   schema?: Record<string, unknown>[];
+  /** Landing page: no header, menu or footer (and no skip link to a menu that isn't there). */
+  bare?: boolean;
 }
 
-const { title, description, noindex = false, motion = false, overlayHeader = false, image, schema = [] } = Astro.props;
+const { title, description, noindex = false, motion = false, overlayHeader = false, image, schema = [], bare = false } = Astro.props;
 // 1200×630 share image (Open Graph / Twitter / search previews).
 const share = await getImage({ src: image ?? defaultShare, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const shareUrl = new URL(share.src, site.url).href;
@@ -120,11 +122,11 @@ const org = {
     }
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <Header overlay={overlayHeader} />
+    {!bare && <a class="skip-link" href="#main">Skip to content</a>}
+    {!bare && <Header overlay={overlayHeader} />}
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    {!bare && <Footer />}
   </body>
 </html>

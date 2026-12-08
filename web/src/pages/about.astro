@@ -4,7 +4,7 @@
  * site (src/data/identity.ts, src/data/site.ts) — nothing new is claimed here.
  */
 import DocPage from '../components/DocPage.astro';
-import { audiences, founder, mission, offers } from '../data/identity';
+import { audiences, founder, mission, motto, offers, slogan } from '../data/identity';
 import { address, email, office, site } from '../data/site';
 ---
 
@@ -22,6 +22,8 @@ import { address, email, office, site } from '../data/site';
     {' '}{site.programmeLength}, with physical classes at our tutorial centre in Akoka, near the University of Lagos, and
     online lessons for students who cannot attend in person.
   </p>
+  <p class="note"><strong>Our motto:</strong> {motto}</p>
+  <p class="note"><strong>BIA JUPEB:</strong> {slogan}</p>
   <p class="note"><strong>Our mission:</strong> {mission}</p>
 
   <h2>What we offer</h2>
