@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://biajupeb.com.ng/</loc><lastmod>2026-12-03</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url><loc>https://biajupeb.com.ng/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://biajupeb.com.ng/about</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://biajupeb.com.ng/success-stories</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://biajupeb.com.ng/fees</loc><lastmod>2026-10-13</lastmod></url>
@@ -16,7 +16,19 @@
   <url><loc>https://biajupeb.com.ng/guides/jupeb-vs-ijmb</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://biajupeb.com.ng/guides/awaiting-result-jupeb-2026</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://biajupeb.com.ng/guides/jupeb-past-questions</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://biajupeb.com.ng/bia-robotic-reading-system</loc><lastmod>2026-12-08</lastmod></url>
+  <url>
+    <loc>https://biajupeb.com.ng/bia-robotic-reading-system</loc>
+    <lastmod>2026-12-10</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://biajupeb.com.ng/media/bia-rrs-in-action.jpg</video:thumbnail_loc>
+      <video:title>The BIA Robotic Reading System (BIA-RRS) in action</video:title>
+      <video:description>BIA JUPEB students during a 45-minute intensive reading session with phones off, using the BIA Robotic Reading System (BIA-RRS) at Boma’s Intellectual Academy.</video:description>
+      <video:content_loc>https://biajupeb.com.ng/media/bia-rrs-in-action.mp4</video:content_loc>
+      <video:duration>48</video:duration>
+      <video:publication_date>2026-12-10</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
   <url><loc>https://biajupeb.com.ng/services</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://biajupeb.com.ng/privacy</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://biajupeb.com.ng/cookies</loc><lastmod>2026-11-13</lastmod></url>

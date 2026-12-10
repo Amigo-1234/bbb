@@ -18,10 +18,12 @@ export const rrs = {
   pdf: '/downloads/BIA-RRS-Official-Methodology-v2.4.pdf',
   pdfLabel: 'Download Official BIA-RRS Methodology',
   pdfSize: '2.8 MB',
+  pronunciation: 'BEE-arz',
+  pronunciationNote: 'Say it smoothly as one word, with the stress on BEE.',
   seoTitle: 'BIA-RRS – Mastery Learning by Hon. Dr MedicBoma',
   seoDescription:
     'Discover BIA-RRS, a systematic mastery-learning methodology developed by Hon. Dr MedicBoma for focused reading, active recall and independent learning.',
-  keywords: ['BIA-RRS', 'BIA Robotic Reading System', 'Hon. Dr MedicBoma', 'mastery learning', 'robotic reading', 'active recall'],
+  keywords: ['BIA-RRS', 'BIA Robotic Reading System', 'Hon. Dr MedicBoma', 'mastery learning', 'robotic reading', 'active recall', 'mini active recall', 'intensive reading', 'JUPEB study method', 'BEE-arz'],
   definition:
     'The BIA Robotic Reading System (BIA-RRS) is a structured, systematic, instructor-guided and self-directed mastery-learning methodology developed by Hon. Dr MedicBoma to enhance concentration, conceptual understanding, knowledge retention, active recall, practical application and independent learning.',
   closing: 'Don’t just read to finish. Read to understand, recall, apply and master.',
@@ -138,6 +140,78 @@ export const developer = [
   'Hon. Dr MedicBoma, Founder/CEO of Boma’s Intellectual Academy (BIA), developed the BIA Robotic Reading System as part of his commitment to educational innovation, academic excellence, intellectual development and independent learning.',
   'Through BIA-RRS, he seeks to promote a structured approach to learning that extends beyond conventional reading and examination preparation towards sustainable academic mastery.',
 ];
+
+/**
+ * "BIA Robotic Reading System (BIA-RRS) in Practice" — Hon. Dr MedicBoma's classroom routine
+ * (WhatsApp text and two-page PDF, 10 Dec 2026), with the first JUPEB session's video.
+ */
+export const practice = {
+  title: 'BIA Robotic Reading System (BIA-RRS) in Practice',
+  pdf: '/downloads/BIA-RRS-in-Practice.pdf',
+  pdfSize: '91 KB',
+  intro: [
+    'The BIA Robotic Reading System (BIA-RRS) is a structured study method that combines focused reading, active recall, clarification, and practice. At the centre of the method is mini active recall. After reading one paragraph, key point, or formula, the learner looks away and explains it silently in their own words. This helps them identify what they understand and what they still need to clarify.',
+  ],
+  minimum:
+    'The proposed minimum for intensive reading is 20 minutes. The reading period can be extended to suit the scope and difficulty of the topic. In our JUPEB classroom session, students spent 45 minutes on this stage. The 20-minute minimum applies to the intensive reading stage itself. It is followed by clarification, written recall, assessment, and an assignment.',
+  steps: [
+    {
+      title: 'Prepare the notes and demonstrate the method',
+      text: [
+        'Choose a topic and prepare a concise summary of its key points. Include worked examples, diagrams, or formulas wherever they help explain the material. For formulas, show what the symbols mean, when the formula applies, and how to use it.',
+        'In our classroom session, we spent 10–15 minutes introducing the concepts and demonstrating mini active recall. Students used printed or handwritten notes so they could switch off their phones during the reading period.',
+      ],
+    },
+    {
+      title: 'Practise intensive reading with mini active recall',
+      text: ['The learner repeats this routine throughout the reading period:'],
+      routine: [
+        ['Read one point silently.', 'Focus on a single paragraph, definition, principle, or formula.'],
+        ['Look away and explain it from memory.', 'Ask yourself, “What does this mean?” Explain the idea silently in your own words. For a formula, recall what it calculates and when to use it.'],
+        ['Check and correct.', 'Look back at the notes, then try again if you missed something.'],
+        ['Jot down questions and continue.', 'If a point is still unclear, write down a specific question to revisit after the timer ends.'],
+      ],
+      after: 'If your mind wanders, return to the last point you understood and repeat the routine from there.',
+    },
+    {
+      title: 'Clarify questions immediately after reading',
+      text: [
+        'When the reading period ends, students raise the questions they wrote down. During our classroom session, Hon. Dr MedicBoma addressed each question the students asked. Learners can also use Google or an AI tool at this stage to research specific points they found difficult. After getting an explanation, they can check their understanding by restating the idea in their own words.',
+      ],
+    },
+    {
+      title: 'Write a summary from memory for 5–10 minutes',
+      text: [
+        'After clarification, students close their notes and independently write what they understood. They can include key ideas, formulas, examples, or diagrams they remember. This is general active recall. Students bring together the ideas from the whole section they studied.',
+        'The instructor marks the summaries, points out omissions or misunderstandings, and explains the corrections. Learners studying independently can compare their written summary with their original notes after the timer ends.',
+      ],
+    },
+    {
+      title: 'Apply what was learnt through a quiz and an assignment',
+      text: [
+        'Students answer multiple-choice questions on the selected topic to check their understanding and ability to apply it. A follow-up assignment gives them another opportunity to use what they learnt independently.',
+      ],
+    },
+  ],
+  example: {
+    title: 'Example from JUPEB Physics',
+    text: 'In our JUPEB Physics session, for example, a student could read about distance and displacement, look away and explain each term, then write down why a change of direction was confusing. After clarification, the student could reconstruct the distinction in their written summary and apply it to a new problem in the quiz or assignment.',
+  },
+  video: {
+    src: '/media/bia-rrs-in-action.mp4',
+    /** Stable thumbnail URL for search engines (the page itself shows an optimised WebP). */
+    poster: '/media/bia-rrs-in-action.jpg',
+    width: 720,
+    height: 1280,
+    seconds: 48,
+    size: '9.5 MB',
+    uploaded: '2026-12-10',
+    title: 'The BIA Robotic Reading System (BIA-RRS) in action',
+    onScreen: '45 minutes. Phones off. How much can you explain from memory?',
+    description:
+      'BIA JUPEB students during a 45-minute intensive reading session with phones off, using the BIA Robotic Reading System (BIA-RRS) at Boma’s Intellectual Academy.',
+  },
+};
 
 /** BIA's own schedule, from the Official Methodology appendix. */
 export const atBia = {

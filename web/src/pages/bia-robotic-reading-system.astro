@@ -4,21 +4,38 @@
  * readable text alongside the official PDF, per BIA's SEO guide (slug, title, description, button).
  * The old address /robotic-reading-system redirects here (public/.htaccess, vercel.json).
  */
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import HeroBg from '../components/HeroBg.astro';
 import Icon from '../components/Icon.astro';
 import heroImg from '../assets/photos/phase6/p047.jpg';
 import logo from '../assets/rrs/bia-rrs-logo.png';
 import cycleImg from '../assets/rrs/mastery-cycle.png';
+import posterSrc from '../assets/rrs/in-action-poster.jpg';
 import { founder, motto } from '../data/identity';
 import { site } from '../data/site';
 import {
   atBia, audience, cycle, cycleNote, developer, download, features, foundation, masteryRule, modes, modesGoal,
-  philosophy, readingRule, recallSteps, retention, rrs, session, sessionNote, totalMinutes, vision, whatIs, whyRobotic,
+  philosophy, practice, readingRule, recallSteps, retention, rrs, session, sessionNote, totalMinutes, vision, whatIs, whyRobotic,
 } from '../data/rrs';
 
 const url = `${site.url}${rrs.path}`;
+const poster = await getImage({ src: posterSrc, format: 'webp', width: 720 });
+const v = practice.video;
+
+const videoSchema = {
+  '@type': 'VideoObject',
+  '@id': `${url}#video`,
+  name: v.title,
+  description: v.description,
+  thumbnailUrl: `${site.url}${v.poster}`,
+  uploadDate: v.uploaded,
+  duration: `PT${v.seconds}S`,
+  contentUrl: `${site.url}${v.src}`,
+  embedUrl: `${url}#in-practice`,
+  inLanguage: 'en-NG',
+  publisher: { '@type': 'EducationalOrganization', name: 'Boma’s Intellectual Academy (BIA)', url: site.url },
+};
 
 const schema = [
   {
@@ -38,13 +55,23 @@ const schema = [
     image: `${site.url}${logo.src}`,
     author: { '@type': 'Person', name: rrs.author, alternateName: [founder.name, founder.fullName], jobTitle: rrs.authorRole },
     publisher: { '@type': 'EducationalOrganization', name: 'Boma’s Intellectual Academy (BIA)', url: site.url },
-    encoding: {
-      '@type': 'MediaObject',
-      name: 'BIA-RRS Official Methodology and Implementation Guide — Version 2.4',
-      encodingFormat: 'application/pdf',
-      contentUrl: `${site.url}${rrs.pdf}`,
-    },
+    video: { '@id': `${url}#video` },
+    encoding: [
+      {
+        '@type': 'MediaObject',
+        name: 'BIA-RRS Official Methodology and Implementation Guide — Version 2.4',
+        encodingFormat: 'application/pdf',
+        contentUrl: `${site.url}${rrs.pdf}`,
+      },
+      {
+        '@type': 'MediaObject',
+        name: practice.title,
+        encodingFormat: 'application/pdf',
+        contentUrl: `${site.url}${practice.pdf}`,
+      },
+    ],
   },
+  videoSchema,
   {
     '@type': 'BreadcrumbList',
     itemListElement: [
@@ -62,12 +89,13 @@ const schema = [
       <div class="rh__text">
         <p class="rh__eyebrow">{rrs.short} · Version {rrs.version} · December 2026</p>
         <h1 id="rh-title" class="rh__title">BIA Robotic Reading System <em>({rrs.short})</em></h1>
+        <p class="rh__say">{rrs.short} (pronounced “{rrs.pronunciation}”) stands for BIA Robotic Reading System.</p>
         <p class="rh__sub">{rrs.subtitle}</p>
         <p class="rh__motto">{rrs.motto.join(' • ')}</p>
         <p class="rh__credit">Developed by <strong>{rrs.author}</strong>, {rrs.authorRole}.</p>
         <div class="ctas">
           <a class="btn" href={rrs.pdf} download data-cta="rrs-hero-pdf"><Icon name="download" size={18} />{rrs.pdfLabel}</a>
-          <a class="btn btn--on-ink" href="#session" data-cta="rrs-hero-session">The {totalMinutes}-minute session</a>
+          <a class="btn btn--on-ink" href="#in-practice" data-cta="rrs-hero-video"><Icon name="play" size={18} />Watch BIA-RRS in action</a>
         </div>
         <p class="rh__file">PDF · {rrs.pdfSize} · Official Methodology and Implementation Guide</p>
       </div>
@@ -88,6 +116,52 @@ const schema = [
         <p class="prose__lead">{rrs.definition}</p>
         {whatIs.map((p) => <p>{p}</p>)}
         <blockquote class="pull"><p>{philosophy}</p></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- In practice: classroom routine + video -->
+  <section class="section prac" id="in-practice" aria-labelledby="prac-title">
+    <div class="wrap prac__grid">
+      <figure class="prac__video">
+        <video controls playsinline preload="none" poster={poster.src} width={v.width} height={v.height} aria-describedby="prac-video-desc">
+          <source src={v.src} type="video/mp4" />
+          <a href={v.src}>Download the video (MP4, {v.size})</a>
+        </video>
+        <figcaption id="prac-video-desc">
+          {v.title} · {v.seconds} s · on screen: “{v.onScreen}” Filmed by BIA during a JUPEB classroom session.
+        </figcaption>
+      </figure>
+      <div class="prac__text">
+        <p class="kicker kicker--ink">BIA-RRS in practice</p>
+        <h2 id="prac-title" class="h2">How a BIA-RRS session works.</h2>
+        {practice.intro.map((p) => <p class="prac__lead">{p}</p>)}
+        <p class="prac__min"><strong>20 minutes is the proposed minimum.</strong> {practice.minimum.replace('The proposed minimum for intensive reading is 20 minutes. ', '')}</p>
+        <ol class="prac__steps" role="list">
+          {practice.steps.map((st, i) => (
+            <li>
+              <span class="prac__n num">{i + 1}</span>
+              <div>
+                <h3>{st.title}</h3>
+                {st.text.map((p) => <p>{p}</p>)}
+                {st.routine && (
+                  <ol class="prac__routine">
+                    {st.routine.map(([t, d]) => <li><strong>{t}</strong> {d}</li>)}
+                  </ol>
+                )}
+                {st.after && <p class="prac__after">{st.after}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <aside class="prac__ex">
+          <h3>{practice.example.title}</h3>
+          <p>{practice.example.text}</p>
+        </aside>
+        <div class="ctas">
+          <a class="btn btn--white" href={practice.pdf} download data-cta="rrs-practice-pdf"><Icon name="download" size={18} />Download BIA-RRS in Practice</a>
+        </div>
+        <p class="prac__file">PDF · 2 pages · {practice.pdfSize}</p>
       </div>
     </div>
   </section>
@@ -177,6 +251,7 @@ const schema = [
 
         <div class="ses__side">
           <p class="ses__note">{sessionNote}</p>
+          <p class="ses__rule">Intensive reading: 20 minutes is the proposed minimum. Extend it to suit the scope and difficulty of the topic — our JUPEB classroom session used 45 minutes. <a href="#in-practice">See it in practice</a></p>
           <div>
             <h3 class="ses__h">Active recall, step by step</h3>
             <ol class="chips" role="list">{recallSteps.map((r) => <li>{r}</li>)}</ol>
@@ -357,6 +432,10 @@ const schema = [
     color: var(--brass-light);
     white-space: nowrap;
   }
+  .rh__say {
+    font-size: var(--step-0);
+    color: var(--on-ink);
+  }
   .rh__sub {
     font-family: var(--serif);
     font-size: var(--step-2);
@@ -385,6 +464,123 @@ const schema = [
     border-radius: 24px;
     background: #fff;
     box-shadow: 0 24px 60px rgb(0 0 0 / 0.45);
+  }
+
+  /* In practice */
+  .prac {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .prac__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: var(--s-8);
+    align-items: start;
+  }
+  .prac__video {
+    position: sticky;
+    top: calc(var(--header-h, 64px) + var(--s-4));
+  }
+  .prac__video video {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--radius);
+    background: #000;
+  }
+  .prac__video figcaption {
+    margin-top: var(--s-2);
+    max-width: 420px;
+    font-size: var(--step--1);
+    color: var(--on-ink-muted);
+  }
+  .prac__text {
+    display: grid;
+    gap: var(--s-4);
+    min-width: 0;
+  }
+  .prac__text .h2 {
+    margin-bottom: 0;
+  }
+  .prac__lead {
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+  .prac__min {
+    padding: var(--s-4);
+    border-left: 3px solid #ff5a5a;
+    background: rgb(255 255 255 / 0.05);
+    line-height: 1.6;
+  }
+  .prac__steps {
+    display: grid;
+    gap: var(--s-5);
+    margin: var(--s-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .prac__steps > li {
+    display: flex;
+    gap: var(--s-4);
+    align-items: flex-start;
+  }
+  .prac__n {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--bia-red);
+    color: #fff;
+    font-weight: 700;
+  }
+  .prac__steps h3 {
+    font-family: var(--serif);
+    font-size: var(--step-1);
+    font-weight: 500;
+    margin-bottom: var(--s-2);
+  }
+  .prac__steps p {
+    line-height: 1.6;
+    color: var(--on-ink-muted);
+  }
+  .prac__steps p + p {
+    margin-top: var(--s-2);
+  }
+  .prac__routine {
+    display: grid;
+    gap: var(--s-2);
+    margin: var(--s-3) 0;
+    padding-left: 1.25rem;
+    line-height: 1.55;
+    color: var(--on-ink-muted);
+  }
+  .prac__routine strong {
+    color: var(--on-ink);
+  }
+  .prac__after {
+    font-style: italic;
+  }
+  .prac__ex {
+    padding: var(--s-5);
+    border-radius: var(--radius);
+    background: rgb(255 255 255 / 0.06);
+    border-top: 3px solid var(--brass-light);
+  }
+  .prac__ex h3 {
+    font-weight: 700;
+    margin-bottom: var(--s-2);
+    color: var(--brass-light);
+  }
+  .prac__ex p {
+    line-height: 1.6;
+  }
+  .prac__file {
+    font-size: var(--step--1);
+    color: var(--on-ink-muted);
   }
 
   /* What / why */
@@ -607,6 +803,10 @@ const schema = [
     border: 1px solid rgb(255 255 255 / 0.25);
     font-size: var(--step--1);
   }
+  .ses__rule a {
+    color: var(--brass-light);
+    font-weight: 700;
+  }
   .ses__rule {
     padding: var(--s-4);
     border-left: 3px solid #ff5a5a;
@@ -811,6 +1011,7 @@ const schema = [
   }
   @media (max-width: 959px) {
     .rh__grid,
+    .prac__grid,
     .what__grid,
     .why__grid,
     .cyc__grid,
@@ -822,6 +1023,10 @@ const schema = [
     }
     .rh__logo {
       order: -1;
+    }
+    .prac__video {
+      position: static;
+      max-width: 360px;
     }
     .rh__logo :global(img) {
       width: 160px;

@@ -778,7 +778,7 @@ for (const [name, url] of [['home', BASE], ['stories', STORIES]]) {
   const hashes = await Promise.all(files.filter((x) => /\.(jpe?g|png|webp|avif)$/.test(x)).map(md5));
   check(!hashes.some((h) => forbidden.includes(h)), 'unredacted originals (with bank details) are not in the build');
   // The one approved download: BIA's own BIA-RRS methodology (Dec 2026). Nothing else may ship as PDF/MOV.
-  const approvedDownloads = ['downloads/BIA-RRS-Official-Methodology-v2.4.pdf'];
+  const approvedDownloads = ['downloads/BIA-RRS-Official-Methodology-v2.4.pdf', 'downloads/BIA-RRS-in-Practice.pdf'];
   check(!files.some((x) => /\.(pdf|mov)$/i.test(x) && !approvedDownloads.some((a) => x.endsWith(a))), 'archived originals (PDF/MOV) are not published; only approved downloads');
 }
 
