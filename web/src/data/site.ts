@@ -27,11 +27,14 @@ export const portal = {
   host: 'biajupeb.org.ng',
 };
 
-/** BIA Spaces — BIA's student accommodation site (separate site; this site only links to it). */
+/**
+ * BIA Accommodation — BIA's student accommodation website (separate site; this site only links to it).
+ * Official address from Hon. Dr MedicBoma, 11 Dec 2026 (the domain is spelt "accomodations").
+ */
 export const spaces = {
-  name: 'BIA Spaces',
-  url: 'https://biaaccomodations.vercel.app',
-  host: 'biaaccomodations.vercel.app',
+  name: 'BIA Accommodation',
+  url: 'https://www.biaaccomodations.com.ng',
+  host: 'biaaccomodations.com.ng',
 };
 
 /** BIA's CBT practice platform (a separate app; this site only links to it). */

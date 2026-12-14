@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { calendar, portal, primaryContact, site, spaces } from '../data/site';
+import { calendar, portal, primaryContact, site } from '../data/site';
 
 interface Props {
   /** The page opens on a full-bleed photograph ([data-hero]): the header starts transparent over it. */
@@ -17,7 +17,7 @@ const primary: NavItem[] = [
   { label: 'Timetable', href: '/timetable' },
   { label: 'CBT Practice', href: '/cbt-practice' },
   { label: 'Register online', href: portal.url, external: true },
-  { label: 'Accommodation', href: spaces.url, external: true },
+  { label: 'Accommodation', href: '/accommodation' },
 ];
 const more: NavItem[] = [
   { label: 'Success stories', href: '/success-stories' },

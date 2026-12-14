@@ -1,0 +1,106 @@
+---
+/** Homepage band: BIA JUPEB accommodation (managed + partner hostels); the full page is /accommodation. */
+import Icon from './Icon.astro';
+import { spaces } from '../data/site';
+import { accommodationPage as page, platform } from '../data/accommodation';
+---
+
+<section class="acc" aria-labelledby="acc-title">
+  <div class="wrap acc__grid">
+    <div class="acc__text">
+      <p class="acc__kicker">Accommodation &amp; hostels · Akoka, near UNILAG</p>
+      <h2 id="acc-title" class="acc__title">More than tutorials: <em>a place to live, too.</em></h2>
+      <p class="acc__lead">{page.approach}</p>
+    </div>
+    <div class="acc__side">
+      <ul class="acc__points" role="list">
+        <li><Icon name="building" size={20} /><span><strong>BIA-managed hostel</strong> at 1A Eletu-Odibo Street — about two minutes’ walk from class</span></li>
+        <li><Icon name="users" size={20} /><span><strong>Partner hostels</strong> across Akoka and Abule Oja</span></li>
+        <li><Icon name="monitor" size={20} /><span>{platform.slogan.split('. ').slice(0, 3).join('. ')}.</span></li>
+      </ul>
+      <div class="acc__ctas">
+        <a class="btn" href={page.path} data-cta="home-accommodation">Accommodation &amp; hostels<Icon name="arrow-right" size={18} /></a>
+        <a class="btn btn--outline" href={spaces.url} rel="noopener" target="_blank" data-cta="home-accommodation-spaces">Browse hostels<Icon name="arrow-up-right" size={18} /></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .acc {
+    padding-block: var(--section);
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+  }
+  .acc__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s-8);
+    align-items: center;
+  }
+  .acc__text {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .acc__kicker {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--crimson);
+  }
+  .acc__title {
+    font-family: var(--serif);
+    font-size: var(--step-4);
+    font-weight: 380;
+    line-height: 1;
+  }
+  .acc__title em {
+    color: var(--crimson);
+  }
+  .acc__lead {
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+  .acc__side {
+    display: grid;
+    gap: var(--s-5);
+  }
+  .acc__points {
+    display: grid;
+    gap: var(--s-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .acc__points li {
+    display: flex;
+    gap: var(--s-3);
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+  .acc__points :global(svg) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--crimson);
+  }
+  .acc__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
+  @media (max-width: 959px) {
+    .acc__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-5);
+    }
+  }
+  @media (max-width: 599px) {
+    .acc {
+      padding-block: var(--s-7);
+    }
+    .acc__lead {
+      display: none;
+    }
+  }
+</style>

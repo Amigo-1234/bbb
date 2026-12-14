@@ -17,6 +17,11 @@ const meta = t ? [t.grade, t.course, t.university, t.session].filter(Boolean).jo
 ---
 
 <figure class:list={['tst', { 'tst--placeholder': placeholder }]} data-testimonial={t?.id ?? 'placeholder'}>
+  {t?.video && (
+    <video class="tst__video" controls playsinline preload="none" poster={t.video.poster} aria-label={`Video testimonial from ${who}, ${t.video.seconds} seconds`}>
+      <source src={t.video.src} type="video/mp4" />
+    </video>
+  )}
   <span class="tst__quote-mark" aria-hidden="true">“</span>
   <blockquote class="tst__quote">
     <p>{t?.quote ?? 'A short testimonial in the student’s own words will appear here once Boma sends it and the student consents.'}</p>
@@ -34,6 +39,16 @@ const meta = t ? [t.grade, t.course, t.university, t.session].filter(Boolean).jo
 </figure>
 
 <style>
+  .tst__video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    max-height: 520px;
+    margin-bottom: var(--s-4);
+    border-radius: var(--radius);
+    background: #000;
+    object-fit: contain;
+  }
   .tst {
     position: relative;
     display: grid;

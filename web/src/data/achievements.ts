@@ -26,7 +26,7 @@ export const outcomeCategories: { id: OutcomeCategory; label: string }[] = [
 ];
 
 /** Parts of a record a student may agree to publish. */
-export const ConsentPart = z.enum(['name', 'photo', 'result', 'quote']);
+export const ConsentPart = z.enum(['name', 'photo', 'result', 'quote', 'video']);
 export type ConsentPart = z.infer<typeof ConsentPart>;
 
 export const Consent = z.object({

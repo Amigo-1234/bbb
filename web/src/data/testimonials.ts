@@ -22,6 +22,18 @@ const Testimonial = z.object({
   featured: z.boolean().default(false),
   /** True for words transcribed from the V1 archive (e.g. scroll/ WhatsApp screenshots). */
   archive: z.boolean().default(false),
+  /**
+   * Video testimonial (optional): MP4 in public/media/testimonials/, shown only with 'video' consent.
+   * `quote` then holds the student's words from the video, so the card is readable without sound.
+   */
+  video: z
+    .object({
+      file: z.string().regex(/^[a-z0-9-]+\.mp4$/),
+      poster: z.string().regex(/^[a-z0-9-]+\.(jpg|webp)$/).nullable(),
+      seconds: z.number().int().positive(),
+    })
+    .nullable()
+    .default(null),
   consent: Consent,
 });
 
@@ -39,6 +51,7 @@ export type PublicTestimonial = {
   university: string | null;
   grade: string | null;
   photo?: ImageMetadata;
+  video?: { src: string; poster?: string; seconds: number };
   featured: boolean;
   archive: boolean;
 };
@@ -58,6 +71,10 @@ export const testimonials: PublicTestimonial[] = parsed.data.records
       university: t.university,
       grade: t.grade,
       photo,
+      video:
+        t.video && allows(t.consent, 'video')
+          ? { src: `/media/testimonials/${t.video.file}`, poster: t.video.poster ? `/media/testimonials/${t.video.poster}` : undefined, seconds: t.video.seconds }
+          : undefined,
       featured: t.featured,
       archive: t.archive,
     };

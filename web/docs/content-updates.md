@@ -165,6 +165,11 @@ Testimonials live in `content/testimonials/testimonials.json`. Add one entry per
   `src/assets/testimonials/`) only with `photo`.
 - Up to three testimonials (featured first) appear on the homepage right after the
   Hall of Excellence; all of them appear on `/success-stories`.
+- **Video testimonials:** convert the clip to MP4 (H.264, metadata stripped, e.g.
+  `ffmpeg -i in.mov -map_metadata -1 -vf scale=720:-2 -c:v libx264 -crf 26 -c:a aac -b:a 96k -movflags +faststart out.mp4`),
+  save it as `public/media/testimonials/<id>.mp4` (and an optional poster `<id>.jpg`), then add
+  `"video": { "file": "<id>.mp4", "poster": "<id>.jpg", "seconds": 45 }` and include `video` in
+  `allow`. Put the student's main words from the video in `quote`, so the card reads without sound.
 - Quotes transcribed from the old website's WhatsApp screenshots
   (`docs/v1-testimonials-archive.md`) set `"archive": true` and appear under
   "From the BIA archive". Never publish the screenshots themselves.

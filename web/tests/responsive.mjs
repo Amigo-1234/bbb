@@ -134,10 +134,13 @@ for (const width of [1280, 1366, 1440, 1920]) {
   const np = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await np.goto(new URL('fees', BASE).href, { waitUntil: 'networkidle' });
   const extOk = await np.evaluate(() =>
-    ['https://www.biajupeb.org.ng/register', 'https://biaaccomodations.vercel.app'].every((u) => {
+    ['https://www.biajupeb.org.ng/register'].every((u) => {
       const a = document.querySelector(`.nav a[href="${u}"]`);
       return a && a.target === '_blank' && /noopener/.test(a.rel) && document.querySelector(`#mobile-menu a[href="${u}"]`);
-    }),
+    }) &&
+      // Accommodation goes to our own /accommodation page, which links on to BIA's accommodation website.
+      !!document.querySelector('.nav a[href="/accommodation"]') && !!document.querySelector('#mobile-menu a[href="/accommodation"]') &&
+      !!document.querySelector('footer a[href="https://www.biaaccomodations.com.ng"][target="_blank"]'),
   );
   await np.click('[data-more-btn]');
   const opened = await np.locator('#nav-more').isVisible();
@@ -145,7 +148,7 @@ for (const width of [1280, 1366, 1440, 1920]) {
   await np.keyboard.press('Escape');
   const closed = !(await np.locator('#nav-more').isVisible()) && (await np.evaluate(() => document.activeElement?.hasAttribute('data-more-btn')));
   check(extOk && opened && closed && ['/success-stories', '/gallery', '/services', '/#faq', '/team', '/contact'].every((h) => items.includes(h)),
-    'navigation: Register online and Accommodation open BIA’s sites in a new tab; “More” menu opens, lists the other pages and closes with Escape');
+    'navigation: Register online opens in a new tab, Accommodation goes to /accommodation (footer links BIA Accommodation); “More” menu opens, lists the other pages and closes with Escape');
   await np.close();
 }
 
@@ -1045,8 +1048,9 @@ for (const [name, url] of [['home', BASE], ['stories', STORIES]]) {
   check(pos.order[0] === 'hero' && pos.order[1] === 'success', `homepage: Hall of Excellence follows the hero (${pos.order.slice(0, 4).join(' → ')})`);
   check(pos.hall < 844 * 1.3, `homepage: achievers start within ~1 phone screen (${Math.round(pos.hall)}px)`);
   // Budget raised from 18 to 20 screens for the What’s on slider (Nov 2026), then to 22 for the
-  // BIA-RRS band and the staff board, both requested by BIA (Dec 2026); still well under the original 33.
-  check(pos.h < 844 * 22, `homepage: reduced scrolling on phones (${(pos.h / 844).toFixed(1)} screens, was 33)`);
+  // BIA-RRS band and the staff board, both requested by BIA (Dec 2026), then to 23 for the accommodation
+  // band (BIA's accommodation strategy asks for it on the homepage, Dec 2026); still well under the original 33.
+  check(pos.h < 844 * 23, `homepage: reduced scrolling on phones (${(pos.h / 844).toFixed(1)} screens, was 33)`);
   check((await m.locator('#success [data-achiever]').count()) === aaa.length, 'homepage: AAA achiever cards come from records.json');
   check((await m.locator('#success a[href="/hall-of-excellence"]').count()) >= 1 && (await m.locator('header a[href="/hall-of-excellence"], #mobile-menu a[href="/hall-of-excellence"]').count()) >= 1, 'Hall of Excellence linked from the homepage band and the navigation');
   const hc = m.locator('.hall__carousel');

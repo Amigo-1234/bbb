@@ -1,0 +1,568 @@
+---
+/**
+ * BIA JUPEB Accommodation & Hostel Services. Hon. Dr MedicBoma's article as readable text, with the
+ * SEO title, description and URL from BIA's accommodation strategy (Dec 2026). Listings, prices and
+ * bookings stay on BIA's accommodation website; this page explains the service and links there.
+ */
+import Base from '../layouts/Base.astro';
+import Badge from '../components/Badge.astro';
+import Icon from '../components/Icon.astro';
+import { address, site, spaces } from '../data/site';
+import { accommodation as svc } from '../data/services';
+import {
+  accommodationPage as page, choice, commitment, explore, faqs, location, managed, partners, platform,
+} from '../data/accommodation';
+
+const url = `${site.url}${page.path}`;
+const schema = [
+  {
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: page.title,
+    serviceType: 'Student accommodation and hostel services',
+    description: page.seoDescription,
+    url,
+    keywords: page.keywords.join(', '),
+    provider: { '@type': 'EducationalOrganization', name: 'Boma’s Intellectual Academy (BIA JUPEB)', url: site.url },
+    areaServed: [
+      { '@type': 'Place', name: 'Akoka, Lagos' },
+      { '@type': 'Place', name: 'Abule Oja, Akoka, Lagos' },
+    ],
+    availableChannel: { '@type': 'ServiceChannel', serviceUrl: spaces.url, name: `${spaces.name} website` },
+    location: {
+      '@type': 'Place',
+      name: 'BIA-managed student accommodation, Eletu-Odibo Street',
+      address: { '@type': 'PostalAddress', streetAddress: '1A Eletu-Odibo Street', addressLocality: 'Abule Oja, Akoka', addressRegion: 'Lagos', addressCountry: 'NG' },
+    },
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Accommodation & hostels', item: url },
+    ],
+  },
+];
+---
+
+<Base title={page.seoTitle} description={page.seoDescription} schema={schema}>
+  <section class="ah" aria-labelledby="ah-title" data-cta-zone>
+    <Badge variant="mark" size={560} class="ah__mark" />
+    <div class="wrap ah__inner">
+      <p class="ah__eyebrow">Boma’s Intellectual Academy · Akoka &amp; Abule Oja, near UNILAG</p>
+      <h1 id="ah-title" class="ah__title">BIA JUPEB Accommodation <em>&amp; Hostel Services.</em></h1>
+      <p class="ah__sub">{page.subtitle}</p>
+      <p class="ah__lead">{page.approach}</p>
+      <div class="ctas">
+        <a class="btn btn--white" href={spaces.url} rel="noopener" target="_blank" data-cta="acc-hero-spaces">Explore hostels on {spaces.name}<Icon name="arrow-up-right" size={18} /></a>
+        <a class="btn btn--on-red" href="#faq" data-cta="acc-hero-faq">Questions parents ask</a>
+      </div>
+      <ul class="ah__facts" role="list">
+        <li><strong>BIA-managed</strong> hostels on Eletu-Odibo &amp; Abudu Streets</li>
+        <li><strong>Partner hostels</strong> across Akoka</li>
+        <li><strong>Choose before resumption</strong>, online</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section intro" aria-label="Why accommodation matters">
+    <div class="wrap prose prose--wide">
+      {page.intro.map((p, i) => <p class={i === 0 ? 'prose__lead' : undefined}>{p}</p>)}
+      <p class="belief">{page.belief}</p>
+    </div>
+  </section>
+
+  <!-- 1. Managed -->
+  <section class="section tint" id="managed" aria-labelledby="managed-title">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">01 · Managed by BIA</p>
+        <h2 id="managed-title" class="h2">{managed.title}</h2>
+      </div>
+      <div class="prose">
+        <p>{managed.lead}</p>
+        <div class="addr">
+          <Icon name="pin" size={24} />
+          <div>
+            <p class="addr__label">One of our managed accommodation facilities</p>
+            <p class="addr__line">{managed.address}</p>
+            <p class="addr__note">{managed.addressNote}</p>
+          </div>
+        </div>
+        <p>{managed.others}</p>
+        {managed.text.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Partners -->
+  <section class="section" id="partners" aria-labelledby="partners-title">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">02 · Partner hostels</p>
+        <h2 id="partners-title" class="h2">{partners.title}</h2>
+      </div>
+      <div class="prose">
+        {partners.text.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Choice -->
+  <section class="section ink" id="choice" aria-labelledby="choice-title">
+    <div class="wrap split">
+      <div>
+        <p class="kicker kicker--ink">03 · Freedom to choose</p>
+        <h2 id="choice-title" class="h2">{choice.title}</h2>
+      </div>
+      <div class="prose prose--ink">
+        {choice.text.map((p) => <p>{p}</p>)}
+        <p class="list-lead">{choice.philosophyLead}</p>
+        <ul class="ticks" role="list">{choice.philosophy.map((x) => <li><Icon name="check" size={18} />{x}</li>)}</ul>
+        <p class="pull pull--ink">{choice.close}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Platform -->
+  <section class="section" id="explore-online" aria-labelledby="platform-title">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">04 · Before resumption</p>
+        <h2 id="platform-title" class="h2">{platform.title}</h2>
+      </div>
+      <div class="prose">
+        {platform.text.map((p) => <p>{p}</p>)}
+        <p class="list-lead">{platform.listLead}</p>
+        <ul class="grid-list" role="list">{platform.list.map((x) => <li><Icon name="check" size={18} />{x}</li>)}</ul>
+        {platform.after.map((p) => <p>{p}</p>)}
+        <p class="pull">{platform.slogan}</p>
+        <p>{platform.close}</p>
+        <div class="ctas">
+          <a class="btn" href={spaces.url} rel="noopener" target="_blank" data-cta="acc-platform-spaces">{explore.linkText}<Icon name="arrow-up-right" size={18} /></a>
+        </div>
+        <p class="small">{spaces.name} website: <a href={spaces.url} rel="noopener" target="_blank">{spaces.host}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Location -->
+  <section class="section tint" id="location" aria-labelledby="loc-title">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">05 · Location</p>
+        <h2 id="loc-title" class="h2">{location.title}</h2>
+        <dl class="places">
+          <div><dt>Physical tutorial centre</dt><dd>{address.street}, Abule Oja, Akoka, Lagos</dd></div>
+          <div><dt>BIA-managed accommodation</dt><dd>1A Eletu-Odibo Street (about two minutes’ walk) and around Abudu Street, Abule Oja</dd></div>
+          <div><dt>Partner hostels</dt><dd>Across the wider Akoka area, subject to availability</dd></div>
+        </dl>
+        <a class="link" href="/#location">Directions to the tutorial centre<Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="prose">
+        {location.text.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Commitment -->
+  <section class="section" id="commitment" aria-labelledby="commit-title">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">06 · Our commitment</p>
+        <h2 id="commit-title" class="h2">{commitment.title}</h2>
+      </div>
+      <div class="prose">
+        {commitment.text.map((p) => <p>{p}</p>)}
+        <p class="pull">{commitment.close}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section class="section tint" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq">
+      <p class="kicker">07 · Questions</p>
+      <h2 id="faq-title" class="h2">Frequently asked questions about BIA JUPEB hostel and accommodation</h2>
+      <div class="faq__list">
+        {faqs.map(([q, a], i) => (
+          <details class="faq__item" open={i < 2}>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Explore -->
+  <section class="section cta" aria-labelledby="cta-title" data-cta-zone>
+    <div class="wrap cta__inner">
+      <h2 id="cta-title" class="cta__title">{explore.title}</h2>
+      {explore.text.map((p) => <p>{p}</p>)}
+      <p class="cta__urge">{explore.urge}</p>
+      <div class="ctas ctas--center">
+        <a class="btn btn--white" href={spaces.url} rel="noopener" target="_blank" data-cta="acc-cta-spaces">Explore BIA Accommodation<Icon name="arrow-up-right" size={18} /></a>
+      </div>
+      <p class="cta__call">Accommodation enquiries — call:</p>
+      <ul class="cta__tels" role="list">
+        {svc.contacts.map((c) => (
+          <li><a class="btn btn--on-red" href={`tel:${c.phone}`} data-cta={`acc-call-${c.phone.slice(-4)}`}><Icon name="phone" size={18} />{c.name} · <span class="num">{c.display}</span></a></li>
+        ))}
+      </ul>
+      <p class="cta__tag">{explore.tagline}</p>
+      <p class="cta__net"><strong>Accommodation network:</strong> {explore.network}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .section {
+    padding-block: var(--section);
+  }
+  .tint {
+    background: var(--paper-2);
+  }
+  .ink {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .kicker {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: var(--s-3);
+  }
+  .kicker--ink {
+    color: var(--brass-light);
+  }
+  .h2 {
+    font-family: var(--serif);
+    font-size: var(--step-3);
+    font-weight: 400;
+    line-height: 1.1;
+    max-width: 22ch;
+    margin-bottom: var(--s-5);
+  }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: var(--s-8);
+    align-items: start;
+  }
+  .prose {
+    display: grid;
+    gap: var(--s-4);
+    line-height: 1.65;
+    color: var(--ink-2);
+    max-width: 64ch;
+    min-width: 0;
+  }
+  .prose--wide {
+    max-width: 72ch;
+  }
+  .prose--ink {
+    color: var(--on-ink);
+  }
+  .prose__lead {
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .belief {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: var(--step-1);
+    color: var(--crimson);
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
+  .ctas--center {
+    justify-content: center;
+  }
+  .small {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .list-lead {
+    font-weight: 700;
+    color: inherit;
+  }
+  .pull {
+    padding: var(--s-4) var(--s-5);
+    border-left: 4px solid var(--crimson);
+    background: var(--paper-2);
+    font-family: var(--serif);
+    font-size: var(--step-1);
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .pull--ink {
+    border-color: var(--brass-light);
+    background: rgb(255 255 255 / 0.06);
+    color: var(--on-ink);
+  }
+  .ticks,
+  .grid-list {
+    display: grid;
+    gap: var(--s-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .grid-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-2) var(--s-5);
+  }
+  .ticks li,
+  .grid-list li {
+    display: flex;
+    gap: var(--s-2);
+    align-items: flex-start;
+    font-weight: 600;
+  }
+  .ticks :global(svg),
+  .grid-list :global(svg) {
+    flex: none;
+    margin-top: 4px;
+    color: var(--crimson);
+  }
+  .ink .ticks :global(svg) {
+    color: var(--brass-light);
+  }
+
+  /* Hero */
+  .ah {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--s-9) var(--s-8);
+    background: var(--bia-red);
+    color: var(--on-red);
+  }
+  .ah :global(.ah__mark) {
+    position: absolute;
+    right: -140px;
+    top: -80px;
+    width: 560px;
+    height: auto;
+    color: #fff;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+  .ah__inner {
+    position: relative;
+    display: grid;
+    gap: var(--s-4);
+    max-width: 60rem;
+  }
+  .ah__eyebrow {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--on-red-muted);
+  }
+  .ah__title {
+    font-size: var(--step-5);
+    font-weight: 380;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .ah__title em {
+    display: block;
+  }
+  .ah__sub {
+    font-family: var(--serif);
+    font-size: var(--step-1);
+    line-height: 1.35;
+    color: #fff;
+    max-width: 52ch;
+  }
+  .ah__lead {
+    font-size: var(--step-0);
+    line-height: 1.6;
+    max-width: 60ch;
+    color: var(--on-red-muted);
+  }
+  .ah__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-5);
+    margin: var(--s-2) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--step--1);
+    color: var(--on-red-muted);
+  }
+  .ah__facts strong {
+    color: #fff;
+  }
+
+  /* Managed address */
+  .addr {
+    display: flex;
+    gap: var(--s-3);
+    padding: var(--s-5);
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--crimson);
+  }
+  .addr :global(svg) {
+    flex: none;
+    color: var(--crimson);
+  }
+  .addr__label {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .addr__line {
+    font-family: var(--serif);
+    font-size: var(--step-2);
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .addr__note {
+    margin-top: var(--s-2);
+    color: var(--muted);
+  }
+
+  /* Location */
+  .places {
+    display: grid;
+    gap: var(--s-4);
+    margin-bottom: var(--s-5);
+  }
+  .places dt {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--crimson);
+  }
+  .places dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 44px;
+    font-weight: 700;
+    color: var(--crimson);
+  }
+
+  /* FAQ */
+  .faq .h2 {
+    max-width: 30ch;
+  }
+  .faq__list {
+    display: grid;
+    gap: var(--s-3);
+    max-width: 56rem;
+  }
+  .faq__item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .faq__item summary {
+    min-height: 44px;
+    padding: var(--s-4) var(--s-5);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .faq__item p {
+    padding: 0 var(--s-5) var(--s-5);
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  /* Closing CTA */
+  .cta {
+    background: var(--bia-red-deep);
+    color: var(--on-red);
+  }
+  .cta__inner {
+    display: grid;
+    justify-items: center;
+    gap: var(--s-4);
+    max-width: 50rem;
+    text-align: center;
+  }
+  .cta__title {
+    font-family: var(--serif);
+    font-size: var(--step-3);
+    font-weight: 400;
+    color: #fff;
+  }
+  .cta__inner > p {
+    line-height: 1.6;
+  }
+  .cta__urge {
+    font-weight: 700;
+    color: #fff;
+  }
+  .cta__call {
+    margin-top: var(--s-3);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .cta__tels {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--s-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cta__tag {
+    margin-top: var(--s-4);
+    font-family: var(--serif);
+    font-size: var(--step-2);
+    line-height: 1.2;
+    color: #fff;
+  }
+  .cta__net {
+    font-size: var(--step--1);
+    color: var(--on-red-muted);
+  }
+
+  @media (max-width: 959px) {
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-4);
+    }
+  }
+  @media (max-width: 599px) {
+    .grid-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ah {
+      padding-block: var(--s-8) var(--s-7);
+    }
+    .ctas .btn,
+    .cta__tels .btn {
+      white-space: normal;
+      text-align: center;
+      line-height: 1.25;
+    }
+  }
+</style>
