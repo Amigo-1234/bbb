@@ -1,23 +1,27 @@
 /**
- * /faq — the questions in Hon. Dr MedicBoma's "BIA JUPEB Website Content Plan" (Dec 2026, category 15),
- * answered only from facts already verified elsewhere on the site, plus the homepage FAQs.
- * The plan's rule for ranking questions: present BIA's verified results, teaching methods, achievements
- * and testimonials, let readers judge, and make no unsupported rankings or comparisons with named centres.
- * Left out until BIA sends verified material: "Does BIA offer scholarships?".
+ * /faq — category 15 of the "BIA JUPEB Website Content Plan", answered by Hon. Dr MedicBoma
+ * (WhatsApp, 15 Dec 2026). Answers use Boma's wording, with these site-side choices:
+ *  - Boma's per-points breakdown ("11 students earned 16 points, 16 earned 15, 20 earned 14") is held back:
+ *    every BIA source on the site (results flyer, Top Scholars posters, results-2026.ts) shows 10 at 16 points.
+ *    Restore it once Boma confirms the counts.
+ *  - Fees come from fees.ts (Science ₦686,700 and Non-Science ₦671,000, both confirmed by Boma 15 Dec 2026).
+ * Rule from the plan: the "is BIA the best" answers present results, methods and strengths and let readers
+ * judge; no rankings and no comparisons with other centres.
  */
-import { address, faqs as homeFaqs, office, site } from './site';
-import { naira, programmes, registration, tutorialPackage, verified } from './fees';
-import { resultGroups, results2026 } from './results-2026';
-import { founder } from './identity';
+import { faqs as homeFaqs, primaryContact, spaces } from './site';
+import { naira, programmes, registration } from './fees';
+import { results2026 } from './results-2026';
 
-export type Faq = { q: string; a: string; link?: { href: string; label: string } };
+type Link = { href: string; label: string; external?: boolean };
+/** `a` may hold several paragraphs separated by a blank line. */
+export type Faq = { q: string; a: string; table?: [string, string][]; note?: string; links?: Link[] };
 
-const aaa2026 = resultGroups.find((g) => g.points === 16)?.students.length ?? 0;
-const evidence = `In the ${results2026.session} session, ${results2026.metCutoff} of ${results2026.total} BIA JUPEB students ${results2026.claim}, and ${aaa2026} scored the maximum 16 points (AAA).`;
-
+const passRate = ((results2026.metCutoff / results2026.total) * 100).toFixed(2); // 98.09
+const cohort = `${results2026.session} external JUPEB cohort`;
 const science = programmes.find((p) => p.id === 'science')!;
 const nonScience = programmes.find((p) => p.id !== 'science')!;
-const nonScienceFee = nonScience.confirm && !verified.nonScienceTotal ? 'confirmed by the admissions office' : naira(nonScience.total);
+
+const results: Link = { href: '/success-stories', label: `${results2026.session} results` };
 
 export const faqGroups: { id: string; title: string; items: Faq[] }[] = [
   {
@@ -26,33 +30,41 @@ export const faqGroups: { id: string; title: string; items: Faq[] }[] = [
     items: [
       {
         q: 'Is BIA JUPEB the best JUPEB tutorial centre in Lagos?',
-        a: `We would rather show you the evidence than claim a ranking. ${evidence} Our Akoka centre is near UNILAG, and you can see our results, teaching methods and team before you decide.`,
-        link: { href: '/hall-of-excellence', label: 'See the results' },
+        a: `BIA JUPEB is a strong choice for students looking for a JUPEB tutorial centre in Lagos with a documented track record and close academic support. In the ${cohort}, ${results2026.metCutoff} of ${results2026.total} BIA students passed, a ${passRate}% pass rate.
+
+At our Akoka tutorial centre, students prepare through physical classes, recorded JUPEB Lecture Banks, overnight marathon revision, selected Sunday classes at UNILAG, and special private classes for topics that need extra attention. Students also have access to student tutors for additional academic support. BIA recognises outstanding performance through prizes, giveaways and awards for overall top scorers and leading students in each department.`,
+        links: [results, { href: '/hall-of-excellence', label: 'Hall of Excellence' }],
       },
       {
         q: 'Is BIA JUPEB the best JUPEB tutorial centre in Nigeria?',
-        a: `No one can fairly rank every JUPEB centre in Nigeria, so we publish what we can show: named results by session, our teaching method (the BIA Robotic Reading System), weekly tests and monthly mock examinations, and online Lecture Banks for students outside Lagos. Judge us on that record.`,
-        link: { href: '/success-stories', label: 'Success stories' },
+        a: `Families comparing JUPEB tutorial centres in Nigeria can assess BIA by its results, teaching methods and student support. In the ${cohort}, ${results2026.metCutoff} of ${results2026.total} students passed.
+
+BIA combines syllabus-based teaching and worked JUPEB past questions with weekly tests, monthly mock examinations and the BIA Robotic Reading System (BIA-RRS). Our alumni success stories show how students used their JUPEB results to pursue university admission in courses such as Medicine and Surgery, Law, Accounting and Political Science.`,
+        links: [{ href: '/success-stories', label: 'Success stories' }, { href: '/bia-robotic-reading-system', label: 'BIA-RRS' }],
       },
       {
-        q: 'Is BIA the best JUPEB tutorial centre in the world?',
-        a: 'JUPEB is a Nigerian programme, and we make no world ranking claims. What we offer is a structured, disciplined way of preparing for JUPEB — and results you can check for yourself.',
-        link: { href: '/hall-of-excellence', label: 'Hall of Excellence' },
+        q: 'Is BIA JUPEB the best JUPEB tutorial centre in the world?',
+        a: `Families searching for JUPEB preparation from anywhere can evaluate BIA through its published results, alumni stories and the support students receive from the start of the programme. Our ${cohort} recorded a ${passRate}% pass rate, and students who study remotely can access recorded lectures, online classes and guided practice.
+
+Before the programme begins, BIA uses a diagnostic entrance assessment to identify each student’s strengths and learning gaps. Tutors use that information to guide support throughout the programme. We track attendance, assignment submissions and assessment performance, and keep parents informed through attendance updates, including video updates where appropriate. Course representatives, student tutors, the Welfare Secretary and the Directorate of Student Affairs help students get academic and welfare support.`,
+        links: [{ href: '/team', label: 'Our team' }],
       },
       {
         q: 'What makes BIA JUPEB exceptional?',
-        a: 'Structured teaching and discipline: the BIA Robotic Reading System for focused reading and active recall, weekly tests and monthly mock examinations, physical classes near UNILAG with online Lecture Banks, a named academic team with class representatives, and accommodation options close to the centre.',
-        link: { href: '/bia-robotic-reading-system', label: 'The BIA Robotic Reading System' },
+        a: `BIA follows each student’s progress from the entrance assessment through to exam preparation. Tutors monitor attendance, track daily assignment submissions, review weekly tests and monthly mock results, and provide targeted support when a student struggles. Students follow a code of conduct that sets expectations for punctuality, participation and respectful behaviour.
+
+During BIA-RRS sessions, students read prepared notes in a phone-free setting, use active recall paragraph by paragraph and write down questions as they study. Tutors address those questions immediately after the reading period. Students then write a short summary from memory, take a multiple-choice test and complete a follow-up assignment.`,
+        links: [{ href: '/bia-robotic-reading-system', label: 'The BIA Robotic Reading System' }],
       },
       {
         q: 'Is BIA JUPEB legitimate?',
-        a: `Yes. BIA — Boma’s Intellectual Academy — was established in September 2024 by ${founder.name} (${founder.fullName}). You can visit our physical tutorial centre at ${address.short} and our administrative office at ${office.short}. Our staff, their roles and phone numbers are published, and so are our results. We encourage parents to visit, ask questions and pay only through the channels the admissions office confirms.`,
-        link: { href: '/team', label: 'Meet our team' },
+        a: 'Yes. BIA JUPEB is the JUPEB preparation programme of Boma’s Intellectual Academy, with a physical tutorial centre in Akoka, Lagos. BIA’s external JUPEB pathway is coordinated through its partner centre, Precious Cornerstone University (PCU), Ibadan. Families can visit the tutorial centre or contact BIA Admissions to confirm their registration pathway, fees, assessment schedule and examination arrangements before enrolling.',
+        links: [{ href: '/contact', label: 'Contact BIA Admissions' }],
       },
       {
         q: 'What is the success rate of BIA JUPEB?',
-        a: `${evidence} These figures are from BIA’s ${results2026.session} results announcement, which lists each student by name with their points and course.`,
-        link: { href: '/success-stories', label: `${results2026.session} results` },
+        a: `BIA recorded a ${passRate}% pass rate in its ${cohort}, with ${results2026.metCutoff} out of ${results2026.total} students passing. University admission is a separate outcome and depends on the student’s grades, subject combination and chosen university’s requirements.`,
+        links: [results],
       },
     ],
   },
@@ -60,17 +72,38 @@ export const faqGroups: { id: string; title: string; items: Faq[] }[] = [
     id: 'admissions',
     title: 'Admissions, fees & 200 Level',
     items: [
-      homeFaqs[0],
       {
-        q: 'How much are BIA JUPEB school fees?',
-        a: `For ${site.session}: the registration form is ${naira(registration.amount)} (non-refundable). The full Science programme is ${naira(science.total)}; the Non-Science programme total is ${nonScienceFee}. The fee can be paid in instalments. If you only want physical tutorials, the Physical Tutorial Services Package is ${naira(tutorialPackage.oneTime.amount)} until the exam (or ${naira(tutorialPackage.monthly.amount)} per month) plus a ${naira(tutorialPackage.registrationForm.amount)} form.`,
-        link: { href: '/fees', label: 'Full fee breakdown' },
+        q: 'Can I register for BIA JUPEB with awaiting WAEC or NECO results?',
+        a: `Yes. BIA accepts applications from students awaiting their O’Level results. You can begin your BIA application while waiting for your WAEC or NECO result. Once it is released, submit it promptly to BIA Admissions so your documents can be completed within the applicable registration timeline.
+
+Contact Admissions early to confirm the submission deadline and the O’Level subjects and grades required for your intended course.`,
+        links: [{ href: '/#apply', label: 'Start your application' }],
       },
       {
-        q: 'Can I gain admission into 200L through JUPEB?',
-        a: `Yes. JUPEB is a foundation programme (${site.programmeLength} at BIA) whose results are used for Direct Entry admission into 200 Level at participating Nigerian universities. Your points and subject combination must meet the requirements of your chosen course and university.`,
-        link: { href: '/guides/jupeb-unilag-admission', label: 'From JUPEB to UNILAG' },
+        q: 'Can a 15-year-old register for BIA JUPEB?',
+        a: 'Yes. A student who is 15 years old can register for BIA JUPEB, provided they will turn 16 by the time their JUPEB results are released. This allows them to meet the age requirement when applying for Direct Entry admission into 200 Level.',
+        note: 'Before registering, parents and students should confirm the age eligibility deadline for their preferred university with BIA Admissions.',
       },
+      {
+        q: 'How much are BIA JUPEB school fees for 2026/2027?',
+        a: `The ${naira(registration.amount)} registration fee is separate from tuition. Programme tuition can be paid in three instalments. Contact BIA Admissions to confirm the initial payment, instalment deadlines and what your package covers.`,
+        table: [
+          ['Application and registration fee', naira(registration.amount)],
+          ['Arts and Commercial programme tuition', naira(nonScience.total)],
+          ['Science programme tuition', naira(science.total)],
+        ],
+        links: [{ href: '/fees', label: 'Full fee breakdown' }],
+      },
+      {
+        q: 'Can I gain admission into 200 Level through JUPEB?',
+        a: 'Yes. A qualifying JUPEB result allows you to apply for Direct Entry admission into 200 Level at universities that accept JUPEB for your chosen course. You must meet the university’s requirements for JUPEB points, subject combination, O’Level credits and any additional screening. BIA guides students on subject selection and the Direct Entry application process.',
+        links: [{ href: '/guides/jupeb-unilag-admission', label: 'From JUPEB to UNILAG' }],
+      },
+      {
+        q: 'Does BIA offer scholarships?',
+        a: 'Yes. BIA offers scholarships and prizes through selected academic competitions and assessments. Oluwoye Samuel Toluwani, a BIA JUPEB 2026/2027 Law aspirant, received a ₦115,000 cash award and a full scholarship valued at ₦700,000. Eligibility and award amounts are announced for each opportunity.',
+      },
+      // The homepage FAQs not covered above (its awaiting-result question is replaced by Boma's).
       ...homeFaqs.slice(1).map(({ q, a }) => ({ q, a })),
     ],
   },
@@ -80,21 +113,32 @@ export const faqGroups: { id: string; title: string; items: Faq[] }[] = [
     items: [
       {
         q: 'Does BIA JUPEB offer online classes?',
-        a: 'Yes. Students who cannot attend physical classes, or who prefer online learning, enrol in the Lecture Banks: recorded and live lessons with the essential teaching, materials and guidance needed to succeed.',
-        link: { href: '/fees', label: 'Lecture Banks on the fees page' },
+        a: 'Yes. BIA offers live online JUPEB classes and recorded Lecture Banks for students studying remotely or revising after physical classes. The Lecture Banks follow the JUPEB syllabus and include topic explanations, worked examples and step-by-step solutions to JUPEB past questions. Students can replay difficult lessons at their own pace and check their understanding through guided practice and assessments.',
+        links: [{ href: '/fees', label: 'Lecture Banks on the fees page' }],
       },
       {
-        q: 'Does BIA JUPEB have hostel accommodation?',
-        a: 'Yes. BIA directly manages accommodation, including a property at 1A Eletu-Odibo Street, Abule Oja, Akoka — about two minutes’ walk from the tutorial centre — and works with partner hostels across Akoka. You can compare options and prices online before resumption.',
-        link: { href: '/accommodation', label: 'Accommodation & hostels' },
+        q: 'Does BIA JUPEB have hostel accommodation near UNILAG?',
+        a: `Yes. BIA offers BIA-managed accommodation and partner hostel options across Akoka, near UNILAG. Students and parents can compare available rooms based on budget, facilities, room type and distance from the tutorial centre.
+
+Families can view available options and request a reservation through BIA’s accommodation website without making an initial visit. BIA can also help arrange an inspection for families who would like to see a hostel in person.`,
+        links: [
+          { href: spaces.url, label: 'BIA accommodation website', external: true },
+          { href: '/accommodation', label: 'Accommodation & hostels' },
+        ],
       },
       {
-        q: 'Where is BIA JUPEB located?',
-        a: `Our physical tutorial centre is at ${address.short}. Our administrative office, for meetings and business enquiries, is at ${office.short}.`,
-        link: { href: '/#location', label: 'Directions & video' },
+        q: 'Where is BIA JUPEB located in Lagos?',
+        a: `The BIA JUPEB Physical Tutorial Centre is at 12 Ameen Street, Abule-Oja, Akoka, Lagos, approximately five minutes from UNILAG, depending on your starting point and traffic. A nearby landmark is Seventh Day Adventist Primary and Secondary School, Abule-Oja.
+
+Admissions and enquiries: ${primaryContact.display}`,
+        links: [{ href: '/#location', label: 'Directions & video' }],
       },
     ],
   },
 ];
 
 export const allFaqs = faqGroups.flatMap((g) => g.items);
+
+/** Plain text of an answer, for structured data. */
+export const faqText = (f: Faq) =>
+  [f.a, ...(f.table ?? []).map(([k, v]) => `${k}: ${v}`), f.note ?? ''].filter(Boolean).join('\n\n');

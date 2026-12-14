@@ -93,7 +93,7 @@ export const programmes: Programme[] = [
  * and the documents that print the disputed figures.
  */
 export const verified = {
-  nonScienceTotal: false,
+  nonScienceTotal: true, // ₦671,000 confirmed by Boma, 15 Dec 2026
   instalmentAmounts: false,
 };
 

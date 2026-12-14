@@ -546,8 +546,8 @@ for (const [name, url] of [['home', BASE], ['stories', STORIES]]) {
     check(reg === '₦45,000', `${where}: registration fee shows ₦45,000`);
     if (url === BASE) {
       const ess = await page.locator('#programme').innerText();
-      check(/₦686,700/.test(ess) && /Non-Science: ask admissions/.test(ess) && /₦25,000/.test(ess) && !/₦671,000|₦687,000|₦287,000/.test(ess) && (await page.locator('#programme a[href="/fees"]').count()) >= 1,
-        'home: admissions essentials summarise fees (Science total, Non-Science pending, tutorials) and link to /fees');
+      check(/₦686,700/.test(ess) && /Non-Science ₦671,000/.test(ess) && /₦25,000/.test(ess) && !/₦687,000|₦287,000/.test(ess) && (await page.locator('#programme a[href="/fees"]').count()) >= 1,
+        'home: admissions essentials summarise fees (Science and Non-Science totals, tutorials) and link to /fees');
       continue;
     }
     const sci = await page.locator('[data-stream="science"]').first().innerText();
@@ -557,10 +557,11 @@ for (const [name, url] of [['home', BASE], ['stories', STORIES]]) {
         non.includes('₦219,000') && !non.includes('₦235,000') && !non.includes('₦686,700'),
       `${where}: Science and Non-Science fees are separate and correct`,
     );
-    // The disputed Non-Science total stays hidden until Boma confirms it (fees.ts verified flags).
+    // Non-Science total confirmed by Boma (15 Dec 2026); the disputed instalment sum (₦687,000) stays hidden.
     check(
-      /Confirm with admissions/.test(non) && (await page.locator('[data-stream="non-science"] [data-total-pending]').count()) >= 1 && !/₦671,000|₦687,000/.test(await page.locator('main').innerText()),
-      `${where}: unverified Non-Science total is shown as "Confirm with admissions"`,
+      (await page.locator('[data-stream="non-science"] [data-total]').first().textContent()) === '₦671,000' &&
+        (await page.locator('[data-total-pending]').count()) === 0 && !/₦687,000/.test(await page.locator('main').innerText()),
+      `${where}: Non-Science total shows ₦671,000 and the disputed instalment sum stays hidden`,
     );
     const tut = page.locator('[data-fees="tutorials"]').first();
     check(

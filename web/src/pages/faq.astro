@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Badge from '../components/Badge.astro';
 import Icon from '../components/Icon.astro';
 import { primaryContact, site, whatsapp } from '../data/site';
-import { allFaqs, faqGroups } from '../data/faq';
+import { allFaqs, faqGroups, faqText } from '../data/faq';
 
 const url = `${site.url}/faq`;
 const schema = [
@@ -12,7 +12,7 @@ const schema = [
     '@type': 'FAQPage',
     '@id': `${url}#faq`,
     url,
-    mainEntity: allFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    mainEntity: allFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: faqText(f) } })),
   },
   {
     '@type': 'BreadcrumbList',
@@ -52,8 +52,26 @@ const schema = [
             <details class="fq__item" open={gi === 0 && i === 0}>
               <summary>{f.q}<Icon name="chevron-right" size={18} class="fq__chev" /></summary>
               <div class="fq__a">
-                <p>{f.a}</p>
-                {f.link && <a class="fq__link" href={f.link.href}>{f.link.label}<Icon name="arrow-right" size={16} /></a>}
+                {f.a.split(/\n\n+/).map((para) => <p>{para}</p>)}
+                {f.table && (
+                  <table class="fq__table num">
+                    <tbody>
+                      {f.table.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
+                    </tbody>
+                  </table>
+                )}
+                {f.note && <p class="fq__note">{f.note}</p>}
+                {f.links && (
+                  <p class="fq__links">
+                    {f.links.map((l) =>
+                      l.external ? (
+                        <a class="fq__link" href={l.href} rel="noopener" target="_blank">{l.label} ↗</a>
+                      ) : (
+                        <a class="fq__link" href={l.href}>{l.label}<Icon name="arrow-right" size={16} /></a>
+                      ),
+                    )}
+                  </p>
+                )}
               </div>
             </details>
           ))}
@@ -198,6 +216,36 @@ const schema = [
     padding: 0 var(--s-5) var(--s-5);
     line-height: 1.65;
     color: var(--ink-2);
+  }
+  .fq__links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--s-5);
+  }
+  .fq__table {
+    width: 100%;
+    max-width: 34rem;
+    border-collapse: collapse;
+  }
+  .fq__table th,
+  .fq__table td {
+    padding: var(--s-2) var(--s-3);
+    border-bottom: 1px solid var(--line, #e5e5e5);
+    text-align: left;
+  }
+  .fq__table th {
+    font-weight: 500;
+  }
+  .fq__table td {
+    font-weight: 700;
+    color: var(--ink, #111);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .fq__note {
+    padding-left: var(--s-3);
+    border-left: 3px solid var(--crimson);
+    font-style: italic;
   }
   .fq__link {
     display: inline-flex;

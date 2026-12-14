@@ -224,7 +224,7 @@ const homeSchema = [
         <li class="ess__card">
           <p class="ess__k">Programme fees</p>
           <p class="ess__v num">{naira(programmes.find((x) => x.id === 'science')!.total)}</p>
-          <p class="ess__s">Science total · Non-Science: ask admissions</p>
+          <p class="ess__s">Science total · Non-Science {naira(programmes.find((x) => x.id === 'non-science')!.total)}</p>
           <a class="ess__link" href="/fees" data-cta="home-ess-fees">Full fees<Icon name="arrow-right" size={16} /></a>
         </li>
         <li class="ess__card" id="tutorials">
