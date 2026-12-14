@@ -1,0 +1,251 @@
+---
+/** Frequently asked questions — see src/data/faq.ts for sources and the no-rankings rule. */
+import Base from '../layouts/Base.astro';
+import Badge from '../components/Badge.astro';
+import Icon from '../components/Icon.astro';
+import { primaryContact, site, whatsapp } from '../data/site';
+import { allFaqs, faqGroups } from '../data/faq';
+
+const url = `${site.url}/faq`;
+const schema = [
+  {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    url,
+    mainEntity: allFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'FAQs', item: url },
+    ],
+  },
+];
+---
+
+<Base
+  title="BIA JUPEB FAQs — Fees, Results, Hostels, Online Classes & 200 Level | Lagos"
+  description="Answers to the questions students and parents ask about BIA JUPEB in Lagos: results and success rate, fees, awaiting results, Direct Entry into 200 Level, online classes, hostel accommodation and location."
+  schema={schema}
+>
+  <section class="fh" aria-labelledby="fh-title">
+    <Badge variant="mark" size={520} class="fh__mark" />
+    <div class="wrap fh__inner">
+      <p class="fh__eyebrow">Questions from students and parents</p>
+      <h1 id="fh-title" class="fh__title">BIA JUPEB <em>FAQs.</em></h1>
+      <p class="fh__lead">Straight answers about results, fees, admission into 200 Level, online classes, hostels and where to find us. Where you ask how we compare, we show you the evidence and let you judge.</p>
+      <nav aria-label="FAQ topics">
+        <ul class="fh__nav" role="list">
+          {faqGroups.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  {faqGroups.map((g, gi) => (
+    <section class:list={['fq', { 'fq--tint': gi % 2 === 1 }]} id={g.id} aria-labelledby={`${g.id}-title`}>
+      <div class="wrap fq__grid">
+        <h2 id={`${g.id}-title`} class="fq__title">{g.title}</h2>
+        <div class="fq__list">
+          {g.items.map((f, i) => (
+            <details class="fq__item" open={gi === 0 && i === 0}>
+              <summary>{f.q}<Icon name="chevron-right" size={18} class="fq__chev" /></summary>
+              <div class="fq__a">
+                <p>{f.a}</p>
+                {f.link && <a class="fq__link" href={f.link.href}>{f.link.label}<Icon name="arrow-right" size={16} /></a>}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="fc" aria-labelledby="fc-title" data-cta-zone>
+    <div class="wrap fc__inner">
+      <h2 id="fc-title" class="fc__title">Still have a question?</h2>
+      <p>The admissions office answers calls and WhatsApp messages.</p>
+      <div class="fc__ctas">
+        <a class="btn btn--white" href={`tel:${primaryContact.phone}`} data-cta="faq-call"><Icon name="phone" size={18} />Call {primaryContact.display}</a>
+        <a class="btn btn--on-red" href={whatsapp} rel="noopener" target="_blank" data-cta="faq-whatsapp">WhatsApp us</a>
+        <a class="btn btn--on-red" href="/#apply" data-cta="faq-apply">Enquire about admission<Icon name="arrow-right" size={18} /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .fh {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--s-9) var(--s-7);
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .fh :global(.fh__mark) {
+    position: absolute;
+    right: -120px;
+    top: -60px;
+    width: 520px;
+    height: auto;
+    color: #fff;
+    opacity: 0.05;
+    pointer-events: none;
+  }
+  .fh__inner {
+    position: relative;
+    display: grid;
+    gap: var(--s-4);
+    max-width: 56rem;
+  }
+  .fh__eyebrow {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brass-light);
+  }
+  .fh__title {
+    font-size: var(--step-5);
+    font-weight: 380;
+    line-height: 0.95;
+  }
+  .fh__title em {
+    color: var(--brass-light);
+  }
+  .fh__lead {
+    font-size: var(--step-1);
+    line-height: 1.45;
+    max-width: 52ch;
+    color: var(--on-ink-muted);
+  }
+  .fh__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    margin: var(--s-2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .fh__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid rgb(255 255 255 / 0.3);
+    border-radius: 999px;
+    font-weight: 700;
+    color: var(--on-ink);
+    text-decoration: none;
+  }
+  .fh__nav a:hover {
+    background: var(--on-ink);
+    color: var(--ink);
+  }
+  .fq {
+    padding-block: var(--s-8);
+    scroll-margin-top: 72px;
+  }
+  .fq--tint {
+    background: var(--paper-2);
+  }
+  .fq__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: var(--s-7);
+    align-items: start;
+  }
+  .fq__title {
+    font-family: var(--serif);
+    font-size: var(--step-3);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+  .fq__list {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .fq__item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .fq__item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s-3);
+    min-height: 44px;
+    padding: var(--s-4) var(--s-5);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .fq__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .fq__item :global(.fq__chev) {
+    color: var(--crimson);
+    transition: transform 0.2s var(--ease);
+  }
+  .fq__item[open] :global(.fq__chev) {
+    transform: rotate(90deg);
+  }
+  .fq__a {
+    display: grid;
+    gap: var(--s-3);
+    padding: 0 var(--s-5) var(--s-5);
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+  .fq__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    justify-self: start;
+    min-height: 44px;
+    font-weight: 700;
+    color: var(--crimson);
+  }
+  .fc {
+    padding-block: var(--section);
+    background: var(--bia-red-deep);
+    color: var(--on-red);
+  }
+  .fc__inner {
+    display: grid;
+    justify-items: center;
+    gap: var(--s-4);
+    text-align: center;
+  }
+  .fc__title {
+    font-family: var(--serif);
+    font-size: var(--step-3);
+    font-weight: 400;
+    color: #fff;
+  }
+  .fc__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--s-3);
+  }
+  @media (max-width: 959px) {
+    .fq__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-5);
+    }
+  }
+  @media (max-width: 599px) {
+    .fq {
+      padding-block: var(--s-7);
+    }
+    .fq__item summary {
+      padding: var(--s-4);
+    }
+    .fq__a {
+      padding: 0 var(--s-4) var(--s-4);
+    }
+  }
+</style>
