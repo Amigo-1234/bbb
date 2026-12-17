@@ -213,6 +213,117 @@ export const practice = {
   },
 };
 
+/**
+ * Subgroup 6 of BIA's website-content community (17 Dec 2026): four classroom videos, each with
+ * Hon. Dr MedicBoma's own post text, used word for word. The "in action" post was cut off in the
+ * copy we received ("Watch the video to see how BIA JUPEB brings focuse…"), so that last
+ * sentence is left out rather than guessed. Recording dates are from the original files;
+ * published copies have all metadata (including location) removed.
+ */
+export type RrsVideo = {
+  id: string;
+  title: string;
+  /** Short line shown under the video and used as the video description. */
+  caption: string;
+  paragraphs: string[];
+  parts?: { title: string; text: string }[];
+  /** Whose words the text is. */
+  voice: string;
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  seconds: number;
+  size: string;
+  recorded: string;
+};
+
+export const rrsVideos: RrsVideo[] = [
+  {
+    id: 'rrs-in-action',
+    title: 'The BIA Robotic Reading System (BIA-RRS) in Action',
+    caption: 'Introducing BIA-RRS: the Robotic Reading System in action in the BIA JUPEB classroom.',
+    paragraphs: [
+      'What happens during a BIA-RRS session? This video takes you inside the BIA JUPEB classroom, where students spend 80 minutes studying a topic, working through difficult points with their tutors, and showing what they understand in a written test.',
+    ],
+    parts: [
+      {
+        title: '45 minutes of focused RRS reading',
+        text: 'Students put their phones away and study prepared JUPEB notes in silence. After each paragraph, they pause to recall the main idea in their own words and jot down anything they need help understanding.',
+      },
+      {
+        title: '15 minutes of questions and answers',
+        text: 'Immediately after the reading period, students bring their questions to the tutor. The tutor addresses unclear points, corrects misunderstandings and works through examples where needed.',
+      },
+      {
+        title: '20 minutes of written assessment',
+        text: 'Students complete an individual written test on the topic. Their answers show what they can explain or apply independently and help tutors identify what needs further practice.',
+      },
+    ],
+    voice: 'BIA JUPEB',
+    src: '/media/rrs/introducing-bia-rrs.mp4',
+    poster: '/media/rrs/introducing-bia-rrs.jpg',
+    width: 540,
+    height: 960,
+    seconds: 20,
+    size: '2.6 MB',
+    recorded: '2026-12-10',
+  },
+  {
+    id: 'rrs-student-testimonials',
+    title: 'BIA Robotic Reading System (BIA-RRS) Student Testimonials',
+    caption: 'BIA JUPEB students share their experiences with the BIA Robotic Reading System (BIA-RRS).',
+    paragraphs: [
+      'What is it like to study with the BIA Robotic Reading System (BIA-RRS)? In this video, BIA JUPEB students share their first-hand experiences of the sessions and talk about what stood out to them.',
+      'During a BIA-RRS session, students put their phones away and work through prepared JUPEB notes. After each paragraph, they pause to recall the main ideas in their own words and jot down anything they find unclear. Tutors address those questions immediately after the reading period. Students then write a short summary from memory, take a multiple-choice quiz and complete a follow-up assignment.',
+      'This routine gives students a chance to check what they can explain on their own and get help with difficult topics before moving on. Watch the video to hear directly from the students taking part.',
+    ],
+    voice: 'BIA JUPEB',
+    src: '/media/rrs/student-testimonials.mp4',
+    poster: '/media/rrs/student-testimonials.jpg',
+    width: 540,
+    height: 960,
+    seconds: 142,
+    size: '11.7 MB',
+    recorded: '2026-12-15',
+  },
+  {
+    id: 'rrs-45-minutes',
+    title: '45 minutes of BIA-RRS | No phones. No side talks.',
+    caption: '45 minutes of BIA-RRS: no phones, no side talks.',
+    paragraphs: [
+      'During our 45-minute BIA Robotic Reading System session, students read paragraph by paragraph and paused to recall what they’d just learned.',
+      'The room stayed quiet, but students could ask questions whenever they genuinely needed clarification. I moved around the classroom, helping them work through difficult points while everyone else kept reading.',
+    ],
+    voice: 'Hon. Dr MedicBoma',
+    src: '/media/rrs/45-minutes-no-phones.mp4',
+    poster: '/media/rrs/45-minutes-no-phones.jpg',
+    width: 540,
+    height: 960,
+    seconds: 120,
+    size: '10.9 MB',
+    recorded: '2026-12-16',
+  },
+  {
+    id: 'rrs-where-is-your-mind',
+    title: 'Your eyes are on the book. Where is your mind?',
+    caption: 'Your eyes are on the book. Where is your mind? Practising focus and active recall during BIA-RRS.',
+    paragraphs: [
+      'During BIA-RRS, I teach my JUPEB students to read with their minds. Put your phone away, cut out side talks, and give the paragraph in front of you your full attention.',
+      'Even in a quiet room, your thoughts can wander. When you catch your mind drifting, gently bring it back to the page. Pause, reflect on what you’ve just read, then look away and try to explain it in your own words. If you’re still stuck, ask for clarification.',
+      'That’s how we practise focus and active recall during our 45-minute BIA-RRS reading session.',
+    ],
+    voice: 'Hon. Dr MedicBoma',
+    src: '/media/rrs/eyes-on-the-book.mp4',
+    poster: '/media/rrs/eyes-on-the-book.jpg',
+    width: 540,
+    height: 960,
+    seconds: 149,
+    size: '11.7 MB',
+    recorded: '2026-12-16',
+  },
+];
+
 /** BIA's own schedule, from the Official Methodology appendix. */
 export const atBia = {
   when: 'Wednesdays, 2–6 pm',

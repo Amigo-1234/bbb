@@ -16,7 +16,7 @@ import { founder, motto } from '../data/identity';
 import { site } from '../data/site';
 import {
   atBia, audience, cycle, cycleNote, developer, download, features, foundation, masteryRule, modes, modesGoal,
-  philosophy, practice, readingRule, recallSteps, retention, rrs, session, sessionNote, totalMinutes, vision, whatIs, whyRobotic,
+  philosophy, practice, readingRule, recallSteps, retention, rrs, rrsVideos, session, sessionNote, totalMinutes, vision, whatIs, whyRobotic,
 } from '../data/rrs';
 
 const url = `${site.url}${rrs.path}`;
@@ -37,6 +37,29 @@ const videoSchema = {
   publisher: { '@type': 'EducationalOrganization', name: 'Boma’s Intellectual Academy (BIA)', url: site.url },
 };
 
+/** "20 s", "2 min", "2 min 22 s". */
+const fmtLen = (n: number) => {
+  const m = Math.floor(n / 60);
+  const r = n % 60;
+  return m === 0 ? `${n} s` : r === 0 ? `${m} min` : `${m} min ${r} s`;
+};
+
+/** Subgroup 6 videos — added to the site on 17 Dec 2026. */
+const videosAdded = '2026-12-17';
+const moreVideoSchemas = rrsVideos.map((rv) => ({
+  '@type': 'VideoObject',
+  '@id': `${url}#${rv.id}`,
+  name: rv.title,
+  description: rv.caption,
+  thumbnailUrl: `${site.url}${rv.poster}`,
+  uploadDate: videosAdded,
+  duration: `PT${rv.seconds}S`,
+  contentUrl: `${site.url}${rv.src}`,
+  embedUrl: `${url}#${rv.id}`,
+  inLanguage: 'en-NG',
+  publisher: { '@type': 'EducationalOrganization', name: 'Boma’s Intellectual Academy (BIA)', url: site.url },
+}));
+
 const schema = [
   {
     '@type': 'LearningResource',
@@ -55,7 +78,7 @@ const schema = [
     image: `${site.url}${logo.src}`,
     author: { '@type': 'Person', name: rrs.author, alternateName: [founder.name, founder.fullName], jobTitle: rrs.authorRole },
     publisher: { '@type': 'EducationalOrganization', name: 'Boma’s Intellectual Academy (BIA)', url: site.url },
-    video: { '@id': `${url}#video` },
+    video: [{ '@id': `${url}#video` }, ...rrsVideos.map((rv) => ({ '@id': `${url}#${rv.id}` }))],
     encoding: [
       {
         '@type': 'MediaObject',
@@ -72,6 +95,7 @@ const schema = [
     ],
   },
   videoSchema,
+  ...moreVideoSchemas,
   {
     '@type': 'BreadcrumbList',
     itemListElement: [
@@ -130,6 +154,7 @@ const schema = [
         </video>
         <figcaption id="prac-video-desc">
           {v.title} · {v.seconds} s · on screen: “{v.onScreen}” Filmed by BIA during a JUPEB classroom session.
+          <a href="#videos">More BIA-RRS videos ↓</a>
         </figcaption>
       </figure>
       <div class="prac__text">
@@ -162,6 +187,38 @@ const schema = [
           <a class="btn btn--white" href={practice.pdf} download data-cta="rrs-practice-pdf"><Icon name="download" size={18} />Download BIA-RRS in Practice</a>
         </div>
         <p class="prac__file">PDF · 2 pages · {practice.pdfSize}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIA-RRS on video (website-content community, subgroup 6) -->
+  <section class="section vids" id="videos" aria-labelledby="vids-title">
+    <div class="wrap">
+      <p class="kicker">BIA-RRS on video</p>
+      <h2 id="vids-title" class="h2">Inside the BIA JUPEB classroom.</h2>
+      <p class="vids__lead">Four short videos filmed by BIA during JUPEB classroom sessions in December 2026: the session in action, the 45-minute reading period, Hon. Dr MedicBoma’s guidance on reading with your mind, and students describing their experience.</p>
+      <div class="vids__list">
+        {rrsVideos.map((rv) => (
+          <article class="vid" id={rv.id} aria-labelledby={`${rv.id}-title`}>
+            <figure class="vid__media">
+              <video controls playsinline preload="none" poster={rv.poster} width={rv.width} height={rv.height} aria-describedby={`${rv.id}-cap`}>
+                <source src={rv.src} type="video/mp4" />
+                <a href={rv.src}>Download the video (MP4, {rv.size})</a>
+              </video>
+              <figcaption id={`${rv.id}-cap`}>{rv.caption} · {fmtLen(rv.seconds)}</figcaption>
+            </figure>
+            <div class="vid__text">
+              <h3 id={`${rv.id}-title`}>{rv.title}</h3>
+              {rv.paragraphs.map((p) => <p>{p}</p>)}
+              {rv.parts && (
+                <ol class="vid__parts" role="list">
+                  {rv.parts.map((pt) => <li><strong>{pt.title}</strong> {pt.text}</li>)}
+                </ol>
+              )}
+              <p class="vid__by">— {rv.voice}</p>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -464,6 +521,73 @@ const schema = [
     border-radius: 24px;
     background: #fff;
     box-shadow: 0 24px 60px rgb(0 0 0 / 0.45);
+  }
+
+  /* BIA-RRS on video */
+  .vids__lead {
+    max-width: 62ch;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    margin-bottom: var(--s-7);
+  }
+  .vids__list {
+    display: grid;
+    gap: var(--s-8);
+  }
+  .vid {
+    display: grid;
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    gap: var(--s-7);
+    align-items: start;
+  }
+  .vid__media video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--radius);
+    background: #000;
+  }
+  .vid__media figcaption {
+    margin-top: var(--s-2);
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .vid__text {
+    display: grid;
+    gap: var(--s-3);
+    max-width: 66ch;
+    line-height: 1.65;
+  }
+  .vid__text h3 {
+    font-family: var(--serif);
+    font-size: var(--step-2);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .vid__parts {
+    display: grid;
+    gap: var(--s-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vid__parts li {
+    padding: var(--s-3) var(--s-4);
+    border-left: 3px solid var(--bia-red);
+    background: var(--paper-2, rgb(0 0 0 / 0.03));
+  }
+  .vid__parts strong {
+    display: block;
+  }
+  .vid__by {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .prac__video figcaption a {
+    display: inline-block;
+    margin-top: var(--s-1);
+    color: inherit;
   }
 
   /* In practice */
@@ -1027,6 +1151,13 @@ const schema = [
     .prac__video {
       position: static;
       max-width: 360px;
+    }
+    .vid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-4);
+    }
+    .vid__media {
+      max-width: 320px;
     }
     .rh__logo :global(img) {
       width: 160px;

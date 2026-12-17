@@ -20,7 +20,7 @@
   <url><loc>https://biajupeb.com.ng/accommodation</loc><lastmod>2026-12-14</lastmod></url>
   <url>
     <loc>https://biajupeb.com.ng/bia-robotic-reading-system</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <video:video>
       <video:thumbnail_loc>https://biajupeb.com.ng/media/bia-rrs-in-action.jpg</video:thumbnail_loc>
       <video:title>The BIA Robotic Reading System (BIA-RRS) in action</video:title>
@@ -28,6 +28,42 @@
       <video:content_loc>https://biajupeb.com.ng/media/bia-rrs-in-action.mp4</video:content_loc>
       <video:duration>48</video:duration>
       <video:publication_date>2026-12-10</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://biajupeb.com.ng/media/rrs/introducing-bia-rrs.jpg</video:thumbnail_loc>
+      <video:title>The BIA Robotic Reading System (BIA-RRS) in Action</video:title>
+      <video:description>Introducing BIA-RRS: the Robotic Reading System in action in the BIA JUPEB classroom.</video:description>
+      <video:content_loc>https://biajupeb.com.ng/media/rrs/introducing-bia-rrs.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-12-17</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://biajupeb.com.ng/media/rrs/student-testimonials.jpg</video:thumbnail_loc>
+      <video:title>BIA Robotic Reading System (BIA-RRS) Student Testimonials</video:title>
+      <video:description>BIA JUPEB students share their experiences with the BIA Robotic Reading System (BIA-RRS).</video:description>
+      <video:content_loc>https://biajupeb.com.ng/media/rrs/student-testimonials.mp4</video:content_loc>
+      <video:duration>142</video:duration>
+      <video:publication_date>2026-12-17</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://biajupeb.com.ng/media/rrs/45-minutes-no-phones.jpg</video:thumbnail_loc>
+      <video:title>45 minutes of BIA-RRS | No phones. No side talks.</video:title>
+      <video:description>45 minutes of BIA-RRS: no phones, no side talks.</video:description>
+      <video:content_loc>https://biajupeb.com.ng/media/rrs/45-minutes-no-phones.mp4</video:content_loc>
+      <video:duration>120</video:duration>
+      <video:publication_date>2026-12-17</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://biajupeb.com.ng/media/rrs/eyes-on-the-book.jpg</video:thumbnail_loc>
+      <video:title>Your eyes are on the book. Where is your mind?</video:title>
+      <video:description>Your eyes are on the book. Where is your mind? Practising focus and active recall during BIA-RRS.</video:description>
+      <video:content_loc>https://biajupeb.com.ng/media/rrs/eyes-on-the-book.mp4</video:content_loc>
+      <video:duration>149</video:duration>
+      <video:publication_date>2026-12-17</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
