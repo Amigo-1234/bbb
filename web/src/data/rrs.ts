@@ -324,6 +324,37 @@ export const rrsVideos: RrsVideo[] = [
   },
 ];
 
+/**
+ * Sample BIA-RRS notes Hon. Dr MedicBoma sent on 17 Dec 2026 "so as to check how the note will be".
+ * PDFs are published as BIA sent them. The four Word files were converted to PDF with
+ * their text unchanged, and the two handwritten notes were resampled to 150 dpi (17 MB and 24 MB
+ * down to 2.5 MB and 3.6 MB). Credits are as printed on each note.
+ */
+export type RrsNote = {
+  subject: string;
+  code?: string;
+  topic: string;
+  inside: string;
+  by: string;
+  file: string;
+  pages: number;
+  size: string;
+};
+
+const notesDir = '/downloads/bia-rrs-notes';
+export const rrsNotes: RrsNote[] = [
+  { subject: 'Mathematics', code: 'MAT 001', topic: 'Indices', inside: '22 rules, each with a worked example (handwritten)', by: 'Hon. Dr MedicBoma, adapted from Sir Holly’s MAT001 notes', file: `${notesDir}/bia-rrs-mat001-indices.pdf`, pages: 6, size: '2.5 MB' },
+  { subject: 'Physics', code: 'PHY 001', topic: 'Kinematics', inside: '13 key ideas with formulas, sketches and worked questions (handwritten)', by: 'Hon. Dr MedicBoma', file: `${notesDir}/bia-rrs-phy001-kinematics.pdf`, pages: 7, size: '3.6 MB' },
+  { subject: 'Chemistry', topic: 'Ions and oxidation numbers', inside: 'Ions, cations and anions, 7 oxidation-number rules, worked examples and offhand recall', by: 'Hon. Dr MedicBoma', file: `${notesDir}/bia-rrs-chemistry-ions-and-oxidation-numbers.pdf`, pages: 6, size: '79 KB' },
+  { subject: 'Biology', code: 'BIO 001', topic: 'The cell: 20 cell structures', inside: 'Cell theory, cell diagrams, 20 cell structures and offhand recall', by: 'Hon. Dr MedicBoma', file: `${notesDir}/bia-rrs-bio001-cell-structures.pdf`, pages: 8, size: '44 KB' },
+  { subject: 'Economics', code: 'ECN 001', topic: 'Scarcity, choice and the production possibility curve', inside: 'Key terms, a worked schedule, 2 diagrams and 30 questions with answers', by: 'Boma’s Intellectual Academy', file: `${notesDir}/bia-rrs-ecn001-production-possibility-curve.pdf`, pages: 5, size: '209 KB' },
+  { subject: 'Accounting', topic: 'Principle of double entry', inside: 'Rules of double entry with worked examples and 20 questions with answers', by: 'Mr Favour Williams', file: `${notesDir}/bia-rrs-accounting-double-entry.pdf`, pages: 4, size: '80 KB' },
+  { subject: 'Business Studies', topic: 'Legal forms of business', inside: 'Each legal form of business explained, with 20 questions and answers', by: 'Mr Favour Williams', file: `${notesDir}/bia-rrs-business-legal-forms-of-business.pdf`, pages: 12, size: '133 KB' },
+  { subject: 'Government', topic: 'Basic concepts and the state', inside: 'Key concepts of government and politics, the state, and 20 questions with answers', by: 'John Dee and Dominique, BIA Student Tutors', file: `${notesDir}/bia-rrs-government-the-state.pdf`, pages: 3, size: '62 KB' },
+  { subject: 'Christian Religious Studies', code: 'CRS 001', topic: 'The reign of King Saul', inside: 'Key points from 1 Samuel 8–16 and 30 revision questions with answers', by: 'Dominique and John Dee, BIA Student Tutors', file: `${notesDir}/bia-rrs-crs001-reign-of-king-saul.pdf`, pages: 6, size: '38 KB' },
+  { subject: 'Literature-in-English', topic: 'Dramatic literature', inside: 'Key points on drama and theatre and 30 revision questions with answers', by: 'Dominique and John Dee, BIA Student Tutors', file: `${notesDir}/bia-rrs-literature-dramatic-literature.pdf`, pages: 7, size: '41 KB' },
+];
+
 /** BIA's own schedule, from the Official Methodology appendix. */
 export const atBia = {
   when: 'Wednesdays, 2–6 pm',

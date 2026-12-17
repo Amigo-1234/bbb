@@ -16,7 +16,7 @@ import { founder, motto } from '../data/identity';
 import { site } from '../data/site';
 import {
   atBia, audience, cycle, cycleNote, developer, download, features, foundation, masteryRule, modes, modesGoal,
-  philosophy, practice, readingRule, recallSteps, retention, rrs, rrsVideos, session, sessionNote, totalMinutes, vision, whatIs, whyRobotic,
+  philosophy, practice, readingRule, recallSteps, retention, rrs, rrsNotes, rrsVideos, session, sessionNote, totalMinutes, vision, whatIs, whyRobotic,
 } from '../data/rrs';
 
 const url = `${site.url}${rrs.path}`;
@@ -78,6 +78,16 @@ const schema = [
     image: `${site.url}${logo.src}`,
     author: { '@type': 'Person', name: rrs.author, alternateName: [founder.name, founder.fullName], jobTitle: rrs.authorRole },
     publisher: { '@type': 'EducationalOrganization', name: 'Boma’s Intellectual Academy (BIA)', url: site.url },
+    hasPart: rrsNotes.map((n) => ({
+      '@type': 'LearningResource',
+      name: `BIA-RRS notes: ${n.subject}${n.code ? ` (${n.code})` : ''} — ${n.topic}`,
+      description: n.inside,
+      learningResourceType: 'Study notes',
+      educationalLevel: 'JUPEB',
+      inLanguage: 'en-NG',
+      encodingFormat: 'application/pdf',
+      url: `${site.url}${n.file}`,
+    })),
     video: [{ '@id': `${url}#video` }, ...rrsVideos.map((rv) => ({ '@id': `${url}#${rv.id}` }))],
     encoding: [
       {
@@ -220,6 +230,29 @@ const schema = [
           </article>
         ))}
       </div>
+    </div>
+  </section>
+
+  <!-- Sample BIA-RRS notes (sent by Hon. Dr MedicBoma, 17 Dec 2026) -->
+  <section class="section notes" id="notes" aria-labelledby="notes-title">
+    <div class="wrap">
+      <p class="kicker">BIA-RRS notes</p>
+      <h2 id="notes-title" class="h2">See what a <span class="nowrap">BIA-RRS</span> note looks like.</h2>
+      <p class="notes__lead">BIA-RRS sessions use prepared notes, so students can put their phones away and read on paper. Here are ten sample notes for JUPEB topics, prepared by Hon. Dr MedicBoma and BIA tutors. Each one gives the key points of one topic, with worked examples, diagrams or revision questions.</p>
+      <p class="notes__how"><strong>Try it:</strong> print a note, read one point, look away and explain it in your own words, check it, and jot down anything unclear. <a href="#in-practice">How a BIA-RRS session works</a></p>
+      <ul class="notes__grid" role="list">
+        {rrsNotes.map((n) => (
+          <li class="note">
+            <p class="note__subj">{n.subject}{n.code && <span> · {n.code}</span>}</p>
+            <h3 class="note__topic">{n.topic}</h3>
+            <p class="note__inside">{n.inside}</p>
+            <p class="note__by">By {n.by}</p>
+            <a class="note__dl" href={n.file} download data-cta="rrs-note" aria-label={`Download the ${n.subject} note: ${n.topic} (PDF, ${n.pages} pages, ${n.size})`}>
+              <Icon name="download" size={16} />Download PDF <span class="note__meta">{n.pages} pages · {n.size}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -521,6 +554,80 @@ const schema = [
     border-radius: 24px;
     background: #fff;
     box-shadow: 0 24px 60px rgb(0 0 0 / 0.45);
+  }
+
+  /* Sample notes */
+  .notes {
+    background: #fff;
+  }
+  .notes__lead {
+    max-width: 62ch;
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+  .notes__how {
+    max-width: 66ch;
+    margin: var(--s-4) 0 var(--s-7);
+    padding: var(--s-4);
+    border-left: 3px solid var(--bia-red);
+    background: var(--paper);
+    line-height: 1.6;
+  }
+  .nowrap {
+    white-space: nowrap;
+  }
+  .notes__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: var(--s-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .note {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    padding: var(--s-5);
+    border: 1px solid rgb(20 33 61 / 0.12);
+    border-radius: var(--radius);
+    background: var(--paper);
+  }
+  .note__subj {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--bia-red-deep);
+  }
+  .note__topic {
+    font-family: var(--serif);
+    font-size: var(--step-1);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .note__inside {
+    line-height: 1.55;
+  }
+  .note__by {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .note__dl {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4em;
+    margin-top: auto;
+    padding-top: var(--s-3);
+    font-weight: 600;
+    color: var(--bia-red-deep);
+  }
+  .note__meta {
+    display: inline-block;
+    font-weight: 400;
+    font-size: var(--step--1);
+    color: var(--muted);
   }
 
   /* BIA-RRS on video */

@@ -781,9 +781,12 @@ for (const [name, url] of [['home', BASE], ['stories', STORIES]]) {
   const forbidden = ['f684959125b3ca1ca4458e6bf8e95fd3', '17df33fd1d5fe9b23a991c1379992057']; // unredacted package + timetable originals
   const hashes = await Promise.all(files.filter((x) => /\.(jpe?g|png|webp|avif)$/.test(x)).map(md5));
   check(!hashes.some((h) => forbidden.includes(h)), 'unredacted originals (with bank details) are not in the build');
-  // The one approved download: BIA's own BIA-RRS methodology (Dec 2026). Nothing else may ship as PDF/MOV.
+  // Approved downloads: BIA's own BIA-RRS methodology and practice guide, plus the sample BIA-RRS notes
+  // Hon. Dr MedicBoma sent for the site (17 Dec 2026). Nothing else may ship as PDF/MOV.
   const approvedDownloads = ['downloads/BIA-RRS-Official-Methodology-v2.4.pdf', 'downloads/BIA-RRS-in-Practice.pdf'];
-  check(!files.some((x) => /\.(pdf|mov)$/i.test(x) && !approvedDownloads.some((a) => x.endsWith(a))), 'archived originals (PDF/MOV) are not published; only approved downloads');
+  const approvedNotes = /(^|\/)downloads\/bia-rrs-notes\/bia-rrs-[a-z0-9-]+\.pdf$/;
+  check(!files.some((x) => /\.(pdf|mov)$/i.test(x) && !approvedDownloads.some((a) => x.endsWith(a)) && !approvedNotes.test(x)), 'archived originals (PDF/MOV) are not published; only approved downloads');
+  check(files.filter((x) => approvedNotes.test(x)).length === 10, 'the 10 sample BIA-RRS notes ship as downloads');
 }
 
 // 11. Phase 6: photography, ribbon, Life at BIA gallery, private media, Core Web Vitals
