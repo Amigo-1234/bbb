@@ -1,0 +1,502 @@
+---
+/** Daily, Sunday & night tutorials + class diary — sources in src/data/tutorials.ts. */
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Badge from '../components/Badge.astro';
+import Icon from '../components/Icon.astro';
+import { firstSemester } from '../data/timetable';
+import { naira } from '../data/fees';
+import { primaryContact, site, whatsapp } from '../data/site';
+import { allClassVideos, diary, monitoring, nightAndMarathons, sfsPackage as sfs, sunday, tutorialsPage as pg } from '../data/tutorials';
+
+const url = `${site.url}${pg.path}`;
+const fmt = (s: string, opts: Intl.DateTimeFormatOptions = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) =>
+  new Date(s + 'T12:00:00Z').toLocaleDateString('en-GB', { ...opts, timeZone: 'Africa/Lagos' });
+const sessionText = (s: (typeof firstSemester.days)[number]['sessions'][number]) =>
+  [s.time, s.title, s.subjects?.join(', ')].filter(Boolean).join(' · ');
+const sun = firstSemester.days.find((d) => d.day === 'Sun')!;
+
+const schema = [
+  ...allClassVideos.map((x) => ({
+    '@type': 'VideoObject',
+    '@id': `${url}#${x.id}`,
+    name: `${x.title} — BIA JUPEB ${x.session}, ${fmt(x.date, { day: 'numeric', month: 'long', year: 'numeric' })}`,
+    description: `${x.title}, filmed at BIA’s ${x.session.toLowerCase()} with UNILAG School of Foundation Studies students, ${fmt(x.date)}. Boma’s Intellectual Academy (BIA), Lagos.`,
+    thumbnailUrl: `${site.url}/media/tutorials/${x.id}.jpg`,
+    uploadDate: '2026-12-17',
+    duration: `PT${x.seconds}S`,
+    contentUrl: `${site.url}/media/tutorials/${x.id}.mp4`,
+    embedUrl: `${url}#${x.id}`,
+    inLanguage: 'en-NG',
+    publisher: { '@type': 'EducationalOrganization', name: 'Boma’s Intellectual Academy (BIA)', url: site.url },
+  })),
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Daily, Sunday & night tutorials', item: url },
+    ],
+  },
+];
+const nav = [
+  ['daily', 'Daily'],
+  ['sunday', 'Sunday'],
+  ['night', 'Night & marathons'],
+  ['sfs', 'UNILAG SFS'],
+  ['diary', 'Class diary'],
+  ['attendance', 'Attendance'],
+];
+---
+
+<Base title={pg.seoTitle} description={pg.seoDescription} schema={schema} image={diary[0].photos[2].src}>
+  <section class="th" aria-labelledby="th-title">
+    <Badge variant="mark" size={520} class="th__mark" />
+    <div class="wrap th__inner">
+      <p class="th__eyebrow">BIA JUPEB · Akoka &amp; UNILAG</p>
+      <h1 id="th-title" class="th__title">Daily, Sunday &amp; <em>night tutorials.</em></h1>
+      <p class="th__lead">Physical tutorials through the week, Sunday classes at UNILAG alongside School of Foundation Studies students, night classes and academic marathons — with pictures and videos from each new class.</p>
+      <nav aria-label="On this page">
+        <ul class="th__nav" role="list">
+          {nav.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="ts" id="daily" aria-labelledby="daily-title">
+    <div class="wrap ts__grid">
+      <div class="ts__head">
+        <h2 id="daily-title" class="ts__title">Daily physical tutorials</h2>
+        <p>{firstSemester.heading}: for {firstSemester.audience.charAt(0).toLowerCase() + firstSemester.audience.slice(1)}</p>
+        <a class="ts__link" href="/timetable">All BIA timetables<Icon name="arrow-right" size={16} /></a>
+      </div>
+      <dl class="ts__days">
+        {firstSemester.days.filter((d) => d.day !== 'Sun').map((d) => (
+          <div class="ts__day">
+            <dt>{d.name}</dt>
+            <dd>
+              <ul role="list">{d.sessions.map((s) => <li>{sessionText(s)}</li>)}</ul>
+              {d.note && <p class="ts__note">{d.note.label}: {d.note.text}</p>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="ts ts--tint" id="sunday" aria-labelledby="sunday-title">
+    <div class="wrap ts__grid">
+      <div class="ts__head">
+        <h2 id="sunday-title" class="ts__title">Sunday tutorials</h2>
+      </div>
+      <div class="ts__body">
+        <p class="ts__lead">{sunday.joinNote}</p>
+        <p>On the first-semester timetable, Sunday is {sun.sessions.map(sessionText).join('; ')}, at the {sun.note?.text}.</p>
+        <p><a class="ts__link" href="#diary">See the latest Sunday classes<Icon name="arrow-right" size={16} /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ts" id="night" aria-labelledby="night-title">
+    <div class="wrap ts__grid">
+      <div class="ts__head">
+        <h2 id="night-title" class="ts__title">Night classes &amp; academic marathons</h2>
+      </div>
+      <div class="ts__body">
+        <ul class="ts__list" role="list">{nightAndMarathons.map((t) => <li>{t}</li>)}</ul>
+        <p><a class="ts__link" href="/timetable">Weekend and online timetables<Icon name="arrow-right" size={16} /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ts ts--tint" id="sfs" aria-labelledby="sfs-title">
+    <div class="wrap ts__grid">
+      <div class="ts__head">
+        <h2 id="sfs-title" class="ts__title">UNILAG SFS tutorials</h2>
+        <p>{sfs.name}</p>
+        <p class="ts__fee"><span class="num">{naira(sfs.fee)}</span>{sfs.covers}</p>
+      </div>
+      <div class="ts__body">
+        <div class="ts__tbl" role="region" aria-label={`${sfs.name}: Monday to Thursday`} tabindex="0">
+          <table>
+            <caption>Monday to Thursday</caption>
+            <thead><tr>{sfs.weekdays.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+            <tbody>{sfs.weekdays.rows.map((r) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((c) => <td>{c}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+        <div class="ts__weeks">
+          {sfs.weekends.map((w) => (
+            <div class="ts__wk">
+              <h3>{w.day} <span class="num">{w.time}</span></h3>
+              <ol role="list">{w.weeks.map((x, i) => <li><span class="ts__wkn">Week {i + 1}</span>{x}</li>)}</ol>
+            </div>
+          ))}
+        </div>
+        <p class="ts__small">{sfs.physicalDays}.</p>
+        <p>{sfs.participation}</p>
+        <p class="ts__small">{sfs.disclaimer}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="diary" id="diary" aria-labelledby="diary-title">
+    <div class="wrap">
+      <header class="diary__head">
+        <h2 id="diary-title" class="ts__title">Class diary</h2>
+        <p>Pictures and videos from each new class, newest first.</p>
+      </header>
+      {diary.map((s) => (
+        <article class="day" aria-labelledby={`d-${s.date}`}>
+          <h3 id={`d-${s.date}`} class="day__title"><time datetime={s.date}>{fmt(s.date)}</time> · {s.title}</h3>
+          <p class="day__place">{s.place}</p>
+          <div class="day__videos">
+            {s.videos.map((x) => (
+              <figure class:list={['day__video', { 'day__video--wide': !x.portrait }]} id={x.id}>
+                <video controls playsinline preload="none" poster={`/media/tutorials/${x.id}.jpg`} width={x.portrait ? 720 : 1280} height={x.portrait ? 1280 : 720}>
+                  <source src={`/media/tutorials/${x.id}.mp4`} type="video/mp4" />
+                  <a href={`/media/tutorials/${x.id}.mp4`}>Download the video (MP4{x.size ? `, ${x.size}` : ''})</a>
+                </video>
+                <figcaption>{x.title} · {Math.floor(x.seconds / 60) ? `${Math.floor(x.seconds / 60)} min ` : ''}{x.seconds % 60} s</figcaption>
+              </figure>
+            ))}
+          </div>
+          <ul class="day__photos" role="list">
+            {s.photos.map((p) => (
+              <li>
+                <Picture src={p.src} formats={['avif', 'webp']} widths={[320, 480, 720]} sizes="(min-width: 900px) 300px, 90vw" alt={p.alt} class="day__photo" loading="lazy" />
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="ts ts--tint" id="attendance" aria-labelledby="att-title">
+    <div class="wrap ts__grid">
+      <div class="ts__head">
+        <h2 id="att-title" class="ts__title">Class activities &amp; attendance updates</h2>
+      </div>
+      <div class="ts__body">
+        {monitoring.map((t) => <p>{t}</p>)}
+        <p><a class="ts__link" href="/bia-robotic-reading-system">How BIA-RRS sessions run<Icon name="arrow-right" size={16} /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tc" aria-labelledby="tc-title" data-cta-zone>
+    <div class="wrap tc__inner">
+      <h2 id="tc-title" class="tc__title">Join the next class.</h2>
+      <p>Ask BIA Admissions about physical, Sunday, night and online tutorials for the 2026/27 session.</p>
+      <div class="tc__ctas">
+        <a class="btn btn--white" href={`tel:${primaryContact.phone}`} data-cta="tutorials-call"><Icon name="phone" size={18} />Call {primaryContact.display}</a>
+        <a class="btn btn--on-red" href={whatsapp} rel="noopener" target="_blank" data-cta="tutorials-whatsapp">WhatsApp us</a>
+        <a class="btn btn--on-red" href="/#apply" data-cta="tutorials-apply">Enquire about admission<Icon name="arrow-right" size={18} /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .th {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--s-9) var(--s-7);
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .th :global(.th__mark) {
+    position: absolute;
+    right: -120px;
+    top: -60px;
+    width: 520px;
+    height: auto;
+    color: #fff;
+    opacity: 0.05;
+    pointer-events: none;
+  }
+  .th__inner {
+    position: relative;
+    display: grid;
+    gap: var(--s-4);
+    max-width: 56rem;
+  }
+  .th__eyebrow {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brass-light);
+  }
+  .th__title {
+    font-size: var(--step-5);
+    font-weight: 380;
+    line-height: 0.95;
+  }
+  .th__title em {
+    color: var(--brass-light);
+  }
+  .th__lead {
+    font-size: var(--step-1);
+    line-height: 1.45;
+    max-width: 56ch;
+    color: var(--on-ink-muted);
+  }
+  .th__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    margin: var(--s-2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .th__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid rgb(255 255 255 / 0.3);
+    border-radius: 999px;
+    font-weight: 700;
+    color: var(--on-ink);
+    text-decoration: none;
+  }
+  .th__nav a:hover {
+    background: var(--on-ink);
+    color: var(--ink);
+  }
+  .ts,
+  .diary {
+    padding-block: var(--s-8);
+    scroll-margin-top: 72px;
+  }
+  .ts--tint {
+    background: var(--paper-2);
+  }
+  .ts__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: var(--s-7);
+    align-items: start;
+  }
+  .ts__head,
+  .ts__body {
+    display: grid;
+    gap: var(--s-3);
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+  .ts__title {
+    font-family: var(--serif);
+    font-size: var(--step-3);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .ts__lead {
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .ts__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    justify-self: start;
+    min-height: 44px;
+    font-weight: 700;
+    color: var(--crimson);
+  }
+  .ts__days {
+    display: grid;
+    gap: var(--s-2);
+    margin: 0;
+  }
+  .ts__day {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: var(--s-3);
+    padding: var(--s-3) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .ts__day dt {
+    font-weight: 700;
+  }
+  .ts__day dd {
+    margin: 0;
+  }
+  .ts__day ul,
+  .ts__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--s-1);
+  }
+  .ts__list {
+    gap: var(--s-3);
+  }
+  .ts__list li {
+    padding-left: var(--s-4);
+    border-left: 3px solid var(--crimson);
+  }
+  .ts__note,
+  .ts__small {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .ts__fee {
+    display: grid;
+    gap: var(--s-1);
+  }
+  .ts__fee .num {
+    font-family: var(--serif);
+    font-size: var(--step-3);
+    color: var(--crimson);
+  }
+  .ts__tbl {
+    overflow-x: auto;
+  }
+  .ts__tbl table {
+    width: 100%;
+    min-width: 34rem;
+    border-collapse: collapse;
+    font-size: var(--step--1);
+  }
+  .ts__tbl caption {
+    text-align: left;
+    font-weight: 700;
+    padding-bottom: var(--s-2);
+    color: var(--ink);
+  }
+  .ts__tbl th,
+  .ts__tbl td {
+    padding: var(--s-2);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .ts__weeks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-4);
+  }
+  .ts__wk h3 {
+    font-size: var(--step-0);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: var(--s-2);
+  }
+  .ts__wk h3 .num {
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .ts__wk ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--s-1);
+  }
+  .ts__wkn {
+    display: inline-block;
+    min-width: 4.5rem;
+    font-weight: 700;
+    color: var(--crimson);
+  }
+  .diary__head {
+    display: grid;
+    gap: var(--s-2);
+    margin-bottom: var(--s-6);
+    color: var(--ink-2);
+  }
+  .day {
+    display: grid;
+    gap: var(--s-4);
+    padding-block: var(--s-6);
+    border-top: 1px solid var(--line);
+  }
+  .day__title {
+    font-family: var(--serif);
+    font-size: var(--step-2);
+    font-weight: 400;
+  }
+  .day__place {
+    color: var(--ink-2);
+  }
+  .day__videos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--s-4);
+    align-items: start;
+  }
+  .day__video {
+    margin: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .day__video--wide {
+    grid-column: span 2;
+  }
+  .day__video video {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    background: #000;
+  }
+  .day__video figcaption {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .day__photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--s-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .day__photos :global(.day__photo) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .tc {
+    padding-block: var(--section);
+    background: var(--bia-red-deep);
+    color: var(--on-red);
+  }
+  .tc__inner {
+    display: grid;
+    gap: var(--s-4);
+    max-width: 48rem;
+  }
+  .tc__title {
+    font-family: var(--serif);
+    font-size: var(--step-3);
+    font-weight: 400;
+  }
+  .tc__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
+  @media (max-width: 800px) {
+    .ts__grid {
+      grid-template-columns: 1fr;
+      gap: var(--s-4);
+    }
+    .ts__weeks {
+      grid-template-columns: 1fr;
+    }
+    .ts__day {
+      grid-template-columns: 1fr;
+      gap: var(--s-1);
+    }
+    .day__videos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

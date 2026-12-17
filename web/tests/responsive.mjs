@@ -147,7 +147,7 @@ for (const width of [1280, 1366, 1440, 1920]) {
   const items = await np.locator('#nav-more a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
   await np.keyboard.press('Escape');
   const closed = !(await np.locator('#nav-more').isVisible()) && (await np.evaluate(() => document.activeElement?.hasAttribute('data-more-btn')));
-  check(extOk && opened && closed && ['/success-stories', '/awards', '/gallery', '/services', '/faq', '/team', '/contact'].every((h) => items.includes(h)),
+  check(extOk && opened && closed && ['/success-stories', '/awards', '/gallery', '/services', '/tutorials', '/faq', '/team', '/contact'].every((h) => items.includes(h)),
     'navigation: Register online opens in a new tab, Accommodation goes to /accommodation (footer links BIA Accommodation); “More” menu opens, lists the other pages and closes with Escape');
   await np.close();
 }
