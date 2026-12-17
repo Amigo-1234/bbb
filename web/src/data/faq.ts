@@ -102,6 +102,7 @@ Contact Admissions early to confirm the submission deadline and the O’Level su
       {
         q: 'Does BIA offer scholarships?',
         a: 'Yes. BIA offers scholarships and prizes through selected academic competitions and assessments. Oluwoye Samuel Toluwani, a BIA JUPEB 2026/2027 Law aspirant, received a ₦115,000 cash award and a full scholarship valued at ₦700,000. Eligibility and award amounts are announced for each opportunity.',
+        links: [{ href: '/awards', label: 'Watch the Academic Excellence Awards' }],
       },
       // The homepage FAQs not covered above (its awaiting-result question is replaced by Boma's).
       ...homeFaqs.slice(1).map(({ q, a }) => ({ q, a })),

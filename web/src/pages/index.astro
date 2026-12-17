@@ -30,6 +30,7 @@ import {
   registration,
   naira,
   primaryContact,
+  spaces,
   site,
   whatsapp,
   portal,
@@ -53,6 +54,9 @@ const posterImg = await getImage({ src: poster, format: 'webp', width: 464 });
 const fmtCap = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 // Hall of Excellence band: consented achievers first (sorted in data/achievements.ts).
 const homeAchievers = achievers;
+// Intro wording: Hon. Dr MedicBoma, 17 Dec 2026 (“Top-Rated” left out of the title at the site owner's request).
+const passRate = ((results2026.metCutoff / results2026.total) * 100).toFixed(2);
+const cohort = `${results2026.session} external JUPEB cohort`;
 // Structured data for search: the site, the programme, upcoming exam date and the FAQ shown on this page.
 const strip = (h: string) => h.replace(/<[^>]+>/g, '');
 const homeSchema = [
@@ -89,8 +93,8 @@ const homeSchema = [
   motion
   overlayHeader
   schema={homeSchema}
-  title="BIA JUPEB — Boma’s Intellectual Academy, Akoka, Lagos | JUPEB & Direct Entry into 200 Level"
-  description="Prepare for JUPEB with BIA JUPEB: Boma’s Intellectual Academy’s 8–9 month Science and Non-Science programme in Akoka, Lagos and online, with weekly tests, tutorials and Direct Entry admission guidance."
+  title="BIA JUPEB | JUPEB Tutorials in Lagos, Nigeria, with Online Access Worldwide"
+  description={`BIA JUPEB offers private JUPEB preparation in Akoka, Lagos, and online for students across Nigeria and around the world. In our ${cohort}, ${results2026.metCutoff} of ${results2026.total} students passed, a ${passRate}% pass rate.`}
 >
 
   <!-- HERO: full-bleed classroom photograph with the copy laid over it -->
@@ -205,6 +209,19 @@ const homeSchema = [
       </div>
     </section>
   )}
+
+  <!-- INTRO: BIA's own summary (Boma, Dec 2026) -->
+  <section class="section intro" aria-labelledby="intro-title">
+    <div class="wrap intro__inner">
+      <h2 id="intro-title" class="intro__title">JUPEB tutorials in Lagos, Nigeria, with <em>online access worldwide.</em></h2>
+      <div class="intro__body">
+        <p class="intro__lead">BIA JUPEB offers private JUPEB preparation in Akoka, Lagos, and online for students across Nigeria and around the world. In our {cohort}, {results2026.metCutoff} of {results2026.total} students passed, a {passRate}% pass rate.</p>
+        <p>Students can attend physical tutorials, revise with recorded Lecture Banks, and track their progress through weekly tests, monthly mocks and the <a href="/bia-robotic-reading-system">BIA Robotic Reading System (BIA-RRS)</a>. External BIA JUPEB students can also join selected Sunday classes at UNILAG alongside School of Foundation Studies students.</p>
+        <p>BIA awards <a href="/awards">full tuition scholarships and cash prizes</a> to selected top performers. Families can compare BIA-managed accommodation and partner hostels near UNILAG on our <a href={spaces.url} rel="noopener" target="_blank">accommodation website</a> and explore our <a href="/success-stories">student success stories</a>.</p>
+        <p class="intro__contact">Admissions: call <a class="num" href={`tel:${primaryContact.phone}`} data-cta="home-intro-call">{primaryContact.display}</a> or visit 12 Ameen Street, Abule-Oja, Akoka, Lagos.</p>
+      </div>
+    </div>
+  </section>
 
   <!-- 03 ADMISSIONS ESSENTIALS -->
   <section class="section section--tint ess" id="programme" aria-labelledby="ess-title">
@@ -570,6 +587,46 @@ const homeSchema = [
 </script>
 
 <style>
+  .intro__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--s-7);
+    align-items: start;
+  }
+  .intro__title {
+    font-family: var(--serif);
+    font-size: var(--step-4);
+    font-weight: 380;
+    line-height: 1.05;
+  }
+  .intro__title em {
+    color: var(--crimson);
+  }
+  .intro__body {
+    display: grid;
+    gap: var(--s-4);
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+  .intro__lead {
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .intro__body a {
+    color: var(--crimson);
+    font-weight: 600;
+  }
+  .intro__contact {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  @media (max-width: 800px) {
+    .intro__inner {
+      grid-template-columns: 1fr;
+      gap: var(--s-4);
+    }
+  }
   .section {
     padding-block: var(--section);
   }

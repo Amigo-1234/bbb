@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-  <url><loc>https://biajupeb.com.ng/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://biajupeb.com.ng/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://biajupeb.com.ng/about</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://biajupeb.com.ng/success-stories</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://biajupeb.com.ng/fees</loc><lastmod>2026-12-15</lastmod></url>
@@ -16,7 +16,7 @@
   <url><loc>https://biajupeb.com.ng/guides/jupeb-vs-ijmb</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://biajupeb.com.ng/guides/awaiting-result-jupeb-2026</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://biajupeb.com.ng/guides/jupeb-past-questions</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://biajupeb.com.ng/faq</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://biajupeb.com.ng/faq</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://biajupeb.com.ng/accommodation</loc><lastmod>2026-12-14</lastmod></url>
   <url>
     <loc>https://biajupeb.com.ng/bia-robotic-reading-system</loc>
@@ -35,4 +35,36 @@
   <url><loc>https://biajupeb.com.ng/privacy</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://biajupeb.com.ng/cookies</loc><lastmod>2026-11-13</lastmod></url>
   <url><loc>https://biajupeb.com.ng/terms</loc><lastmod>2026-11-24</lastmod></url>
+  <url>
+    <loc>https://biajupeb.com.ng/awards</loc>
+    <lastmod>2026-12-17</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://biajupeb.com.ng/media/awards/overall-best-student.jpg</video:thumbnail_loc>
+      <video:title>BIA JUPEB 4.0 Academic Excellence Awards: ₦115,000 for the overall best student</video:title>
+      <video:description>Oluwoye Samuel Toluwani receives ₦100,000 as Overall Best Student and ₦5,000 each for C.R.S., Government and Literature at the BIA JUPEB 4.0 Academic Excellence Awards, Boma’s Intellectual Academy, Lagos.</video:description>
+      <video:content_loc>https://biajupeb.com.ng/media/awards/overall-best-student.mp4</video:content_loc>
+      <video:duration>47</video:duration>
+      <video:publication_date>2026-12-17</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://biajupeb.com.ng/media/awards/best-in-business-studies.jpg</video:thumbnail_loc>
+      <video:title>BIA JUPEB 4.0 Academic Excellence Awards: Overall Best Student in Business Studies</video:title>
+      <video:description>Saheed Faizah, an aspiring Accounting student, receives the Business Studies award as Overall Best Student in Business Studies at the BIA JUPEB 4.0 Academic Excellence Awards, Boma’s Intellectual Academy, Lagos.</video:description>
+      <video:content_loc>https://biajupeb.com.ng/media/awards/best-in-business-studies.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-12-17</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://biajupeb.com.ng/media/awards/celebrating-academic-excellence.jpg</video:thumbnail_loc>
+      <video:title>Celebrating academic excellence at BIA JUPEB</video:title>
+      <video:description>Award presentation at the BIA JUPEB 4.0 Academic Excellence Awards: the overall best student receives his ₦100,000 and subject awards from the BIA team, Boma’s Intellectual Academy, Lagos.</video:description>
+      <video:content_loc>https://biajupeb.com.ng/media/awards/celebrating-academic-excellence.mp4</video:content_loc>
+      <video:duration>51</video:duration>
+      <video:publication_date>2026-12-17</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url><loc>https://biajupeb.com.ng/guides/jupeb-options-nigeria</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>

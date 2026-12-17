@@ -147,7 +147,7 @@ for (const width of [1280, 1366, 1440, 1920]) {
   const items = await np.locator('#nav-more a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
   await np.keyboard.press('Escape');
   const closed = !(await np.locator('#nav-more').isVisible()) && (await np.evaluate(() => document.activeElement?.hasAttribute('data-more-btn')));
-  check(extOk && opened && closed && ['/success-stories', '/gallery', '/services', '/faq', '/team', '/contact'].every((h) => items.includes(h)),
+  check(extOk && opened && closed && ['/success-stories', '/awards', '/gallery', '/services', '/faq', '/team', '/contact'].every((h) => items.includes(h)),
     'navigation: Register online opens in a new tab, Accommodation goes to /accommodation (footer links BIA Accommodation); “More” menu opens, lists the other pages and closes with Escape');
   await np.close();
 }
@@ -1050,8 +1050,9 @@ for (const [name, url] of [['home', BASE], ['stories', STORIES]]) {
   check(pos.hall < 844 * 1.3, `homepage: achievers start within ~1 phone screen (${Math.round(pos.hall)}px)`);
   // Budget raised from 18 to 20 screens for the What’s on slider (Nov 2026), then to 22 for the
   // BIA-RRS band and the staff board, both requested by BIA (Dec 2026), then to 23 for the accommodation
-  // band (BIA's accommodation strategy asks for it on the homepage, Dec 2026); still well under the original 33.
-  check(pos.h < 844 * 23, `homepage: reduced scrolling on phones (${(pos.h / 844).toFixed(1)} screens, was 33)`);
+  // band (BIA's accommodation strategy asks for it on the homepage, Dec 2026), then to 24 for BIA's own
+  // intro text (Boma, 17 Dec 2026); still well under the original 33.
+  check(pos.h < 844 * 24, `homepage: reduced scrolling on phones (${(pos.h / 844).toFixed(1)} screens, was 33)`);
   check((await m.locator('#success [data-achiever]').count()) === aaa.length, 'homepage: AAA achiever cards come from records.json');
   check((await m.locator('#success a[href="/hall-of-excellence"]').count()) >= 1 && (await m.locator('header a[href="/hall-of-excellence"], #mobile-menu a[href="/hall-of-excellence"]').count()) >= 1, 'Hall of Excellence linked from the homepage band and the navigation');
   const hc = m.locator('.hall__carousel');
@@ -1455,9 +1456,9 @@ for (const [name, url] of [['home', BASE], ['stories', STORIES]]) {
     const okRows = rows.length >= 4 && rows.every(([, g, t]) => [...g].reduce((s, c) => s + pts[c], 0) + 1 === Number(t));
     check(okRows && /out of <strong>16 points<\/strong>/.test(ug) && /Results are announced out of 16 points/.test(home), 'grading explained consistently: results out of 16 = grade points + 1 (guide table and homepage FAQ)');
     const withSources = guideFiles.filter((slug) => /<h2[^>]*>Sources<\/h2>/.test(readFileSync(join(dist, 'guides', slug, 'index.html'), 'utf8')));
-    check(withSources.length === 5, 'every guide lists its sources (BIA documents, external sources where used)');
+    check(withSources.length === 6, 'every guide lists its sources (BIA documents, external sources where used)');
   }
-  check(guideFiles.length === 5 && thin.length === 0, `all 5 guides are substantial (≥400 words), dated, with FAQs and internal links, and show no gated amounts ${thin.join(', ')}`);
+  check(guideFiles.length === 6 && thin.length === 0, `all 6 guides are substantial (≥400 words), dated, with FAQs and internal links, and show no gated amounts ${thin.join(', ')}`);
   {
     const gp = await browser.newPage({ viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
     const wide = [];

@@ -1,0 +1,308 @@
+---
+/** BIA JUPEB Academic Excellence Awards & scholarships — sources and redactions in src/data/awards.ts. */
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Badge from '../components/Badge.astro';
+import Icon from '../components/Icon.astro';
+import { primaryContact, site, whatsapp } from '../data/site';
+import { naira } from '../data/fees';
+import { allAwardVideos, awardsPage as pg, celebration, winners, type AwardVideo } from '../data/awards';
+
+const url = `${site.url}${pg.path}`;
+const videoSchema = (v: AwardVideo) => ({
+  '@type': 'VideoObject',
+  '@id': `${url}#${v.id}`,
+  name: v.title,
+  description: v.description,
+  thumbnailUrl: `${site.url}${v.poster}`,
+  uploadDate: v.uploaded,
+  duration: `PT${v.seconds}S`,
+  contentUrl: `${site.url}${v.src}`,
+  embedUrl: `${url}#${v.id}`,
+  inLanguage: 'en-NG',
+  publisher: { '@type': 'EducationalOrganization', name: 'Boma’s Intellectual Academy (BIA)', url: site.url },
+});
+const schema = [
+  ...allAwardVideos.map(videoSchema),
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Awards & scholarships', item: url },
+    ],
+  },
+];
+const total = (p: [string, number][]) => p.reduce((s, [, n]) => s + n, 0);
+---
+
+<Base title={pg.seoTitle} description={pg.seoDescription} schema={schema} image={winners[0].photos[0].src}>
+  <section class="ah" aria-labelledby="ah-title">
+    <Badge variant="mark" size={520} class="ah__mark" />
+    <div class="wrap ah__inner">
+      <p class="ah__eyebrow">{pg.event} · {pg.month}</p>
+      <h1 id="ah-title" class="ah__title">Awards &amp; <em>scholarships.</em></h1>
+      <p class="ah__lead">{pg.intro}</p>
+      <p class="ah__note">{pg.eligibility}</p>
+    </div>
+  </section>
+
+  {winners.map((w, i) => (
+    <section class:list={['aw', { 'aw--tint': i % 2 === 1 }]} aria-labelledby={`${w.id}-title`}>
+      <div class:list={['wrap aw__grid', { 'aw__grid--flip': i % 2 === 1 }]}>
+        <figure class="aw__video" id={w.video.id}>
+          <video controls playsinline preload="none" poster={w.video.poster} width="720" height="1280" aria-describedby={`${w.id}-desc`}>
+            <source src={w.video.src} type="video/mp4" />
+            <a href={w.video.src}>Download the video (MP4, {w.video.size})</a>
+          </video>
+          <figcaption id={`${w.id}-desc`}>{w.video.seconds} s · on screen: “{w.video.onScreen}”</figcaption>
+        </figure>
+        <div class="aw__text">
+          <p class="aw__kicker">{w.headline}</p>
+          <h2 id={`${w.id}-title`} class="aw__name">{w.name}</h2>
+          <p>{w.summary}</p>
+          <table class="aw__prizes num">
+            <caption class="sr-only">{w.name}’s awards</caption>
+            <tbody>
+              {w.prizes.map(([label, amount]) => <tr><th scope="row">{label}</th><td>{naira(amount)}</td></tr>)}
+            </tbody>
+            {w.prizes.length > 1 && (
+              <tfoot><tr><th scope="row">Cash awards</th><td>{naira(total(w.prizes))}</td></tr></tfoot>
+            )}
+          </table>
+          <div class="aw__photos">
+            {w.photos.map((p) => (
+              <Picture src={p.src} formats={['avif', 'webp']} widths={[320, 480, 640]} sizes="(min-width: 900px) 220px, 45vw" alt={p.alt} class="aw__photo" />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="aw aw--ink" aria-labelledby="cel-title">
+    <div class="wrap aw__grid">
+      <figure class="aw__video" id={celebration.id}>
+        <video controls playsinline preload="none" poster={celebration.poster} width="720" height="1280" aria-describedby="cel-desc">
+          <source src={celebration.src} type="video/mp4" />
+          <a href={celebration.src}>Download the video (MP4, {celebration.size})</a>
+        </video>
+        <figcaption id="cel-desc">{celebration.seconds} s · on screen: “{celebration.onScreen}”</figcaption>
+      </figure>
+      <div class="aw__text">
+        <p class="aw__kicker">On the day</p>
+        <h2 id="cel-title" class="aw__name">{celebration.title}</h2>
+        <p>{celebration.description}</p>
+        <p class="aw__links">
+          <a class="aw__link" href="/faq">Does BIA offer scholarships? Read the FAQ<Icon name="arrow-right" size={16} /></a>
+          <a class="aw__link" href="/hall-of-excellence">Hall of Excellence<Icon name="arrow-right" size={16} /></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ac" aria-labelledby="ac-title" data-cta-zone>
+    <div class="wrap ac__inner">
+      <h2 id="ac-title" class="ac__title">Study for results worth celebrating.</h2>
+      <p>Ask BIA Admissions about the 2026/27 programme, assessments and upcoming award opportunities.</p>
+      <div class="ac__ctas">
+        <a class="btn btn--white" href={`tel:${primaryContact.phone}`} data-cta="awards-call"><Icon name="phone" size={18} />Call {primaryContact.display}</a>
+        <a class="btn btn--on-red" href={whatsapp} rel="noopener" target="_blank" data-cta="awards-whatsapp">WhatsApp us</a>
+        <a class="btn btn--on-red" href="/#apply" data-cta="awards-apply">Enquire about admission<Icon name="arrow-right" size={18} /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ah {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--s-9) var(--s-7);
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .ah :global(.ah__mark) {
+    position: absolute;
+    right: -120px;
+    top: -60px;
+    width: 520px;
+    height: auto;
+    color: #fff;
+    opacity: 0.05;
+    pointer-events: none;
+  }
+  .ah__inner {
+    position: relative;
+    display: grid;
+    gap: var(--s-4);
+    max-width: 56rem;
+  }
+  .ah__eyebrow {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brass-light);
+  }
+  .ah__title {
+    font-size: var(--step-5);
+    font-weight: 380;
+    line-height: 0.95;
+  }
+  .ah__title em {
+    color: var(--brass-light);
+  }
+  .ah__lead {
+    font-size: var(--step-1);
+    line-height: 1.45;
+    max-width: 56ch;
+    color: var(--on-ink-muted);
+  }
+  .ah__note {
+    color: var(--on-ink-muted);
+  }
+  .aw {
+    padding-block: var(--s-8);
+    scroll-margin-top: 72px;
+  }
+  .aw--tint {
+    background: var(--paper-2);
+  }
+  .aw--ink {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .aw__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+    gap: var(--s-7);
+    align-items: start;
+  }
+  .aw__grid--flip {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  }
+  .aw__grid--flip > .aw__video {
+    order: 2;
+  }
+  .aw__video {
+    margin: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .aw__video video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--radius);
+    background: #000;
+  }
+  .aw__video figcaption {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .aw--ink .aw__video figcaption {
+    color: var(--on-ink-muted);
+  }
+  .aw__text {
+    display: grid;
+    gap: var(--s-4);
+    align-content: start;
+    line-height: 1.65;
+  }
+  .aw__kicker {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--crimson);
+  }
+  .aw--ink .aw__kicker {
+    color: var(--brass-light);
+  }
+  .aw__name {
+    font-family: var(--serif);
+    font-size: var(--step-3);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+  .aw__prizes {
+    width: 100%;
+    max-width: 26rem;
+    border-collapse: collapse;
+  }
+  .aw__prizes th,
+  .aw__prizes td {
+    padding: var(--s-2) var(--s-3);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    font-weight: 500;
+  }
+  .aw__prizes td {
+    text-align: right;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .aw__prizes tfoot th,
+  .aw__prizes tfoot td {
+    font-weight: 700;
+    color: var(--crimson);
+    border-bottom: 0;
+  }
+  .aw__photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 220px));
+    gap: var(--s-3);
+  }
+  .aw__photos :global(.aw__photo) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .aw__links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--s-5);
+  }
+  .aw__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 44px;
+    font-weight: 700;
+    color: var(--brass-light);
+  }
+  .ac {
+    padding-block: var(--section);
+    background: var(--bia-red-deep);
+    color: var(--on-red);
+  }
+  .ac__inner {
+    display: grid;
+    gap: var(--s-4);
+    max-width: 48rem;
+  }
+  .ac__title {
+    font-family: var(--serif);
+    font-size: var(--step-3);
+    font-weight: 400;
+  }
+  .ac__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
+  @media (max-width: 800px) {
+    .aw__grid {
+      grid-template-columns: 1fr;
+      gap: var(--s-5);
+    }
+    .aw__grid--flip > .aw__video {
+      order: 0;
+    }
+    .aw__video {
+      max-width: 360px;
+    }
+  }
+</style>

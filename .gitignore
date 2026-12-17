@@ -1,0 +1,4 @@
+
+# Original phone videos from BIA (some frames show bank receipts); publish only the cleaned copies in web/public/media
+video/
+.DS_Store
