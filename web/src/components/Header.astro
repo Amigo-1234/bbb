@@ -20,6 +20,7 @@ const primary: NavItem[] = [
   { label: 'Accommodation', href: '/accommodation' },
 ];
 const more: NavItem[] = [
+  { label: 'Our history & results', href: '/bia-jupeb-history-academic-achievements' },
   { label: 'Success stories', href: '/success-stories' },
   { label: 'Awards & scholarships', href: '/awards' },
   { label: 'Gallery', href: '/gallery' },
@@ -691,7 +692,7 @@ const isCurrent = (href: string) => (Astro.url.pathname === href ? 'page' : unde
   .drawer.is-open .drawer__link {
     transform: none;
     transition:
-      transform 0.7s var(--slide) calc(0.32s + var(--i, 0) * 0.045s),
+      transform 0.7s var(--slide) calc(0.32s + min(var(--i, 0), 12) * 0.045s),
       color 0.2s var(--ease);
   }
   .drawer__num {

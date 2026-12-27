@@ -147,7 +147,7 @@ for (const width of [1280, 1366, 1440, 1920]) {
   const items = await np.locator('#nav-more a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
   await np.keyboard.press('Escape');
   const closed = !(await np.locator('#nav-more').isVisible()) && (await np.evaluate(() => document.activeElement?.hasAttribute('data-more-btn')));
-  check(extOk && opened && closed && ['/success-stories', '/awards', '/gallery', '/services', '/tutorials', '/faq', '/team', '/contact'].every((h) => items.includes(h)),
+  check(extOk && opened && closed && ['/bia-jupeb-history-academic-achievements', '/success-stories', '/awards', '/gallery', '/services', '/tutorials', '/faq', '/team', '/contact'].every((h) => items.includes(h)),
     'navigation: Register online opens in a new tab, Accommodation goes to /accommodation (footer links BIA Accommodation); “More” menu opens, lists the other pages and closes with Escape');
   await np.close();
 }
@@ -442,7 +442,8 @@ for (const [name, url] of [['home', BASE], ['stories', STORIES]]) {
   const hasWord = (n) => new RegExp('(^|[^a-z])' + esc(n.toLowerCase()) + '($|[^a-z])').test(text);
   const leaked = [...new Set(pendingNames.filter((n) => !n.toLowerCase().split(/\s+/).every((w) => consentedWords.includes(w)) && hasWord(n)))];
   check(recs.length >= 43 && leaked.length === 0, `privacy: no unconsented student name (${pendingNames.length} name tokens) appears anywhere in the build ${leaked.slice(0, 5).join(', ')}`);
-  check(!all.some((f) => /testii|originals|achievements/i.test(f)), 'privacy: no archived achievement image is emitted into the build');
+  // Image files only: the history page's URL (/bia-jupeb-history-academic-achievements) legitimately contains the word.
+  check(!all.some((f) => /\.(jpe?g|png|webp|avif|gif|heic)$/i.test(f) && /testii|originals|achievements/i.test(f)), 'privacy: no archived achievement image is emitted into the build');
   const publishedDir = new URL('../src/assets/achievements/published/', import.meta.url).pathname;
   const publishedFiles = readdirSync(publishedDir).filter((f) => !f.startsWith('.'));
   const granted = recs.filter((r) => r.consent.status === 'granted' && r.publishedImage).flatMap((r) => [r.publishedImage, r.publishedOriginal, ...(r.gallery ?? []).flatMap((g) => [g.file, g.original])].filter(Boolean));

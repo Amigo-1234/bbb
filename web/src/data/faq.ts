@@ -1,9 +1,9 @@
 /**
  * /faq — category 15 of the "BIA JUPEB Website Content Plan", answered by Hon. Dr MedicBoma
  * (WhatsApp, 15 Dec 2026). Answers use Boma's wording, with these site-side choices:
- *  - Boma's per-points breakdown ("11 students earned 16 points, 16 earned 15, 20 earned 14") is held back:
- *    every BIA source on the site (results flyer, Top Scholars posters, results-2026.ts) shows 10 at 16 points.
- *    Restore it once Boma confirms the counts.
+ *  - Boma's per-points breakdown ("11 students earned 16 points, 16 earned 15, 20 earned 14") was held back
+ *    until his history write-up (27 Dec 2026) repeated the same cohort counts. The site's named list of 10
+ *    16-point students is BIA's selection of 60, not the whole cohort, so the figures agree (see history.ts).
  *  - Fees come from fees.ts (Science ₦686,700 and Non-Science ₦671,000, both confirmed by Boma 15 Dec 2026).
  * Rule from the plan: the "is BIA the best" answers present results, methods and strengths and let readers
  * judge; no rankings and no comparisons with other centres.
@@ -63,8 +63,8 @@ During BIA-RRS sessions, students read prepared notes in a phone-free setting, u
       },
       {
         q: 'What is the success rate of BIA JUPEB?',
-        a: `BIA recorded a ${passRate}% pass rate in its ${cohort}, with ${results2026.metCutoff} out of ${results2026.total} students passing. University admission is a separate outcome and depends on the student’s grades, subject combination and chosen university’s requirements.`,
-        links: [results],
+        a: `BIA recorded a ${passRate}% pass rate in its ${cohort}, with ${results2026.metCutoff} out of ${results2026.total} students passing. In that cohort, 11 students earned 16 points, 16 earned 15 points, and 20 earned 14 points. University admission is a separate outcome and depends on the student’s grades, subject combination and chosen university’s requirements.`,
+        links: [results, { href: '/bia-jupeb-history-academic-achievements', label: 'BIA JUPEB history and results by session' }],
       },
     ],
   },

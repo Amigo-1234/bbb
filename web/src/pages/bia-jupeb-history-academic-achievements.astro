@@ -1,0 +1,793 @@
+---
+/** BIA JUPEB history, growth and academic excellence — content and what is held back: src/data/history.ts */
+import Base from '../layouts/Base.astro';
+import Badge from '../components/Badge.astro';
+import Icon from '../components/Icon.astro';
+import shareImg from '../assets/photos/founder-teaching.jpg';
+import { primaryContact, site, whatsapp } from '../data/site';
+import {
+  beginning, best, breakthrough, cumulative, expansion, future, growth, growthFacts, historyPage as pg, milestones,
+  numbersAfter, numbersHeading, pct, sessions, standsOut, transparency,
+} from '../data/history';
+
+const url = `${site.url}${pg.path}`;
+const max = Math.max(...sessions.map((s) => s.students));
+const s2324 = sessions[0];
+const s2425 = sessions[1];
+const s2526 = sessions[2];
+const topBand = breakthrough.points.reduce((n, [, c]) => n + c, 0); // 69
+const published = new Date(`${pg.published}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: pg.title,
+    alternativeHeadline: pg.subtitle,
+    description: pg.seoDescription,
+    datePublished: pg.published,
+    dateModified: pg.published,
+    inLanguage: 'en-NG',
+    mainEntityOfPage: url,
+    author: { '@type': 'EducationalOrganization', name: 'Boma’s Intellectual Academy (BIA)', url: site.url },
+    publisher: { '@type': 'EducationalOrganization', name: 'Boma’s Intellectual Academy (BIA)', url: site.url },
+    about: { '@type': 'EducationalOrganization', name: 'BIA JUPEB — Boma’s Intellectual Academy', url: site.url, founder: { '@type': 'Person', name: 'Hon. Dr MedicBoma' } },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Our history & results', item: url },
+    ],
+  },
+];
+---
+
+<Base title={pg.seoTitle} description={pg.seoDescription} schema={schema} image={shareImg}>
+  <section class="hh" aria-labelledby="hh-title">
+    <Badge variant="mark" size={520} class="hh__mark" />
+    <div class="wrap hh__inner">
+      <p class="hh__eyebrow">Boma’s Intellectual Academy · 2023/2024 – 2026/2027</p>
+      <h1 id="hh-title" class="hh__title">{pg.title}</h1>
+      <p class="hh__sub">{pg.subtitle}</p>
+      <p class="hh__lede">{pg.standsOut}</p>
+      <p class="hh__date">Published <time datetime={pg.published}>{published}</time> · Figures reported by BIA management as of {pg.asOf}</p>
+    </div>
+  </section>
+
+  <section class="section hi" aria-labelledby="hi-title">
+    <div class="wrap hi__grid">
+      <div class="prose hi__text">
+        {pg.intro.map((p) => <p>{p}</p>)}
+        <h2 id="hi-title" class="hi__two">{pg.twoStudents}</h2>
+        <p>{pg.introAfter}</p>
+      </div>
+      <aside class="glance" aria-labelledby="glance-title">
+        <h2 id="glance-title" class="glance__title">BIA JUPEB: milestones at a glance</h2>
+        <dl class="glance__list">
+          {milestones.map(([k, v]) => <div><dt>{k}</dt><dd class="num">{v}</dd></div>)}
+        </dl>
+        <figure class="bars">
+          <figcaption class="bars__cap">Students by academic session</figcaption>
+          <ul class="bars__list" role="list">
+            {sessions.map((s) => (
+              <li>
+                <span class="bars__year num">{s.session}</span>
+                <span class="bars__track"><span class:list={['bars__bar', { 'bars__bar--now': s.plus }]} style={`width:${Math.max(2, (s.students / max) * 100)}%`}></span></span>
+                <span class="bars__n num">{s.students}{s.plus ? '+' : ''}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="bars__note">2025/2026: external cohort. 2026/2027: enrolment still ongoing.</p>
+        </figure>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 01 -->
+  <section class="section hs" id="beginning" aria-labelledby="h01">
+    <div class="wrap hs__grid">
+      <header class="hs__head">
+        <h2 id="h01" class="h2">{beginning.heading}</h2>
+        <p class="hs__sub">{beginning.sub}</p>
+      </header>
+      <div class="prose">
+        {beginning.text.map((p) => <p>{p}</p>)}
+        <h3>Our Two Pioneering Students</h3>
+        {beginning.pioneers.length > 0 ? <ol>{beginning.pioneers.map((n) => <li>{n}</li>)}</ol> : <p>{beginning.pioneersUnnamed}</p>}
+        <table class="ht num">
+          <caption>Academic performance, 2023/2024</caption>
+          <tbody>
+            <tr><th scope="row">Total students</th><td>{s2324.students}</td></tr>
+            <tr><th scope="row">Students who passed</th><td>{s2324.passed}</td></tr>
+            <tr><th scope="row">Students who failed</th><td>{s2324.failed}</td></tr>
+            <tr class="ht__hl"><th scope="row">Pass rate</th><td>{pct(s2324.passed!, s2324.students)}</td></tr>
+          </tbody>
+        </table>
+        {beginning.after.map((p, i) => <p class:list={{ 'hs__close': i === beginning.after.length - 1 }}>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="section hs hs--tint" id="growth" aria-labelledby="h02">
+    <div class="wrap hs__grid">
+      <header class="hs__head">
+        <h2 id="h02" class="h2">{growth.heading}</h2>
+        <p class="hs__sub">{growth.sub}</p>
+      </header>
+      <div class="prose">
+        {growth.text.map((p) => <p>{p}</p>)}
+        <table class="ht num">
+          <caption>Academic performance, 2024/2025</caption>
+          <tbody>
+            <tr><th scope="row">Total students</th><td>{s2425.students}</td></tr>
+            <tr><th scope="row">Students who passed</th><td>{s2425.passed}</td></tr>
+            <tr><th scope="row">Students who failed</th><td>{s2425.failed}</td></tr>
+            <tr class="ht__hl"><th scope="row">Pass rate</th><td>{pct(s2425.passed!, s2425.students)}</td></tr>
+          </tbody>
+        </table>
+        <h3>{growth.accountabilityTitle}</h3>
+        {growth.accountability.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="section hs" id="breakthrough" aria-labelledby="h03">
+    <div class="wrap hs__grid">
+      <header class="hs__head">
+        <h2 id="h03" class="h2">{breakthrough.heading}</h2>
+        <p class="hs__sub">{breakthrough.sub}</p>
+      </header>
+      <div class="prose">
+        {breakthrough.text.map((p) => <p>{p}</p>)}
+        <table class="ht num">
+          <caption>External JUPEB academic performance, 2025/2026</caption>
+          <tbody>
+            <tr><th scope="row">Total external candidates</th><td>{s2526.students}</td></tr>
+            <tr><th scope="row">Students who passed</th><td>{s2526.passed}</td></tr>
+            <tr><th scope="row">Students who failed</th><td>{s2526.failed}</td></tr>
+            <tr class="ht__hl"><th scope="row">Pass rate</th><td>{pct(s2526.passed!, s2526.students)}</td></tr>
+            {breakthrough.points.map(([p, n]) => <tr><th scope="row">Students with {p} points</th><td>{n}</td></tr>)}
+          </tbody>
+        </table>
+        <p>A total of {topBand} students achieved between 13 and 16 JUPEB points.</p>
+        {breakthrough.pointsAfter.map((p) => <p>{p}</p>)}
+        <p class="hs__link"><a href="/hall-of-excellence">See the named achievers in the Hall of Excellence</a></p>
+
+        <h3>{breakthrough.sfsTitle}</h3>
+        <p>{breakthrough.sfs}</p>
+        <ol>{breakthrough.sfsStudents.map((n) => <li>{n}</li>)}</ol>
+        <p>{breakthrough.sfsAfter}</p>
+
+        <h3 id="matriculation">{breakthrough.matricTitle}</h3>
+        <p>{breakthrough.matric[0]}</p>
+        <p><strong>Recent UNILAG matriculation milestone — {breakthrough.matricDate}</strong></p>
+        <p>{breakthrough.matric[1]}</p>
+        <p>{breakthrough.disciplinesIntro}</p>
+        <ul class="hs__chips" role="list">{breakthrough.disciplines.map((d) => <li>{d}</li>)}</ul>
+        <p>{breakthrough.disciplinesAfter}</p>
+
+        <h4>Featured admission success stories</h4>
+        <table class="ht">
+          <caption>{breakthrough.featuredNote}</caption>
+          <thead><tr><th scope="col">Student</th><th scope="col">Reported university admission</th></tr></thead>
+          <tbody>{breakthrough.featured.map(([n, a]) => <tr><th scope="row">{n}</th><td>{a}</td></tr>)}</tbody>
+        </table>
+
+        <h3>{breakthrough.unsuccessfulTitle}</h3>
+        {breakthrough.unsuccessful.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="section hs hs--ink" id="expansion" aria-labelledby="h04">
+    <div class="wrap hs__grid">
+      <header class="hs__head">
+        <h2 id="h04" class="h2">{expansion.heading}</h2>
+        <p class="hs__sub">{expansion.sub}</p>
+      </header>
+      <div class="prose">
+        {expansion.text.map((p) => <p>{p}</p>)}
+        <p>This means our present student population can be expressed as:</p>
+        <p class="hx__formula num" aria-label="187 plus X">{expansion.formula}</p>
+        <p>{expansion.formulaNote}</p>
+        {expansion.after.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="section hs" id="numbers" aria-labelledby="h05">
+    <div class="wrap">
+      <h2 id="h05" class="h2">{numbersHeading}</h2>
+      <div class="ht__scroll" tabindex="0" role="region" aria-label="Growth in numbers table (scrolls sideways on small screens)">
+        <table class="ht ht--wide num">
+          <caption class="sr-only">Students, passes, failures and pass rate by academic session</caption>
+          <thead><tr><th scope="col">Academic session</th><th scope="col">Students</th><th scope="col">Passed</th><th scope="col">Failed</th><th scope="col">Pass rate</th></tr></thead>
+          <tbody>
+            {sessions.map((s) => (
+              <tr>
+                <th scope="row">{s.label ?? s.session}</th>
+                <td>{s.students}{s.plus ? '+' : ''}</td>
+                <td>{s.passed ?? 'Pending'}</td>
+                <td>{s.failed ?? 'Pending'}</td>
+                <td><strong>{s.passed !== undefined ? pct(s.passed, s.students) : 'Pending'}</strong></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="hn__grid">
+        <div>
+          <h3>Cumulative Academic Performance</h3>
+          <p>Across the three completed cohorts:</p>
+          <dl class="hn__stats">
+            <div><dt>Total recorded candidates</dt><dd class="num">{cumulative.candidates}</dd></div>
+            <div><dt>Total successful candidates</dt><dd class="num">{cumulative.passed}</dd></div>
+            <div><dt>Total unsuccessful candidates</dt><dd class="num">{cumulative.failed}</dd></div>
+            <div><dt>Combined pass rate</dt><dd class="num">{pct(cumulative.passed, cumulative.candidates)}</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Institutional Growth</h3>
+          <p>From two students in the pioneering session to 187 students and counting:</p>
+          <ul>{growthFacts.map((f) => <li>{f}</li>)}</ul>
+          <p>{numbersAfter}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="section hs hs--tint" id="why-bia" aria-labelledby="h06">
+    <div class="wrap">
+      <h2 id="h06" class="h2">{standsOut.heading}</h2>
+      <p class="hs__sub">{standsOut.sub}</p>
+      <p class="hw__intro">{standsOut.intro}</p>
+      <ol class="hw__grid" role="list">
+        {standsOut.items.map((it, i) => (
+          <li class="hw">
+            <h3><span class="hw__n num">{i + 1}</span>{it.title}</h3>
+            {it.text.map((p) => <p>{p}</p>)}
+            {it.list && <ul>{it.list.map((l) => <li>{l}</li>)}</ul>}
+            {it.after && <p>{it.after}</p>}
+            {it.link && <a class="hw__link" href={it.link.href}>{it.link.label}<Icon name="arrow-right" size={14} /></a>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="section hs" id="transparency" aria-labelledby="h07">
+    <div class="wrap hs__grid">
+      <header class="hs__head">
+        <h2 id="h07" class="h2">{transparency.heading}</h2>
+        <p class="hs__sub">{transparency.sub}</p>
+      </header>
+      <div class="prose">
+        {transparency.text.map((p) => <p>{p}</p>)}
+        <ul>{transparency.list.map((l) => <li>{l}</li>)}</ul>
+        {transparency.after.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section class="section hs hs--tint" id="best" aria-labelledby="h08">
+    <div class="wrap hs__grid">
+      <header class="hs__head">
+        <h2 id="h08" class="h2">{best.heading}</h2>
+      </header>
+      <div class="prose">
+        <p>{best.intro}</p>
+        <ul>{best.searches.map((l) => <li>{l}</li>)}</ul>
+        {best.text.map((p) => <p>{p}</p>)}
+        <p class="hs__link"><a href="/faq">Read BIA’s answers to frequently asked questions</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 -->
+  <section class="section hs hs--ink" id="future" aria-labelledby="h09">
+    <div class="wrap hs__grid">
+      <header class="hs__head">
+        <h2 id="h09" class="h2">{future.heading}</h2>
+        <p class="hs__sub">{future.sub}</p>
+      </header>
+      <div class="prose">
+        <ul class="hf__steps" role="list">{future.steps.map((s) => <li>{s}</li>)}</ul>
+        {future.text.map((p) => <p>{p}</p>)}
+        <p class="hf__cont">{future.continues.map((c) => <span>{c}</span>)}</p>
+        {future.close.map((c) => <p><strong>{c}</strong></p>)}
+        <p>Boma’s Intellectual Academy (BIA) · Founded by Hon. Dr MedicBoma · 12 Ameen Street, Abule-Oja, Akoka, Lagos, Nigeria.</p>
+        <p class="hf__motto">{future.motto}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hc" aria-labelledby="hc-title" data-cta-zone>
+    <div class="wrap hc__inner">
+      <h2 id="hc-title" class="hc__title">Write the next chapter with BIA JUPEB.</h2>
+      <p>Registration for 2026/2027 is ongoing. Ask BIA Admissions about the programme, fees and classes.</p>
+      <div class="hc__ctas">
+        <a class="btn btn--white" href={`tel:${primaryContact.phone}`} data-cta="history-call"><Icon name="phone" size={18} />Call {primaryContact.display}</a>
+        <a class="btn btn--on-red" href={whatsapp} rel="noopener" target="_blank" data-cta="history-whatsapp">WhatsApp us</a>
+        <a class="btn btn--on-red" href="/#apply" data-cta="history-apply">Enquire about admission<Icon name="arrow-right" size={18} /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .section {
+    padding-block: var(--section);
+  }
+  .h2 {
+    font-family: var(--serif);
+    font-size: var(--step-3);
+    font-weight: 400;
+    line-height: 1.1;
+    max-width: 26ch;
+    margin-bottom: var(--s-4);
+  }
+  .prose {
+    display: grid;
+    gap: var(--s-4);
+    font-size: var(--step-0);
+    line-height: 1.65;
+    color: var(--ink-2);
+    max-width: 66ch;
+  }
+  .prose h3 {
+    margin-top: var(--s-4);
+    font-family: var(--serif);
+    font-size: var(--step-2);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .prose h4 {
+    margin-top: var(--s-3);
+    font-size: var(--step-0);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .prose ul:not([role]),
+  .prose ol:not([role]) {
+    display: grid;
+    gap: var(--s-1);
+    margin: 0;
+    padding-left: 1.3rem;
+  }
+  .hs--ink .prose,
+  .hs--ink .prose h3 {
+    color: var(--on-ink-muted);
+  }
+  .hs--ink .prose strong {
+    color: var(--on-ink);
+  }
+
+  .hh {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--s-9) var(--s-7);
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .hh :global(.hh__mark) {
+    position: absolute;
+    right: -120px;
+    top: -60px;
+    width: 520px;
+    height: auto;
+    color: #fff;
+    opacity: 0.05;
+    pointer-events: none;
+  }
+  .hh__inner {
+    position: relative;
+    display: grid;
+    gap: var(--s-4);
+    max-width: 60rem;
+  }
+  .hh__eyebrow {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brass-light);
+  }
+  .hh__title {
+    font-size: var(--step-4);
+    font-weight: 380;
+    line-height: 1.05;
+  }
+  .hh__sub {
+    font-family: var(--serif);
+    font-size: var(--step-1);
+    line-height: 1.4;
+    color: var(--brass-light);
+    max-width: 52ch;
+  }
+  .hh__lede {
+    font-weight: 600;
+    max-width: 60ch;
+  }
+  .hh__date {
+    font-size: var(--step--1);
+    color: var(--on-ink-muted);
+  }
+
+  .hi__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--s-8);
+    align-items: start;
+  }
+  .hi__two {
+    font-family: var(--serif);
+    font-size: var(--step-2);
+    font-weight: 400;
+    color: var(--bia-red-deep);
+  }
+  .glance {
+    display: grid;
+    gap: var(--s-5);
+    padding: var(--s-6);
+    border-radius: var(--radius);
+    background: var(--paper-2);
+  }
+  .glance__title {
+    font-size: var(--step-0);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--bia-red-deep);
+  }
+  .glance__list {
+    display: grid;
+    gap: var(--s-3);
+    margin: 0;
+  }
+  .glance__list div {
+    display: grid;
+    gap: 2px;
+    padding-bottom: var(--s-3);
+    border-bottom: 1px solid rgb(20 33 61 / 0.12);
+  }
+  .glance__list dt {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .glance__list dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: var(--step-2);
+    line-height: 1.15;
+  }
+  .bars {
+    margin: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .bars__cap {
+    font-size: var(--step--1);
+    font-weight: 600;
+  }
+  .bars__list {
+    display: grid;
+    gap: var(--s-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .bars__list li {
+    display: grid;
+    grid-template-columns: 5.5em minmax(0, 1fr) 3em;
+    gap: var(--s-2);
+    align-items: center;
+    font-size: var(--step--1);
+  }
+  .bars__track {
+    display: block;
+    height: 14px;
+  }
+  .bars__bar {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background: var(--ink);
+  }
+  .bars__bar--now {
+    background: var(--bia-red);
+  }
+  .bars__n {
+    font-weight: 700;
+    text-align: right;
+  }
+  .bars__note {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .hs {
+    scroll-margin-top: 72px;
+  }
+  .hs--tint {
+    background: var(--paper-2);
+  }
+  .hs--ink {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .hs--ink .hs__sub {
+    color: var(--brass-light);
+  }
+  .hs__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--s-8);
+    align-items: start;
+  }
+  .hs__head {
+    position: sticky;
+    top: calc(var(--header-h, 64px) + var(--s-4));
+  }
+  .hs__head .h2 {
+    margin-bottom: var(--s-2);
+  }
+  .hs__sub {
+    font-family: var(--serif);
+    font-size: var(--step-1);
+    color: var(--bia-red-deep);
+  }
+  .hs__close {
+    font-family: var(--serif);
+    font-size: var(--step-1);
+  }
+  .hs__link a {
+    font-weight: 600;
+  }
+  .hs__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hs__chips li {
+    margin: 0;
+    padding: 4px 12px;
+    border: 1px solid rgb(20 33 61 / 0.18);
+    border-radius: 999px;
+    font-size: var(--step--1);
+  }
+
+  .ht {
+    width: 100%;
+    border-collapse: collapse;
+    margin-block: var(--s-3);
+    font-size: var(--step--1);
+  }
+  .ht caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: 600;
+    padding-bottom: var(--s-2);
+  }
+  .ht th,
+  .ht td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgb(20 33 61 / 0.12);
+    vertical-align: top;
+  }
+  .ht thead th {
+    background: var(--ink);
+    color: #fff;
+  }
+  .ht tbody th {
+    font-weight: 400;
+  }
+  .ht td {
+    text-align: right;
+  }
+  .ht thead th + th,
+  .ht--wide td {
+    text-align: right;
+  }
+  .ht:not(.num) td {
+    text-align: left;
+  }
+  .ht:not(.num) thead th + th {
+    text-align: left;
+  }
+  .ht__hl th,
+  .ht__hl td {
+    font-weight: 700;
+  }
+  .ht__scroll {
+    overflow-x: auto;
+  }
+  .ht__scroll:focus-visible {
+    outline: 2px solid var(--bia-red);
+    outline-offset: 2px;
+  }
+  .ht--wide {
+    min-width: 520px;
+    font-size: var(--step-0);
+  }
+
+  .hx__formula {
+    font-family: var(--serif);
+    font-size: var(--step-5);
+    line-height: 1;
+    color: var(--brass-light);
+  }
+
+  .hn__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-8);
+    margin-top: var(--s-6);
+  }
+  .hn__grid h3 {
+    font-family: var(--serif);
+    font-size: var(--step-1);
+    font-weight: 500;
+    margin-bottom: var(--s-2);
+  }
+  .hn__grid ul {
+    margin: var(--s-3) 0;
+    padding-left: 1.2rem;
+    line-height: 1.6;
+  }
+  .hn__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-3);
+    margin: var(--s-3) 0 0;
+  }
+  .hn__stats div {
+    padding: var(--s-4);
+    border-radius: var(--radius);
+    background: var(--paper-2);
+  }
+  .hn__stats dt {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .hn__stats dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: var(--step-3);
+    line-height: 1.1;
+  }
+
+  .hw__intro {
+    max-width: 62ch;
+    margin: var(--s-3) 0 var(--s-6);
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+  .hw__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: var(--s-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hw {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    padding: var(--s-5);
+    border-radius: var(--radius);
+    background: #fff;
+    line-height: 1.55;
+  }
+  .hw h3 {
+    display: flex;
+    gap: var(--s-2);
+    align-items: baseline;
+    font-family: var(--serif);
+    font-size: var(--step-1);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .hw__n {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background: var(--bia-red);
+    color: #fff;
+    font-family: var(--sans, inherit);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .hw ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .hw__link {
+    display: inline-flex;
+    gap: 0.35em;
+    align-items: center;
+    margin-top: auto;
+    padding-top: var(--s-2);
+    font-weight: 600;
+    color: var(--bia-red-deep);
+  }
+
+  .hf__steps {
+    display: grid;
+    gap: var(--s-2);
+    margin: 0 0 var(--s-4);
+    padding: 0;
+    list-style: none;
+    font-family: var(--serif);
+    font-size: var(--step-1);
+  }
+  .hf__cont {
+    display: grid;
+    gap: 2px;
+    font-family: var(--serif);
+    font-size: var(--step-1);
+    color: var(--brass-light);
+  }
+  .hf__motto {
+    font-weight: 700;
+    color: var(--brass-light);
+  }
+
+  .hc {
+    padding-block: var(--section);
+    background: var(--bia-red-deep);
+    color: var(--on-red);
+  }
+  .hc__inner {
+    display: grid;
+    gap: var(--s-4);
+    max-width: 48rem;
+  }
+  .hc__title {
+    font-family: var(--serif);
+    font-size: var(--step-3);
+    font-weight: 400;
+  }
+  .hc__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
+
+  @media (max-width: 900px) {
+    .hi__grid,
+    .hs__grid,
+    .hn__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-5);
+    }
+    .hs__head {
+      position: static;
+    }
+  }
+  @media (max-width: 480px) {
+    .hn__stats {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hc__ctas .btn {
+      white-space: normal;
+      text-align: center;
+    }
+  }
+</style>
